@@ -1,0 +1,11 @@
+main{
+    height: 10000rem;
+    background: var(--main-bg);
+}
+
+.main-left-grid,
+.main-mid-grid,
+.main-right-grid{
+    height: 100%;
+}
+
