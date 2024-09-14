@@ -4,4 +4,13 @@ class HomeModel extends Model{
         $data = array('Mạng','Xã','Hội');
         return $data;
     }
+
+    public function getDetail()
+    {
+        $data = [
+            'id'=> 1,
+            'ten' => "freefire"
+        ];
+        return $data;
+    }
 }
