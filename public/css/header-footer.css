@@ -5,6 +5,7 @@ header{
     border-bottom: var(--extra-bg) solid 0.1rem;
     background: var(--main-extra-bg);
     font-size: 15px;
+    z-index: 1000;
 }
 
 .navbar-row{
@@ -146,6 +147,7 @@ input:focus {outline:none!important;}
     display: none;
     background: rgba(0,0,0,0);
     padding-inline: 0.5rem;
+    padding-bottom: 0.5rem;
 }
 
 [data-search-result="true"] .search-area__result{

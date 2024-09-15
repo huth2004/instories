@@ -1,11 +1,110 @@
 main{
     height: 10000rem;
     background: var(--main-bg);
+    margin-top: var(--header-heigh);
 }
 
 .main-left-grid,
 .main-mid-grid,
 .main-right-grid{
     height: 100%;
+    padding: 0;
 }
 
+.main-mid-grid{
+    justify-content: center;
+    display: flex;
+}
+
+.main-mid-container{
+    display: block;
+    height: max-content;
+    width: 40rem;
+    padding: 0;
+}
+
+.main-mid-story{
+    position: relative;
+    display: flex;
+    margin-top: 1.5rem;
+}
+
+.story-container{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x:scroll;
+}
+
+.story-container::-webkit-scrollbar {
+    display: none;
+}
+
+.story__scroll-btn{
+    position: absolute;
+    background-color: var(--extra-bg);
+    cursor: pointer;
+    width: 3rem;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    align-self: center;
+    align-content: center;
+    z-index: 1;
+}
+
+.story__scroll-btn svg{
+    margin-inline:auto;
+}
+
+.story-btn-right{
+    right: 1rem;
+}
+
+.story-btn-left{
+    display: none;
+    left: 1rem;
+}
+
+.story__card{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-flow: column-reverse;
+    align-items: center;
+    cursor: pointer;
+    height: 15.5rem;
+    min-width: 9.625rem;
+    background-color: var(--main-extra-bg);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.story__card-btn{
+    position: absolute;
+    cursor: pointer;
+    height: 15%;
+    aspect-ratio: 1/1;
+    align-content: center;
+    background-color: var(--main-color);
+    border-radius: 100%;
+    border: 0.3rem solid var(--main-extra-bg);
+    bottom: 12.5%;
+}
+
+.story__card-btn svg{
+    margin-inline:auto;
+}
+
+.story__card-me{
+    width: 100%;
+    height: 80%;
+    background-color: aliceblue;
+}
+
+.story__card-text{
+    font-weight: 500;
+    width: 100%;
+    height: 20%;
+    text-align: center;
+    padding-top: 1.2rem;
+}
