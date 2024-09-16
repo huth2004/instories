@@ -3,11 +3,14 @@ class App
 {
     static public $app;
     private $__controller, $__action, $__params;
+    private $__route;
     function __construct()
     {
         $this->__controller = 'home';
         $this->__action = 'index';
         $this->__params = [];
+
+        $this->__route = new Route();
 
         $this->handleUrl();
 
@@ -24,6 +27,9 @@ class App
     public function handleUrl()
     {
         $url = $this->getUrl();
+
+        // Route
+        $url = $this->__route->handleRoute($url);
 
         $urlArr = explode("/", $url);
         $urlArr = array_filter($urlArr);
