@@ -156,6 +156,7 @@ input:focus {outline:none!important;}
 
 .search-area__result li{
     display: flex;
+    cursor: pointer;
     height: calc(var(--header-heigh)*0.9);
     margin: auto;
     border-radius: 0.5rem;

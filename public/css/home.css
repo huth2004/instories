@@ -1,5 +1,6 @@
 main{
     height: 10000rem;
+    width: 100%;
     background: var(--main-bg);
     margin-top: var(--header-heigh);
 }
@@ -19,8 +20,9 @@ main{
 .main-mid-container{
     display: block;
     height: max-content;
-    width: 40rem;
     padding: 0;
+    min-width: 82%;
+    max-width: 40rem;
 }
 
 .main-mid-story{
