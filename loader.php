@@ -18,14 +18,14 @@ else{
 define('_WEB_ROOT',$web_root);
 
 //load config
-$configs_dir=scandir('configs');
-if(!empty($configs_dir)){
-    foreach($configs_dir as $item){
-        if($item!='.'&&$item!='..'&&file_exists('configs/'.$item)){
-            require_once 'configs/'.$item;
-        }
-    }
-}
+// $configs_dir=scandir('configs');
+// if(!empty($configs_dir)){
+//     foreach($configs_dir as $item){
+//         if($item!='.'&&$item!='..'&&file_exists('configs/'.$item)){
+//             require_once 'configs/'.$item;
+//         }
+//     }
+// }
 
 //load app
 require_once 'app/App.php';
