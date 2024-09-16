@@ -11,10 +11,10 @@ class Controller{
         }
         return false;
     }
-    public function renderView($type,$view,$data=[]){
+    public function renderView($view,$data=[]){
         extract($data);
-        if(file_exists(_DIR_ROOT.'/app/views/'.$type.'/'.$view.'.php')){
-            require_once _DIR_ROOT.'/app/views/'.$type.'/'.$view.'.php';
+        if(file_exists(_DIR_ROOT.'/app/views/'.$view.'.php')){
+            require_once _DIR_ROOT.'/app/views/'.$view.'.php';
         }
     }
 }
