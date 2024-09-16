@@ -1,11 +1,12 @@
 <?php
 class ProductModel{
-    public function getData()
+    public function getData($slug="")
     {
         $data = [
             "Bột giặt freefai",
             "Samsung phone",
-            "CF"
+            "CF",
+            $slug
         ];
         return $data;
     }

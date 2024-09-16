@@ -5,9 +5,9 @@ class Product extends Controller{
     {
         $this->__model = $this->loadModel("ProductModel");
     }
-    public function index()
+    public function index($slug="")
     {
-        $data["list"] = $this->__model->getData();
+        $data["list"] = $this->__model->getData($slug);
         $this->renderView("page/products", "product", $data);
     }
 }
