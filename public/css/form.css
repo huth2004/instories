@@ -1,6 +1,6 @@
 /* Style CSS */
 main{
-    min-height: 50rem;
+    min-height: 60rem;
     background: var(--main-bg);
     /* margin-top: var(--header-heigh); */
 }
@@ -12,6 +12,7 @@ main{
     background-color: #fff;
     border-radius: 1rem;
     box-shadow: 0 0.2rem 0.5rem 0 rgba(51, 62, 73, 0.1);
+    position: relative;
 }
 
 .form-control .pwd-mg{
@@ -54,3 +55,30 @@ main{
     border-color: var( --main-color) !important;
 }
 
+.footer-form
+{
+    position: absolute;
+    bottom: -4rem;
+    left: 50%;
+    transform: translate(-50%);
+    font-size: 1rem;
+}
+
+.footer-form a
+{
+    text-decoration: none;
+    color: #333;
+}
+
+i.back
+{
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    font-size: 1.2rem;
+}
+
+i.back:hover
+{
+    cursor: pointer;
+}
