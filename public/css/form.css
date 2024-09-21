@@ -1,0 +1,60 @@
+/* Style CSS */
+main{
+    height: 800px;
+    background: var(--main-bg);
+    /* margin-top: var(--header-heigh); */
+}
+
+.form-wrapper
+{
+    margin-top: auto;
+    padding: 3.5rem;
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 0.2rem 0.5rem 0 rgba(51, 62, 73, 0.1);
+}
+
+.form-group
+{
+    margin: 1rem 0;
+}
+
+.form-control .pwd-mg{
+    position: relative;
+}
+
+#pwd-eye
+{
+    position: absolute;
+    right: 1rem;
+    top: 1.5rem;
+}
+
+#pwd-eye:hover{
+    cursor: pointer;
+}
+
+.form-control:focus{
+    box-shadow: 0 0 0 .05rem var( --main-color) !important;
+}
+
+.mg-btn
+{
+    display: block;
+    width: 100%;
+    background-color:  var( --main-color) !important;
+    border-color:  var( --main-color) !important;
+    box-shadow: 0 0 0 .05rem var( --main-color) !important;
+    margin: 1rem 0;
+}
+
+.mg-btn:focus
+{
+    box-shadow: 0 0 0 .25rem rgb(213 214 215) !important;
+
+}
+
+.form-check-input:checked {
+    background-color:var( --main-color) !important;
+    border-color: var( --main-color) !important;
+}
