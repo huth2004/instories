@@ -1,6 +1,6 @@
 /* Style CSS */
 main{
-    height: 800px;
+    min-height: 50rem;
     background: var(--main-bg);
     /* margin-top: var(--header-heigh); */
 }
@@ -12,11 +12,6 @@ main{
     background-color: #fff;
     border-radius: 1rem;
     box-shadow: 0 0.2rem 0.5rem 0 rgba(51, 62, 73, 0.1);
-}
-
-.form-group
-{
-    margin: 1rem 0;
 }
 
 .form-control .pwd-mg{
@@ -45,7 +40,7 @@ main{
     background-color:  var( --main-color) !important;
     border-color:  var( --main-color) !important;
     box-shadow: 0 0 0 .05rem var( --main-color) !important;
-    margin: 1rem 0;
+    margin: 1.2rem 0;
 }
 
 .mg-btn:focus
@@ -58,3 +53,4 @@ main{
     background-color:var( --main-color) !important;
     border-color: var( --main-color) !important;
 }
+
