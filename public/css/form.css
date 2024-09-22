@@ -49,6 +49,7 @@ main{
     background-color: var(--main-extra-bg) !important;
     border: 1px solid var(--border-color) !important;
     border-radius: 0.6rem !important;
+    color: var(--font-color) !important;
 }
 
 .label-input
@@ -61,7 +62,7 @@ main{
     position: relative;
 }
 
-#pwd-eye
+.pwd-eye
 {
     position: absolute;
     right: 1rem;
@@ -69,7 +70,7 @@ main{
     color: var(--font-input-color);
 }
 
-#pwd-eye:hover{
+.pwd-eye:hover{
     cursor: pointer;
 }
 
