@@ -27,7 +27,6 @@ class App
     public function handleUrl()
     {
         $url = $this->getUrl();
-
         // Route
         $url = $this->__route->handleRoute($url);
 
@@ -41,8 +40,8 @@ class App
         else
             $this->__controller = ucfirst($this->__controller);
 
-        if (file_exists("app/controllers/" . $this->__controller . ".php")) {
-            require_once "app/controllers/" . $this->__controller . ".php";
+        if (file_exists("../app/controllers/" . $this->__controller . ".php")) {
+            require_once "../app/controllers/" . $this->__controller . ".php";
             if (class_exists($this->__controller)) {
                 $this->__controller = new $this->__controller();
                 unset($urlArr[0]);

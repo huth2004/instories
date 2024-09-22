@@ -1,37 +1,32 @@
 <?php
 //directory root
-define('_DIR_ROOT',__DIR__);
+define('DIR_ROOT',__DIR__);
 
 //web root
-if(count(explode('/',_DIR_ROOT))!=1){
-    $folder=explode('/',_DIR_ROOT);//Mac OS
+// $folder = explode(DIRECTORY_SEPARATOR, __DIR__);
+if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on') {
+    // $web_root = 'https://' . $_SERVER['HTTP_HOST'] . '/' . end($folder);
+    $web_root = 'https://' . $_SERVER['HTTP_HOST'] ;
+} else {
+    // $web_root = 'http://' . $_SERVER['HTTP_HOST'] . '/' . end($folder);
+    $web_root = 'http://' . $_SERVER['HTTP_HOST'] ;
 }
-else{
-    $folder=explode('\\',_DIR_ROOT);//Window & Linux
-}
-if(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']=='on'){
-    $web_root = 'https://'.$_SERVER['HTTP_HOST'].'/'.end($folder);
-}
-else{
-    $web_root = 'http://'.$_SERVER['HTTP_HOST'].'/'.end($folder);
-}
-define('_WEB_ROOT',$web_root);
+define('WEB_ROOT',$web_root);
 
 //load config
-$configs_dir=scandir('configs');
+$configs_dir=scandir(DIR_ROOT . '/configs');
 if(!empty($configs_dir)){
     foreach($configs_dir as $item){
-        if($item!='.'&&$item!='..'&&file_exists('configs/'.$item)){
-            require_once 'configs/'.$item;
+        if($item!='.' && $item!='..' && file_exists(DIR_ROOT . "/configs/{$item}")){
+            require_once DIR_ROOT . "/configs/{$item}";
         }
     }
 }
 
-require_once "configs/routes.php";
 //load app
-require_once "core/Route.php";
-require_once 'app/App.php';
+require_once DIR_ROOT . '/core/Route.php';
+require_once DIR_ROOT . '/app/App.php';
 
 //load core
-require_once "core/Controller.php";
-require_once "core/Model.php";
+require_once DIR_ROOT . '/core/Controller.php';
+require_once DIR_ROOT . '/core/Model.php';
