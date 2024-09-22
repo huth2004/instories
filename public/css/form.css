@@ -1,18 +1,60 @@
 /* Style CSS */
+
+/* Theme Dark */
+[data-bs-theme=dark]:root{
+    --main-bg:rgb(58, 59, 60);
+    --main-extra-bg:rgb(36, 37, 38);
+    --extra-bg:rgb(24, 25, 26);
+    --font-color:#fff;
+    --font-input-color: #8a8a8a;
+    --border-color: #555555;
+}
+
+/* Theme Light */
+[data-bs-theme=light]:root{
+    --main-bg:rgb(240, 242, 245);
+    --main-extra-bg:#fff;
+    --extra-bg:rgb(240, 242, 245);
+    --font-color:#000;
+    --border-color: #ced4da;
+}
+
 main{
     min-height: 60rem;
     background: var(--main-bg);
+    color: var(--font-color);
+    position: relative;
     /* margin-top: var(--header-heigh); */
+}
+
+.row{
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    width: 35rem;
 }
 
 .form-wrapper
 {
     margin-top: auto;
     padding: 3.5rem;
-    background-color: #fff;
+    background-color: var(--main-extra-bg);
     border-radius: 1rem;
     box-shadow: 0 0.2rem 0.5rem 0 rgba(51, 62, 73, 0.1);
     position: relative;
+}
+
+.form-control
+{
+    background-color: var(--main-extra-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 0.6rem !important;
+}
+
+.label-input
+{
+    color: var(--font-input-color) !important;
+
 }
 
 .form-control .pwd-mg{
@@ -24,6 +66,7 @@ main{
     position: absolute;
     right: 1rem;
     top: 1.5rem;
+    color: var(--font-input-color);
 }
 
 #pwd-eye:hover{
@@ -32,6 +75,8 @@ main{
 
 .form-control:focus{
     box-shadow: 0 0 0 .05rem var( --main-color) !important;
+    background-color: var(--main-extra-bg) !important;
+    color: var(--font-color) !important;
 }
 
 .mg-btn
@@ -41,6 +86,7 @@ main{
     background-color:  var( --main-color) !important;
     border-color:  var( --main-color) !important;
     box-shadow: 0 0 0 .05rem var( --main-color) !important;
+    border-radius: 0.6rem !important  ;
     margin: 1.2rem 0;
 }
 
@@ -48,6 +94,10 @@ main{
 {
     box-shadow: 0 0 0 .25rem rgb(213 214 215) !important;
 
+}
+
+.form-check-input{
+    background-color: var(--font-input-color) !important;
 }
 
 .form-check-input:checked {
@@ -58,7 +108,7 @@ main{
 .footer-form
 {
     position: absolute;
-    bottom: -4rem;
+    bottom: -5rem;
     left: 50%;
     transform: translate(-50%);
     font-size: 1rem;
@@ -67,7 +117,7 @@ main{
 .footer-form a
 {
     text-decoration: none;
-    color: #333;
+    color: var(--font-color);
 }
 
 i.back
