@@ -3,35 +3,22 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Home</title>
 
     <!-- Link Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Link Bootstrap Icon -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
         integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
-
-    <!-- Link Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="../js/tailwind.config.js"></script>
-
-    <!-- Link JQuery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     <!-- Link  Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
     <!-- Link iconbox -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
-    <!-- Link Popper.js -->
-    <script src="https://unpkg.com/@popperjs/core@2"></script>
-
-    <!-- Link Tippy.js -->
-    <script src="https://unpkg.com/tippy.js@6"></script>
 
     <link rel="stylesheet" href="../css/config.css">
     <link rel="stylesheet" href="../css/header-footer.css">
@@ -48,8 +35,7 @@
                             <a href="#"><img class="rounded-circle" src="../images/logo/logo.png" alt=""></a>
                         </div>
                         <div class="search__close-btn navbar__btn">
-                            <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"
-                                style="--color:var(--secondary-icon)">
+                            <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor">
                                 <g fill-rule="evenodd" transform="translate(-446 -350)">
                                     <g fill-rule="nonzero">
                                         <path
@@ -86,7 +72,7 @@
                         </label>
                         <div class="search__enter-btn navbar__btn">
                             <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"
-                                style="--color:var(--secondary-icon)" xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" version="1.1"
                                 xmlns:xlink="http://www.w3.org/1999/xlink"
                                 transform="matrix(-1,1.2246467991473532e-16,-1.2246467991473532e-16,-1,0,0)">
                                 <g fill-rule="evenodd" transform="translate(-446 -350)">
@@ -102,9 +88,14 @@
                         </div>
                         <div class="navbar-left__like navbar__item">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-heart-fill" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd"
-                                    d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314" />
+                                class="bi bi-qr-code-scan" viewBox="0 0 16 16">
+                                <path
+                                    d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5M.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5M4 4h1v1H4z" />
+                                <path d="M7 2H2v5h5zM3 3h3v3H3zm2 8H4v1h1z" />
+                                <path d="M7 9H2v5h5zm-4 1h3v3H3zm8-6h1v1h-1z" />
+                                <path
+                                    d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z" />
+                                <path d="M12 9h2V8h-2z" />
                             </svg>
                         </div>
                     </div>
@@ -140,19 +131,24 @@
             </div>
             <div class="navbar-mid-grid d-none col-0 d-sm-flex col-sm-4 col-md-6">
                 <div class="navbar-mid-container">
-                    <div class="navbar-mid__home navbar__tab navbar__tab--select">
+                    <div class="navbar-mid__home navbar__tab navbar__tab--select" data-bs-toggle="tooltip"
+                        data-bs-placement="bottom" title="Trang chủ">
                         <a href="#"><i class="fa-solid fa-house"></i></a>
                     </div>
-                    <div class="navbar-mid__message navbar__tab">
-                        <a href="#"><i class="bi bi-messenger"></i></i></a>
-                    </div>
-                    <div class="navbar-mid__profile navbar__tab">
-                        <a href="#"><i class="bi bi-person-circle"></i></a>
-                    </div>
-                    <div class="navbar-mid__friend navbar__tab">
+                    <div class="navbar-mid__friend navbar__tab" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Bạn bè">
                         <a href="#"><i class="bi bi-people-fill"></i></a>
                     </div>
-                    <div class="navbar-mid__menu navbar__tab">
+                    <div class="navbar-mid__profile navbar__tab" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Trang cá nhân">
+                        <a href="#"><i class="bi bi-person-circle"></i></a>
+                    </div>
+                    <div class="navbar-mid__message navbar__tab" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Yêu thích">
+                        <a href="#"><i class="bi bi-heart-fill"></i></a>
+                    </div>
+                    <div class="navbar-mid__menu navbar__tab" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Menu">
                         <a href="#"><i class="bi bi-grid-3x3-gap-fill"></i></a>
                     </div>
                 </div>
@@ -161,31 +157,34 @@
                 <div class="navbar-right-container">
                     <div class="navbar-right-top">
                         <div class="navbar-right__user navbar__item">
-                            <img class="rounded-circle" src="../images/logo/logo.png" alt="">
+                            <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
                         </div>
                         <div class="navbar-right__notify navbar__item">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"
-                                class="x19dipnz x1lliihq x1tzjh5l x1k90msu x2h7rmj x1qfuztq"
-                                style="--color: var(--primary-icon);">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                 <path
                                     d="M3 9.5a9 9 0 1 1 18 0v2.927c0 1.69.475 3.345 1.37 4.778a1.5 1.5 0 0 1-1.272 2.295h-4.625a4.5 4.5 0 0 1-8.946 0H2.902a1.5 1.5 0 0 1-1.272-2.295A9.01 9.01 0 0 0 3 12.43V9.5zm6.55 10a2.5 2.5 0 0 0 4.9 0h-4.9z">
                                 </path>
                             </svg>
                         </div>
                         <div class="navbar-right__post navbar__item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path d="m18.988 2.012 3 3L19.701 7.3l-3-3zM8 16h3l7.287-7.287-3-3L8 13z"></path>
-                                <path
-                                    d="M19 19H8.158c-.026 0-.053.01-.079.01-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .896-2 2v14c0 1.104.897 2 2 2h14a2 2 0 0 0 2-2v-8.668l-2 2V19z">
-                                </path>
+                            <svg viewBox="0 0 12 13" width="20" height="20" fill="currentColor">
+                                <g fill-rule="evenodd" transform="translate(-450 -1073)">
+                                    <path
+                                        d="m459.603 1077.948-1.762 2.851a.89.89 0 0 1-1.302.245l-1.402-1.072a.354.354 0 0 0-.433.001l-1.893 1.465c-.253.196-.583-.112-.414-.386l1.763-2.851a.89.89 0 0 1 1.301-.245l1.402 1.072a.354.354 0 0 0 .434-.001l1.893-1.465c.253-.196.582.112.413.386M456 1073.5c-3.38 0-6 2.476-6 5.82 0 1.75.717 3.26 1.884 4.305.099.087.158.21.162.342l.032 1.067a.48.48 0 0 0 .674.425l1.191-.526a.473.473 0 0 1 .32-.024c.548.151 1.13.231 1.737.231 3.38 0 6-2.476 6-5.82 0-3.344-2.62-5.82-6-5.82">
+                                    </path>
+                                </g>
                             </svg>
                         </div>
                         <div class="navbar-right__like navbar__item">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-heart-fill" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd"
-                                    d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314" />
+                                class="bi bi-qr-code-scan" viewBox="0 0 16 16">
+                                <path
+                                    d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5M.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5M4 4h1v1H4z" />
+                                <path d="M7 2H2v5h5zM3 3h3v3H3zm2 8H4v1h1z" />
+                                <path d="M7 9H2v5h5zm-4 1h3v3H3zm8-6h1v1h-1z" />
+                                <path
+                                    d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z" />
+                                <path d="M12 9h2V8h-2z" />
                             </svg>
                         </div>
                     </div>
@@ -198,75 +197,137 @@
         <div class="main-container row">
             <div class="main-left-grid bg-success d-none d-xl-flex col-xl-3">
             </div>
+
             <div class="main-mid-grid col-12 col-lg-8 col-xl-6">
                 <div class="main-mid-container">
-                    <div class="main-mid-story">
-                        <div class="story-btn-left story__scroll-btn">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="--color: var(--secondary-icon);"><path d="M14.791 5.207 8 12l6.793 6.793a1 1 0 1 1-1.415 1.414l-7.5-7.5a1 1 0 0 1 0-1.414l7.5-7.5a1 1 0 1 1 1.415 1.414z"></path></svg>
+                    <div class="main-mid__story">
+                        <div class="story__btn-left story__scroll-btn">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M14.791 5.207 8 12l6.793 6.793a1 1 0 1 1-1.415 1.414l-7.5-7.5a1 1 0 0 1 0-1.414l7.5-7.5a1 1 0 1 1 1.415 1.414z">
+                                </path>
+                            </svg>
                         </div>
-                        <div class="story-btn-right story__scroll-btn">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="--color: var(--secondary-icon);"><path d="M9.209 5.207 16 12l-6.791 6.793a1 1 0 1 0 1.415 1.414l7.5-7.5a1 1 0 0 0 0-1.414l-7.5-7.5a1 1 0 1 0-1.415 1.414z"></path></svg>
+                        <div class="story__btn-right story__scroll-btn">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M9.209 5.207 16 12l-6.791 6.793a1 1 0 1 0 1.415 1.414l7.5-7.5a1 1 0 0 0 0-1.414l-7.5-7.5a1 1 0 1 0-1.415 1.414z">
+                                </path>
+                            </svg>
                         </div>
                         <div class="story-container">
-                            <div class="story__card">
-                                <div class="story__card-btn">
-                                    <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" style="--color:var(--always-white)"><g fill-rule="evenodd" transform="translate(-446 -350)"><g fill-rule="nonzero"><path d="M95 201.5h13a1 1 0 1 0 0-2H95a1 1 0 1 0 0 2z" transform="translate(354.5 159.5)"></path><path d="M102.5 207v-13a1 1 0 1 0-2 0v13a1 1 0 1 0 2 0z" transform="translate(354.5 159.5)"></path></g></g></svg>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__add icon-box">
+                                    <i class="bi bi-plus-lg"></i>
                                 </div>
-                                <div class="story__card-text">Tạo tin</div>
-                                <div class="story__card-me"></div>
+                                <div class="story__txt">Tạo tin</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 1</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt story__avt--new">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 1</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 2</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 2</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 3</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 3</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 4</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 4</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 5</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 5</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 6</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 6</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 7</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 7</div>
                             </div>
-                            <div class="story__card">
-                                <div class="story__card-text">User 8</div>
+                            <div class="story-card">
+                                <img class="story__img" src="../images/avatar/user.jpg" alt="">
+                                <div class="story__avt">
+                                    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="story__txt">User 8</div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="main-mid__post">
+                        <div class="post-container">
+                            <div class="post-card">
+                                <div class="post__header"></div>
+                                <div class="post__content"></div>
+                                <div class="post__media"></div>
+                                <div class="post__stat"></div>
+                                <div class="post__footer"></div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+
             <div class="main-right-grid bg-primary d-none d-lg-flex col-lg-4 col-xl-3">
             </div>
         </div>
     </main>
 
+
     <footer class="container-fluid">
         <div class="navbar-mid-container">
-            <div class="navbar__tab navbar__tab--select">
+            <div class="navbar-mid__home navbar__tab navbar__tab--select" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="Trang chủ">
                 <a href="#"><i class="fa-solid fa-house"></i></a>
             </div>
-            <div class="navbar__tab">
-                <a href="#"><i class="bi bi-messenger"></i></i></a>
-            </div>
-            <div class="navbar__tab">
-                <a href="#"><i class="bi bi-person-circle"></i></a>
-            </div>
-            <div class="navbar__tab">
+            <div class="navbar-mid__friend navbar__tab" data-bs-toggle="tooltip" data-bs-placement="top" title="Bạn bè">
                 <a href="#"><i class="bi bi-people-fill"></i></a>
             </div>
-            <div class="navbar__tab">
+            <div class="navbar-mid__profile navbar__tab" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="Trang cá nhân">
+                <a href="#"><i class="bi bi-person-circle"></i></a>
+            </div>
+            <div class="navbar-mid__message navbar__tab" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="Yêu thích">
+                <a href="#"><i class="bi bi-heart-fill"></i></a>
+            </div>
+            <div class="navbar-mid__menu navbar__tab" data-bs-toggle="tooltip" data-bs-placement="top" title="Menu">
                 <a href="#"><i class="bi bi-grid-3x3-gap-fill"></i></a>
             </div>
         </div>
     </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
     <script src="../js/header-footer.js"></script>
     <script src="../js/home.js"></script>
 </body>

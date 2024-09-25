@@ -28,7 +28,7 @@ header{
 }
 
 [data-search-result="true"].navbar-left-container{
-    box-shadow: rgba(0, 0, 0, 0.1) 0.25rem 0.25rem 0.25rem 0.25rem;
+    box-shadow: rgba(0, 0, 0, 0.1) 0 0.5rem 1rem 0;
     border-radius:0 0 0.5rem 0.5rem;
 }
 
