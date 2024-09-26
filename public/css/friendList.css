@@ -1,0 +1,95 @@
+/* Theme */
+[data-bs-theme=light]:root{
+    --hover-color: rgb(209 209 209 / 28%);
+}
+
+[data-bs-theme=dark]:root{
+    --hover-color: rgba(136, 136, 136, 0.269);
+}
+
+
+
+main{
+    height: 10000rem;
+    width: 100%;
+    background: var(--main-bg);
+    margin-top: var(--header-heigh);
+}
+
+.friendList
+{
+    border: 1px solid var(--extra-bg);
+    border-radius: .5rem;
+    background-color: var( --main-extra-bg);
+    padding: 2rem 3rem;
+}
+
+.friendList__header
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    text-wrap: nowrap;
+    margin-bottom: 2rem;
+}
+
+.friendList__header__title
+{
+    justify-content: start;
+    font-size: 1.6rem;
+    font-weight: 550;
+    /* margin-left: 2rem; */
+
+}
+
+.friendList__header__search{
+    width: 70%;
+    margin: 0 auto;
+}
+
+.friendList__header__makeFriend
+{
+    /* margin-right: 2rem; */
+    font-size: .9rem;
+    color: #75b6ff;
+    font-weight: 550;
+}
+
+/* Main */
+main .friendList__main
+{
+    margin-top: 2rem;
+    display: flex;
+}
+
+.friendList__main__info
+{
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    text-wrap: nowrap;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: rgba(0, 0, 0, 0.1) 0.05rem 0.05rem;
+}
+
+.friendList__main__info:hover
+{
+    background-color: var(--hover-color);
+}
+
+.friendList__main__info__avt
+{
+    width: 5rem;
+    border-radius: 1rem;
+}
+
+.friendList__main__info__name
+{
+    width: 80%;
+    padding: 0 1.2rem;
+    font-weight: 550;
+    font-size: 1.1rem;
+}
