@@ -1,0 +1,130 @@
+/* Theme */
+[data-bs-theme=light]:root{
+    --button-erase-color: rgb(136 136 136 / 23%);
+    --button-erase-hover: rgba(136, 136, 136, 0.354);
+}
+
+[data-bs-theme=dark]:root{
+    --button-erase-color: var(--extra-bg); 
+    --button-erase-hover: rgba(136, 136, 136, 0.269);
+}
+
+main{
+    position: relative;
+    height: 10000rem;
+    width: 100%;
+    background: var(--main-bg);
+    margin-top: var(--header-heigh);
+}
+
+/* Header Friends List */
+.friendsListWrapper
+{
+    position: fixed;
+    /* width: 25rem; */
+    background-color: var(--main-extra-bg);
+    border: 1px solid var(--extra-bg);
+    border-bottom-right-radius: .5rem;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.friendsListWrapper__header
+{
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    align-items: center;
+    text-wrap: nowrap;
+}
+
+.friendsListWrapper__header__icon--back i
+{ 
+    font-size: 1.4rem;
+    color: var(--font-color);
+    /* margin-left: 2rem; */
+}
+
+.friendsListWrapper__header__title
+{
+    font-size: 1.6rem;
+    font-weight: 650;
+}
+
+/* Main Friends List */
+.friendsListWrapper__list
+{
+    overflow-y: scroll;
+    max-height: 80vh;
+}
+.friendsListWrapper__list__profile
+{
+    display: flex;
+    margin-left: 1rem;
+    border-radius: .6rem;
+        /* min-height: 100vh; */
+}
+
+.friendsListWrapper__list__profile:hover
+{
+    background-color: rgb(85 85 85 / 14%);
+}
+
+.friendsListWrapper__list__profile__avatar
+{
+    margin: 1rem 0;
+    margin-left: 1rem;
+    width: 4.5rem;
+    border-color: var(--font-color);
+}
+
+.friendsListWrapper__list__profile__infoWrapper
+{
+    margin: 0.8rem 0;
+    margin-left: 1.2rem;
+    margin-bottom: 0.7rem;
+    width: 70%;
+}
+
+.friendsListWrapper__list__profile__infoWrapper__name
+{
+    font-weight: 600;
+    font-size: 110%;
+}
+
+.friendsListWrapper__list__profile__infoWrapper__check
+{
+    display: flex;
+}
+
+.friendsListWrapper__list__profile__infoWrapper__check button
+{
+    width: 50% !important;
+    margin-right: .4rem;
+    text-wrap: nowrap;
+    font-weight: 550;
+    box-shadow: rgba(0, 0, 0, 0.15) 0.1rem 0.1rem ;
+}
+
+.friendsListWrapper__list__profile__infoWrapper__check--erase
+{
+    background-color: var(--button-erase-color);
+    color: var(--font-color);
+}
+
+.friendsListWrapper__list__profile__infoWrapper__check--erase:hover
+{
+    background-color: var(--button-erase-hover);
+
+}
+
+
+/* Profile */
+main .profile
+{
+    min-height: 100vh;
+    background-color: rgba(77, 72, 72, 0.132);
+    font-size: 5rem;
+}
+
