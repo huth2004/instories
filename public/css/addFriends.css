@@ -11,7 +11,7 @@
 
 main{
     position: relative;
-    height: 10000rem;
+    /* height: 10000rem; */
     width: 100%;
     background: var(--main-bg);
     margin-top: var(--header-heigh);
@@ -20,7 +20,6 @@ main{
 /* Header Friends List */
 .friendsListWrapper
 {
-    position: fixed;
     /* width: 25rem; */
     background-color: var(--main-extra-bg);
     border: 1px solid var(--extra-bg);
@@ -31,12 +30,12 @@ main{
 
 .friendsListWrapper__header
 {
-    position: relative;
+    margin-top: 2rem;
     display: flex;
-    justify-content: space-around;
-    padding: 1rem;
     align-items: center;
+    flex-wrap: nowrap;
     text-wrap: nowrap;
+    margin-bottom: 2rem;
 }
 
 .friendsListWrapper__header__icon--back i
@@ -56,7 +55,8 @@ main{
 .friendsListWrapper__list
 {
     overflow-y: scroll;
-    max-height: 80vh;
+    max-height: 75vh;
+    padding: .3rem;
 }
 .friendsListWrapper__list__profile
 {
@@ -74,8 +74,8 @@ main{
 .friendsListWrapper__list__profile__avatar
 {
     margin: 1rem 0;
-    margin-left: 1rem;
-    width: 4.5rem;
+    margin-left: .6rem;
+    width: 20%;
     border-color: var(--font-color);
 }
 
@@ -126,5 +126,6 @@ main .profile
     min-height: 100vh;
     background-color: rgba(77, 72, 72, 0.132);
     font-size: 5rem;
+    overflow-y: scroll;
 }
 
