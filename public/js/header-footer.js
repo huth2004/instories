@@ -1,9 +1,13 @@
 $(".search-bar__input").focus(function(){
     $(".search-bar__icon").addClass("hide")
+    $(".navbar-left__qrcode").addClass("hide")
+    $(".search__enter-btn").removeClass("hide")
 })
 
 $(".search-bar__input").focusout(function(){
     $(".search-bar__icon").removeClass("hide")
+    $(".navbar-left__qrcode").removeClass("hide")
+    $(".search__enter-btn").addClass("hide")
 })
 
 $(".search-bar__input").click(function(event){
@@ -16,5 +20,13 @@ $(document).click(function(event){
     }
 });
 
+$(document).keyup(function(e) {
+    if (e.key === "Escape") { 
+        // $("*").unbind();
+        // $("header").load( "home.html header", function() {});
+        $(".navbar-left-container").attr("data-search-result","false")
+        $(".search-bar__icon").removeClass("hide")
+   }
+});
 
 
