@@ -6,8 +6,8 @@
 
 [data-bs-theme=light]:root{
     --main-bg:rgb(240, 242, 245);
-    --main-extra-bg:rgb(28, 30, 33);
-    --extra-bg:rgb(240, 242, 245);
+    --main-extra-bg: rgb(255,255,255);
+    --extra-bg: rgb(228, 230, 235);
     --font-color:rgb(5, 5, 5);
     --font-extra-color:rgb(101, 103, 107);
 }
