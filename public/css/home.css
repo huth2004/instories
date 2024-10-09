@@ -287,7 +287,7 @@ main {
 .post__footer {
     display: flex;
     font-weight: 600;
-    height: calc(var(--header-heigh)*0.7);
+    height: var(--header-heigh);
     padding-block: 0.25rem;
     margin-inline: 1rem;
 }

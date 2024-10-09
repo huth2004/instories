@@ -234,7 +234,7 @@ input:focus {
     width: 100%;
 }
 
-.navbar__tab a:hover {
+.navbar__tab:not(.navbar__tab--select) a:hover {
     background: var(--extra-bg);
 }
 

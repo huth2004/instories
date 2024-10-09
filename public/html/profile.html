@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../css/config.css">
     <link rel="stylesheet" href="../css/header-footer.css">
     <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/post.css">
 </head>
 
 <body>
@@ -203,7 +204,9 @@
                             <div class="profile__friend-num">100 người bạn</div>
                             <div class="profile__friend-list">
                                 <div class="profile__friend-item icon-box"><i class="bi bi-three-dots"></i></div>
-                                <img class="profile__friend-item" src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                <img class="profile__friend-item"
+                                    src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                    alt="">
                                 <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
                                 <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
                                 <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
@@ -215,17 +218,175 @@
                     </div>
                     <div class="profile__action">
                         <button class="action-1 btn"><i class="bi bi-plus-lg me-1"></i>Thêm vào tin</button>
-                        <button class="action-2 btn"><i class="bi bi-pencil-fill me-1"></i>Chỉnh sửa trang cá nhân</button>
+                        <button class="action-2 btn"><i class="bi bi-pencil-fill me-1"></i>Chỉnh sửa trang cá
+                            nhân</button>
                     </div>
                 </div>
                 <div class="profile__navbar">
-                    <div class="navbar-item active">Bài viết</div>
-                    <div class="navbar-item">Giới thiệu</div>
-                    <div class="navbar-item">Bạn bè</div>
-                    <div class="navbar-item">Ảnh</div>
-                    <div class="navbar-item">Video</div>
-                    <div class="navbar-item">Check-in</div>
-                    <div class="navbar-item">Xem thêm</div>
+                    <div class="profile__tab active"><a href="#">Bài viết</a></div>
+                    <div class="profile__tab"><a href="#">Giới thiệu</a></div>
+                    <div class="profile__tab"><a href="#">Bạn bè</a></div>
+                    <div class="profile__tab tab__hide"><a href="#">Ảnh</a></div>
+                    <div class="profile__tab tab__hide"><a href="#">Video</a></div>
+                    <div class="profile__tab tab__hide"><a href="#">Sự kiện</a></div>
+                    <div class="profile__tab">
+                        <div class="dropdown">
+                            <div class="dropdown-toggle" id="profile__more-btn" data-bs-toggle="dropdown">
+                                Xem thêm
+                            </div>
+                            <ul class="dropdown-menu" aria-labelledby="profile__more-btn">
+                                <li><a class="dropdown-item" href="#">Ảnh</a></li>
+                                <li><a class="dropdown-item" href="#">Video</a></li>
+                                <li><a class="dropdown-item" href="#">Sự kiện</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="profile__more icon-box"><i class="bi bi-three-dots"></i></div>
+                </div>
+            </div>
+            <div class="main__content">
+                <div class="content-container">
+                    <div class="content__info bg-success">
+                        <div class="content__intro">
+                        </div>
+                        <div class="content__friend">
+                        </div>
+                    </div>
+                    <div class="content__post">
+                        <div class="post-container">
+                            <div class="post-card">
+                                <div class="post__header">
+                                    <div class="post__info">
+                                        <img class="post__avt rounded" src="../images/avatar/user.jpg" alt="">
+                                        <div class="post__detail">
+                                            <div class="post__name">Hữu Thọ</div>
+                                            <div class="post__status">
+                                                <span>5 phút</span>
+                                                <span>•</span>
+                                                <span><i class="bi bi-globe-asia-australia"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="post__more rounded-circle icon-box">
+                                            <i class="bi bi-three-dots"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="post__content">
+                                    Đây là dự án Công nghệ web xây dựng bằng HTML, CSS, JS, PHP, MySQL, Bootstrap.
+                                </div>
+                                <div class="post__footer">
+                                    <div class="post__btn">
+                                        <div class="post__like bg-succes">
+                                            <i class="fa-regular fa-heart fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__cmt bg-dange">
+                                            <i class="fa-regular fa-comment fa-flip-horizontal fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__share bg-warnin">
+                                            <i class="fa-regular fa-paper-plane fs-5"></i>
+                                            <p>99</p>
+                                        </div>
+                                    </div>
+                                    <div class="post__view">
+                                        <i class="bi bi-eye-fill fs-6"></i>
+                                        <p>99 views</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="post-card">
+                                <div class="post__header">
+                                    <div class="post__info">
+                                        <img class="post__avt rounded" src="../images/avatar/user.jpg" alt="">
+                                        <div class="post__detail">
+                                            <div class="post__name">Hữu Thọ</div>
+                                            <div class="post__status">
+                                                <span>5 phút</span>
+                                                <span>•</span>
+                                                <span><i class="bi bi-globe-asia-australia"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="post__more rounded-circle icon-box">
+                                            <i class="bi bi-three-dots"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="post__content">
+                                    Đây là dự án Công nghệ web xây dựng bằng HTML, CSS, JS, PHP, MySQL, Bootstrap.
+                                </div>
+                                <div class="post__media">
+                                    <img class="post__img" src="../images/avatar/user.jpg" alt="">
+                                </div>
+                                <div class="post__footer">
+                                    <div class="post__btn">
+                                        <div class="post__like bg-succes">
+                                            <i class="fa-regular fa-heart fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__cmt bg-dange">
+                                            <i class="fa-regular fa-comment fa-flip-horizontal fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__share bg-warnin">
+                                            <i class="fa-regular fa-paper-plane fs-5"></i>
+                                            <p>99</p>
+                                        </div>
+                                    </div>
+                                    <div class="post__view">
+                                        <i class="bi bi-eye-fill fs-6"></i>
+                                        <p>99 views</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="post-card">
+                                <div class="post__header">
+                                    <div class="post__info">
+                                        <img class="post__avt rounded" src="../images/avatar/user.jpg" alt="">
+                                        <div class="post__detail">
+                                            <div class="post__name">Hữu Thọ</div>
+                                            <div class="post__status">
+                                                <span>5 phút</span>
+                                                <span>•</span>
+                                                <span><i class="bi bi-globe-asia-australia"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="post__more rounded-circle icon-box">
+                                            <i class="bi bi-three-dots"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="post__content">
+                                    Đây là dự án Công nghệ web xây dựng bằng HTML, CSS, JS, PHP, MySQL, Bootstrap.
+                                </div>
+                                <div class="post__media">
+                                    <video class="post__video" src="../videos/boostrap.mp4" controls></video>
+                                </div>
+                                <div class="post__footer">
+                                    <div class="post__btn">
+                                        <div class="post__like bg-succes">
+                                            <i class="fa-regular fa-heart fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__cmt bg-dange">
+                                            <i class="fa-regular fa-comment fa-flip-horizontal fs-4"></i>
+                                            <p>99</p>
+                                        </div>
+                                        <div class="post__share bg-warnin">
+                                            <i class="fa-regular fa-paper-plane fs-5"></i>
+                                            <p>99</p>
+                                        </div>
+                                    </div>
+                                    <div class="post__view">
+                                        <i class="bi bi-eye-fill fs-6"></i>
+                                        <p>99 views</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
