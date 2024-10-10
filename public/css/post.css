@@ -7,6 +7,7 @@
 .post-card {
     background-color: var(--main-extra-bg);
     border-radius: 0.75rem;
+    box-shadow: rgba(0, 0, 0, 0.1) 0.1rem 0.1rem 0.1rem;
 }
 
 .post__header {

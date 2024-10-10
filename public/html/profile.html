@@ -222,7 +222,11 @@
                             nhân</button>
                     </div>
                 </div>
-                <div class="profile__navbar">
+                <div class="profile__navbar" data-fixed="false">
+                    <div class="navbar__profile" onclick='scrollToTop()'>
+                        <img class="navbar__avt" src="../images/avatar/user.jpg" alt="">
+                        <div class="navbar__name">Hữu Thọ</div>
+                    </div>
                     <div class="profile__tab active"><a href="#">Bài viết</a></div>
                     <div class="profile__tab"><a href="#">Giới thiệu</a></div>
                     <div class="profile__tab"><a href="#">Bạn bè</a></div>
@@ -246,10 +250,74 @@
             </div>
             <div class="main__content">
                 <div class="content-container">
-                    <div class="content__info bg-success">
-                        <div class="content__intro">
-                        </div>
-                        <div class="content__friend">
+                    <div class="content__info">
+                        <div class="info-container">
+                            <div class="content__intro info-card">
+                                <div class="card__header">
+                                    <div class="header__title">Giới thiệu</div>
+                                </div>
+                                <div class="card__main">
+                                    <div class="card__txt text-center">Hello World</div>
+                                    <div class="card__btn">Chỉnh sửa tiểu sử</div>
+                                    <div class="card__txt"><i class="bi bi-house-door-fill me-2"></i>Sống tại <b>Cần Thơ</b> (thành phố)</div>
+                                    <div class="card__txt"><i class="bi bi-person-square me-2"></i>Giới tính: <b>Nam</b> - Năm sinh: <b>2004</b></div>
+                                    <div class="card__txt"><i class="bi bi-clock-fill me-2"></i>Tham gia vào <b>Tháng 10 năm 2024</b></div>
+                                    <div class="card__btn">Chỉnh sửa chi tiết</div>
+                                </div>
+                            </div>
+                            <div class="content__friend info-card">
+                                <div class="card__header">
+                                    <span class="d-flex justify-content-between align-items-center">
+                                        <div class="header__title">Bạn bè</div>
+                                        <div class="header__detail">Xem tất cả bạn bè</div>
+                                    </span>
+                                    <div class="header__num">100 người bạn</div>
+                                </div>
+                                <div class="card__main container-fluid gx-0 gy-0">
+                                    <div class="row gx-0">
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 1</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 2</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 3</div>
+                                        </div>
+                                    </div>
+                                    <div class="row gx-0">
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 4</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 5</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 6</div>
+                                        </div>
+                                    </div>
+                                    <div class="row gx-0">
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 7</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 8</div>
+                                        </div>
+                                        <div class="col">
+                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
+                                            <div class="card__txt">User 9</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="content__post">
@@ -418,7 +486,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/header-footer.js"></script>
-    <script src="../js/home.js"></script>
+    <script src="../js/profile.js"></script>
 </body>
 
 </html>
