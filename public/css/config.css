@@ -33,6 +33,12 @@ body{
     background-color: var(--main-bg);
 }
 
+header,
+footer,
+main{
+    width: 100%;
+}
+
 a{
     text-decoration: none;
     color: var(--font-color);
@@ -42,6 +48,19 @@ ul{
     list-style: none;
     padding: 0;
     margin: 0;
+}
+
+input {
+    border: 0;
+    outline: 0;
+}
+
+input:focus {
+    outline: none !important;
+}
+
+input::-webkit-search-cancel-button {
+    display: none;
 }
 
 svg{

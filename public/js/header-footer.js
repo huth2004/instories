@@ -1,22 +1,18 @@
-$(".search-bar__input").focus(function(){
-    $(".search-bar__icon").addClass("hide")
-    $(".navbar-left__qrcode").addClass("hide")
-    $(".search__enter-btn").removeClass("hide")
+$("#nav__input--search").focus(function(){
+    $("#nav__main-1").attr("data-search-focus","true")
 })
 
-$(".search-bar__input").focusout(function(){
-    $(".search-bar__icon").removeClass("hide")
-    $(".navbar-left__qrcode").removeClass("hide")
-    $(".search__enter-btn").addClass("hide")
+$("#nav__input--search").focusout(function(){
+    $("#nav__main-1").attr("data-search-focus","false")
 })
 
-$(".search-bar__input").click(function(event){
-    $(".navbar-left-container").attr("data-search-result","true")
+$("#nav__input--search").click(function(event){
+    $("#nav__content--block-1").attr("data-search-result","true")
 });
 
 $(document).click(function(event){
-    if(!$(event.target).closest(".search-area__result").length && !event.target.className.includes("search-bar__input")){
-        $(".navbar-left-container").attr("data-search-result","false")
+    if(!$(event.target).closest("#nav__dropdown--result").length && !event.target.className.includes("nav__input--search")){
+        $("#nav__content--block-1").attr("data-search-result","false")
     }
 });
 
@@ -24,8 +20,8 @@ $(document).keyup(function(e) {
     if (e.key === "Escape") { 
         // $("*").unbind();
         // $("header").load( "home.html header", function() {});
-        $(".navbar-left-container").attr("data-search-result","false")
-        $(".search-bar__icon").removeClass("hide")
+        $("#nav__content--block1").attr("data-search-result","false")
+        $("#nav__main1").attr("data-search-focus","false")
    }
 });
 

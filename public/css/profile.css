@@ -4,7 +4,6 @@ main {
     margin-top: var(--header-heigh);
     margin-bottom: var(--header-heigh);
     padding: 0!important;
-    overflow: hidden;
 }
 
 .main-container{
@@ -162,7 +161,7 @@ main {
     box-shadow: rgba(0, 0, 0, 0.1) 0.1rem 0.1rem 0.1rem;
 }
 
-.profile__navbar::before{
+[data-fixed="true"].profile__navbar::before{
     content: "";
     position: absolute;
     top: 0;
@@ -172,7 +171,7 @@ main {
     background-color: var(--main-extra-bg);
 }
 
-.profile__navbar::after{
+[data-fixed="true"].profile__navbar::after{
     content: "";
     position: absolute;
     top: 0;
