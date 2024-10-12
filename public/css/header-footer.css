@@ -196,15 +196,15 @@ footer.nav {
     align-content: center;
 }
 
-.nav__tab:not(.nav__tab--select) a:hover {
+.nav__tab:not(.nav__tab--active) a:hover {
     background: var(--extra-bg);
 }
 
-.nav__tab--select {
+.nav__tab--active {
     border-bottom-color: var(--main-color);
 }
 
-.nav__tab--select i {
+.nav__tab--active i {
     color: var(--main-color);
 }
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Profile</title>
+    <title>Trang cá nhân</title>
 
     <!-- Link Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -77,20 +77,26 @@
                         <ul>
                             <li>
                                 <a class="d-flex justify-content-center" href="#">
-                                    <img class="rounded-circle" src="../images/logo/logo.png" alt="">
-                                    <p>User 1</p>
+                                    <img class="rounded-circle"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <p>Thanh Phúc</p>
                                 </a>
                             </li>
                             <li>
                                 <a class="d-flex justify-content-center" href="#">
-                                    <img class="rounded-circle" src="../images/logo/logo.png" alt="">
-                                    <p>User 2</p>
+                                    <img class="rounded-circle"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <p>Thanh Phúc</p>
                                 </a>
                             </li>
                             <li>
                                 <a class="d-flex justify-content-center" href="#">
-                                    <img class="rounded-circle" src="../images/logo/logo.png" alt="">
-                                    <p>User 3</p>
+                                    <img class="rounded-circle"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <p>Thanh Phúc</p>
                                 </a>
                             </li>
                         </ul>
@@ -99,25 +105,25 @@
             </div>
             <div class="nav__inner nav__inner--mid d-none col-0 d-sm-flex col-sm-4 col-md-6">
                 <div class="nav__content nav__content--flex">
-                    <div class="nav__tab nav__tab--home nav__tab--select" data-bs-toggle="tooltip"
-                        data-bs-placement="bottom" title="Trang chủ">
-                        <a href="#"><i class="fa-solid fa-house"></i></a>
+                    <div class="nav__tab nav__tab--home" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                        title="Trang chủ">
+                        <a href="home.html"><i class="fa-solid fa-house"></i></a>
                     </div>
                     <div class="nav__tab nav__tab--friend" data-bs-toggle="tooltip" data-bs-placement="bottom"
                         title="Bạn bè">
-                        <a href="listFriends.html"><i class="bi bi-people-fill"></i></a>
+                        <a href="friend.html"><i class="bi bi-people-fill"></i></a>
                     </div>
-                    <div class="nav__tab nav__tab--profile" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                        title="Trang cá nhân">
-                        <a href="profile.html"><i class="bi bi-person-circle"></i></a>
+                    <div class="nav__tab nav__tab--profile nav__tab--active" data-bs-toggle="tooltip"
+                        data-bs-placement="bottom" title="Trang cá nhân">
+                        <a href="#"><i class="bi bi-person-circle"></i></a>
                     </div>
                     <div class="nav__tab nav__tab--like" data-bs-toggle="tooltip" data-bs-placement="bottom"
                         title="Yêu thích">
-                        <a href="#"><i class="bi bi-heart-fill"></i></a>
+                        <a href="like.html"><i class="bi bi-heart-fill"></i></a>
                     </div>
                     <div class="nav__tab nav__tab--menu" data-bs-toggle="tooltip" data-bs-placement="bottom"
                         title="Menu">
-                        <a href="#"><i class="bi bi-grid-3x3-gap-fill"></i></a>
+                        <a href="menu.html"><i class="bi bi-grid-3x3-gap-fill"></i></a>
                     </div>
                 </div>
             </div>
@@ -161,142 +167,204 @@
         </div>
     </header>
 
-    <main class="main-block container-fluid">
-        <div class="main-container">
-            <div class="main__profile">
-                <div class="profile__cover">
-                    <img class="cover__img" src="../images/avatar/user.jpg" alt="">
-                    <div class="cover__add"><i class="bi bi-camera-fill fs-6"></i>
-                        <p class="d-none d-md-flex">Thêm ảnh bìa</p>
+    <main>
+        <div class="profile">
+            <div class="profile__header">
+                <div class="profile__inner profile__inner--header">
+                    <div class="profile__cover">
+                        <img src="../images/avatar/user.jpg" alt="">
+                        <button aria-label="add-cover">
+                            <i class="bi bi-camera-fill fs-6"></i>
+                            <p class="d-none d-md-flex">Thêm ảnh bìa</p>
+                        </button>
                     </div>
-                </div>
-                <div class="profile__info">
-                    <div class="profile__avt">
-                        <img class="avt__img" src="../images/avatar/user.jpg" alt=""></img>
-                    </div>
-                    <div class="profile__desc">
-                        <h1 class="profile__name">Hữu Thọ</h1>
-                        <div class="profile__friend">
-                            <div class="profile__friend-num">100 người bạn</div>
-                            <div class="profile__friend-list">
-                                <div class="profile__friend-item icon-box"><i class="bi bi-three-dots"></i></div>
-                                <img class="profile__friend-item"
-                                    src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
-                                    alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
-                                <img class="profile__friend-item" src="../images/avatar/user.jpg" alt="">
+                    <div class="profile__info">
+                        <div class="profile__avt">
+                            <img src="../images/avatar/user.jpg" alt=""></img>
+                            <button aria-label="add-avt">
+                                <i class="bi bi-camera-fill fs-6"></i>
+                            </button>
+                        </div>
+                        <div class="profile__desc">
+                            <h1 class="profile__name">Hữu Thọ</h1>
+                            <div class="profile__friend">
+                                <a class="profile__detail profile__detail--friend" href="#">100 người bạn</a>
+                                <div class="profile__list profile__list--friend">
+                                    <div class="icon-box"><i class="bi bi-three-dots"></i></div>
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                    <img class="profile__friend-item"
+                                        src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                        alt="">
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="profile__action">
-                        <button class="action-1 btn"><i class="bi bi-plus-lg me-1"></i>Thêm vào tin</button>
-                        <button class="action-2 btn"><i class="bi bi-pencil-fill me-1"></i>Chỉnh sửa trang cá
-                            nhân</button>
-                    </div>
-                </div>
-                <div class="profile__navbar" data-fixed="false">
-                    <div class="navbar__profile" onclick='scrollToTop()'>
-                        <img class="navbar__avt" src="../images/avatar/user.jpg" alt="">
-                        <div class="navbar__name">Hữu Thọ</div>
-                    </div>
-                    <div class="profile__tab active"><a href="#">Bài viết</a></div>
-                    <div class="profile__tab"><a href="#">Giới thiệu</a></div>
-                    <div class="profile__tab"><a href="#">Bạn bè</a></div>
-                    <div class="profile__tab tab__hide"><a href="#">Ảnh</a></div>
-                    <div class="profile__tab tab__hide"><a href="#">Video</a></div>
-                    <div class="profile__tab tab__hide"><a href="#">Sự kiện</a></div>
-                    <div class="profile__tab">
-                        <div class="dropdown">
-                            <div class="dropdown-toggle" id="profile__more-btn" data-bs-toggle="dropdown">
-                                Xem thêm
-                            </div>
-                            <ul class="dropdown-menu" aria-labelledby="profile__more-btn">
-                                <li><a class="dropdown-item" href="#">Ảnh</a></li>
-                                <li><a class="dropdown-item" href="#">Video</a></li>
-                                <li><a class="dropdown-item" href="#">Sự kiện</a></li>
-                            </ul>
+                        <div class="profile__action">
+                            <button class="profile__btn profile__btn--primary btn">
+                                <i class="bi bi-plus-lg fs-6 me-2"></i>
+                                Thêm vào tin
+                            </button>
+                            <button class="profile__btn profile__btn--secondary btn">
+                                <i class="bi bi-pencil-fill fs-6 me-2"></i>
+                                Chỉnh sửa trang cá nhân
+                            </button>
+    
+                            <!-- <button class="profile__btn profile__btn--primary btn">
+                                <i class="bi bi-person-plus-fill fs-5 me-2"></i>
+                                Thêm bạn bè
+                            </button>
+                            <button class="profile__btn profile__btn--secondary btn">
+                                <i class="bi bi-messenger fs-6 me-2"></i>
+                                 Nhắn tin
+                            </button> -->
+    
+                            <!-- <button class="profile__btn profile__btn--secondary btn">
+                                <i class="bi bi-person-check-fill fs-5 me-2"></i>
+                                Bạn bè
+                            </button>
+                            <button class="profile__btn profile__btn--primary btn">
+                                <i class="bi bi-messenger fs-6 me-2"></i>
+                                 Nhắn tin
+                            </button> -->
+    
+                            <!-- <button class="profile__btn profile__btn--primary btn">
+                                <i class="bi bi-person-check-fill fs-5 me-2"></i>
+                                Chấp nhận
+                            </button>
+                            <button class="profile__btn profile__btn--secondary btn">
+                                <i class="bi bi-messenger fs-6 me-2"></i>
+                                 Nhắn tin
+                            </button> -->
                         </div>
                     </div>
-                    <div class="profile__more icon-box"><i class="bi bi-three-dots"></i></div>
+                    <div class="profile__nav" data-nav-fixed="false">
+                        <div class="profile__nav__user" onclick='scrollToTop()'>
+                            <img src="../images/avatar/user.jpg" alt="">
+                            <p>Hữu Thọ</p>
+                        </div>
+                        <div class="profile__nav__tab profile__nav__tab--active"><a href="#">Bài viết</a></div>
+                        <div class="profile__nav__tab"><a href="#">Giới thiệu</a></div>
+                        <div class="profile__nav__tab"><a href="#">Bạn bè</a></div>
+                        <div class="profile__nav__tab profile__nav__tab--hide"><a href="#">Ảnh</a></div>
+                        <div class="profile__nav__tab profile__nav__tab--hide"><a href="#">Video</a></div>
+                        <div class="profile__nav__tab profile__nav__tab--hide"><a href="#">Sự kiện</a></div>
+                        <div class="profile__nav__tab">
+                            <div class="dropdown">
+                                <div class="dropdown-toggle" id="profile__more-btn" data-bs-toggle="dropdown">
+                                    Xem thêm
+                                </div>
+                                <ul class="dropdown-menu" aria-labelledby="profile__more-btn">
+                                    <li><a class="dropdown-item" href="#">Ảnh</a></li>
+                                    <li><a class="dropdown-item" href="#">Video</a></li>
+                                    <li><a class="dropdown-item" href="#">Sự kiện</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="profile__more icon-box"><i class="bi bi-three-dots"></i></div>
+                    </div>
                 </div>
             </div>
-            <div class="main__content">
-                <div class="content-container">
-                    <div class="content__info">
-                        <div class="info-container">
-                            <div class="content__intro info-card">
-                                <div class="card__header">
-                                    <div class="header__title">Giới thiệu</div>
-                                </div>
-                                <div class="card__main">
-                                    <div class="card__txt text-center">Hello World</div>
-                                    <div class="card__btn">Chỉnh sửa tiểu sử</div>
-                                    <div class="card__txt"><i class="bi bi-house-door-fill me-2"></i>Sống tại <b>Cần Thơ</b> (thành phố)</div>
-                                    <div class="card__txt"><i class="bi bi-person-square me-2"></i>Giới tính: <b>Nam</b> - Năm sinh: <b>2004</b></div>
-                                    <div class="card__txt"><i class="bi bi-clock-fill me-2"></i>Tham gia vào <b>Tháng 10 năm 2024</b></div>
-                                    <div class="card__btn">Chỉnh sửa chi tiết</div>
+            <div class="profile__content">
+                <div class="profile__inner profile__inner--content">
+                    <div class="profile__overview">
+                        <div class="profile__card profile__card--intro">
+                            <div class="profile__card__header">
+                                <div class="profile__card__heading">
+                                    Giới thiệu
                                 </div>
                             </div>
-                            <div class="content__friend info-card">
-                                <div class="card__header">
-                                    <span class="d-flex justify-content-between align-items-center">
-                                        <div class="header__title">Bạn bè</div>
-                                        <div class="header__detail">Xem tất cả bạn bè</div>
-                                    </span>
-                                    <div class="header__num">100 người bạn</div>
+                            <div class="profile__card__content">
+                                <div class="profile__card__txt text-center">Hello World</div>
+                                <div class="profile__card__btn">Chỉnh sửa tiểu sử</div>
+                                <div class="profile__card__txt"><i class="bi bi-house-door-fill me-2"></i>Sống tại <b>Cần
+                                        Thơ</b> (thành phố)</div>
+                                <div class="profile__card__txt"><i class="bi bi-person-square me-2"></i>Giới tính: <b>Nam</b>
+                                    - Năm sinh: <b>2004</b></div>
+                                <div class="profile__card__txt"><i class="bi bi-clock-fill me-2"></i>Tham gia vào <b>Tháng 10
+                                        năm 2024</b></div>
+                                <div class="profile__card__btn">Chỉnh sửa chi tiết</div>
+                            </div>
+                        </div>
+                        <div class="profile__card profile__card--friend">
+                            <div class="profile__card__header">
+                                <span class="d-flex justify-content-between align-items-center">
+                                    <div class="profile__card__heading">Bạn bè</div>
+                                    <div class="profile__card__action">Xem tất cả bạn bè</div>
+                                </span>
+                                <div class="profile__card__detail">100 người bạn</div>
+                            </div>
+                            <div class="profile__card__content container-fluid gx-0 gy-0">
+                                <div class="row gx-0">
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
                                 </div>
-                                <div class="card__main container-fluid gx-0 gy-0">
-                                    <div class="row gx-0">
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 1</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 2</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 3</div>
-                                        </div>
+                                <div class="row gx-0">
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
                                     </div>
-                                    <div class="row gx-0">
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 4</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 5</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 6</div>
-                                        </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
                                     </div>
-                                    <div class="row gx-0">
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 7</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 8</div>
-                                        </div>
-                                        <div class="col">
-                                            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-                                            <div class="card__txt">User 9</div>
-                                        </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
+                                </div>
+                                <div class="row gx-0">
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
+                                    </div>
+                                    <div class="col">
+                                        <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
+                                            alt="">
+                                        <div class="profile__card__txt">Thanh Phúc</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="content__post">
+                    <div class="profile__post">
                         <div class="post-container">
                             <div class="post-card">
                                 <div class="post__header">
@@ -440,25 +508,24 @@
         <div class="nav__container container-fluid">
             <div class="nav__inner">
                 <div class="nav__content nav__content--flex">
-                    <div class="nav__tab nav__tab--home nav__tab--select" data-bs-toggle="tooltip"
-                        data-bs-placement="bottom" title="Trang chủ">
-                        <a href="#"><i class="fa-solid fa-house"></i></a>
+                    <div class="nav__tab nav__tab--home" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Trang chủ">
+                        <a href="home.html"><i class="fa-solid fa-house"></i></a>
                     </div>
-                    <div class="nav__tab nav__tab--friend" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                    <div class="nav__tab nav__tab--friend" data-bs-toggle="tooltip" data-bs-placement="top"
                         title="Bạn bè">
-                        <a href="listFriends.html"><i class="bi bi-people-fill"></i></a>
+                        <a href="friend.html"><i class="bi bi-people-fill"></i></a>
                     </div>
-                    <div class="nav__tab nav__tab--profile" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                        title="Trang cá nhân">
-                        <a href="profile.html"><i class="bi bi-person-circle"></i></a>
+                    <div class="nav__tab nav__tab--profile nav__tab--active" data-bs-toggle="tooltip"
+                        data-bs-placement="top" title="Trang cá nhân">
+                        <a href="#"><i class="bi bi-person-circle"></i></a>
                     </div>
-                    <div class="nav__tab nav__tab--like" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                    <div class="nav__tab nav__tab--like" data-bs-toggle="tooltip" data-bs-placement="top"
                         title="Yêu thích">
-                        <a href="#"><i class="bi bi-heart-fill"></i></a>
+                        <a href="like.html"><i class="bi bi-heart-fill"></i></a>
                     </div>
-                    <div class="nav__tab nav__tab--menu" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                        title="Menu">
-                        <a href="#"><i class="bi bi-grid-3x3-gap-fill"></i></a>
+                    <div class="nav__tab nav__tab--menu" data-bs-toggle="tooltip" data-bs-placement="top" title="Menu">
+                        <a href="menu.html"><i class="bi bi-grid-3x3-gap-fill"></i></a>
                     </div>
                 </div>
             </div>

@@ -1,11 +1,11 @@
 $(document).scroll(function() {
-    const e1 = document.getElementsByClassName("main__content")[0];
+    const e1 = document.getElementsByClassName("profile__content")[0];
     const rect = e1.getBoundingClientRect();
-    const e2 = document.getElementsByClassName("profile__navbar")[0];
-    if(rect.y <= 111){
-        e2.setAttribute("data-fixed","true");
+    const e2 = document.getElementsByClassName("profile__nav")[0];
+    if(rect.y <= 120){
+        e2.setAttribute("data-nav-fixed","true");
     }
-    else if(rect.y > 111){
-        e2.setAttribute("data-fixed","false");
+    else if(rect.y > 120){
+        e2.setAttribute("data-nav-fixed","false");
     }
 });
