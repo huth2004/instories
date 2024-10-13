@@ -6,6 +6,7 @@ class App
     private $__route;
     function __construct()
     {
+        self::$app = $this;
         $this->__controller = 'home';
         $this->__action = 'index';
         $this->__params = [];
