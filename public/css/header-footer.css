@@ -182,6 +182,7 @@ footer.nav {
 
 .nav__tab {
     flex-grow: 1;
+    flex-basis: 100%;
     align-self: stretch;
     text-align: center;
     font-size: 1.3rem;
