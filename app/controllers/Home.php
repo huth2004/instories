@@ -4,6 +4,7 @@ class Home extends Controller{
     function index(){
         $this->model = $this->loadModel($this->model);
         $data = $this->model->getData();
-        $this->renderView('page/home',$data);
+        $data1= $this->model->get();
+        $this->renderView('page/home',$data1);
     }
 }
