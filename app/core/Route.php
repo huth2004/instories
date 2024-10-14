@@ -1,10 +1,9 @@
 <?php
-namespace App\Core;
 class Route{
 
     public function handleRoute($url)
     {
-        global $routes;
+        $routes = Config::get('routes');
         $url = trim($url, '/');
         if (empty($url))
             $url = "/";

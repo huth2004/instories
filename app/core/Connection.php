@@ -1,8 +1,4 @@
 <?php
-namespace App\Core;
-use PDO;
-use Exception;
-use App;
 class Connection{
     private static $instance = null,$pdo = null;
     private function __construct($config){

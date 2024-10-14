@@ -1,10 +1,8 @@
 <?php
-namespace App\Core;
-use PDO;
 abstract class Model extends Database{
     public function __construct()
     {
-        parent::__construct();
+        parent::__construct(Config::get('database'));
     }
     abstract function tableFill();
     abstract function fieldFill();

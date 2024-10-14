@@ -1,6 +1,4 @@
 <?php
-namespace App;
-use App\Core\Route;
 class App
 {
     static public $app;
@@ -66,7 +64,6 @@ class App
 
         // Param
         $this->__params = array_values($urlArr);
-
         // Thực thi
         if (method_exists($this->__controller, $this->__action))
         {

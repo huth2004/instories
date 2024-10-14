@@ -1,4 +1,11 @@
 <?php
+// require_once __DIR__ . '/libraries/Psr4AutoloaderClass.php';
+// $loader = new Psr4AutoloaderClass;
+// $loader->register();
+// $loader->addNamespace('App\Models', __DIR__ . '/app/models');
+// $loader->addNamespace('App\Controllers', __DIR__ . '/app/controllers');
+// $loader->addNamespace('App\Core', __DIR__ . '/app/core');
+// $loader->addNamespace('App', __DIR__ . '/app');
 //directory root
 define('DIR_ROOT',__DIR__);
 
@@ -13,17 +20,19 @@ if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on') {
 }
 define('WEB_ROOT',$web_root);
 
+require_once DIR_ROOT . '/app/core/Config.php';
 //load DB
-if (!empty($config['database']))
+if (!empty(Config::get('database')))
 {
-    require_once DIR_ROOT . '/core/Connection.php';
-    require_once DIR_ROOT . '/core/Database.php';
+    require_once DIR_ROOT . '/app/core/Connection.php';
+    require_once DIR_ROOT . '/app/core/QueryBuilder.php';
+    require_once DIR_ROOT . '/app/core/Database.php';
 }
 
 //load app
-require_once DIR_ROOT . '/core/Route.php';
+require_once DIR_ROOT . '/app/core/Route.php';
 require_once DIR_ROOT . '/app/App.php';
 
 //load core
-require_once DIR_ROOT . '/core/Controller.php';
-require_once DIR_ROOT . '/core/Model.php';
+require_once DIR_ROOT . '/app/core/Controller.php';
+require_once DIR_ROOT . '/app/core/Model.php';

@@ -1,6 +1,4 @@
 <?php
-namespace App\Core;
-use PDO;
 trait QueryBuilder{
     public $tableName='';
     public $selectField ='*';

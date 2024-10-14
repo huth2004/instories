@@ -1,15 +1,11 @@
 <?php
-namespace App\Core;
-use PDO;
-use Exception;
-use App;
 class Database
 {
     private $pdo;
     use QueryBuilder;
     public function __construct($config)
     {
-        $this->pdo = Connection::getInstance($config['database']);
+        $this->pdo = Connection::getInstance($config);
     }
     public function query($sql, $data = [])
     {
