@@ -58,7 +58,6 @@
     padding-bottom: 1rem;
     font-size: 1rem;
     color: var(--font-color);
-    border-bottom: var(--extra-bg) solid 0.1rem;
 }
 
 .post__img,
@@ -75,6 +74,7 @@
     height: var(--header-heigh);
     padding-block: 0.25rem;
     margin-inline: 1rem;
+    border-top: var(--extra-bg) solid 0.1rem;
 }
 
 .post__btn{
@@ -113,4 +113,45 @@
 .post__view p{
     font-size: 0.8rem;
     padding-top: 0.8rem;
+}
+
+.post__upload{
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    border-radius: calc(var(--header-heigh)*0.9);
+    background-color: var(--extra-bg);
+}
+
+.post__upload:hover{
+    filter: var(--brightness);
+}
+
+.post__upload p{
+    margin-block: auto;
+    margin-left: 1rem;
+}
+
+.post__option{
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    width: 100%;
+    padding-block: 0.25rem;
+}
+
+.post__item{
+    flex-grow: 1;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 0.5rem;
+}
+
+.post__item:hover{
+    background-color: var(--extra-bg);
+}
+
+.post__item span{
+    margin-block: auto;
 }

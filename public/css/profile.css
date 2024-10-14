@@ -8,6 +8,7 @@ main {
 
 .profile{
     display: block;
+    width: 100%;
 }
 
 .profile__header{
@@ -371,6 +372,11 @@ main {
     aspect-ratio: 1/1;
     border-radius: 0.5rem;
     object-fit: cover;
+}
+
+.profile__card__option{
+    display: flex;
+    gap: 0.5rem;
 }
 
 [data-nav-fixed="false"] .profile__nav__user{
