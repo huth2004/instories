@@ -8,6 +8,7 @@ main {
 
 .profile{
     display: block;
+    width: 100%;
 }
 
 .profile__header{
