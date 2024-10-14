@@ -13,16 +13,6 @@ if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on') {
 }
 define('WEB_ROOT',$web_root);
 
-//load config
-$configs_dir=scandir(DIR_ROOT . '/configs');
-if(!empty($configs_dir)){
-    foreach($configs_dir as $item){
-        if($item!='.' && $item!='..' && file_exists(DIR_ROOT . "/configs/{$item}")){
-            require_once DIR_ROOT . "/configs/{$item}";
-        }
-    }
-}
-
 //load DB
 if (!empty($config['database']))
 {

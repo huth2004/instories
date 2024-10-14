@@ -1,6 +1,10 @@
 <?php
+namespace App\Core;
+use PDO;
+use Exception;
+use App;
 class Connection{
-    private static $instance = null,$conn = null;
+    private static $instance = null,$pdo = null;
     private function __construct($config){
         try{
             //dns
@@ -11,7 +15,7 @@ class Connection{
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
             ];
             //connection
-            self::$conn = new PDO($dns,$config['user'],$config['pass'],$option);
+            self::$pdo = new PDO($dns,$config['user'],$config['pass'],$option);
         }
         catch(Exception $ex){
             $mess=$ex->getMessage();
@@ -22,7 +26,7 @@ class Connection{
     public static function getInstance($config){
         if(self::$instance == null){
             $connection = new Connection($config);
-            self::$instance=self::$conn;
+            self::$instance=self::$pdo;
         }
         return self::$instance;
     }
