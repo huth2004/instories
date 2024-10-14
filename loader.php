@@ -23,6 +23,13 @@ if(!empty($configs_dir)){
     }
 }
 
+//load DB
+if (!empty($config['database']))
+{
+    require_once DIR_ROOT . '/core/Connection.php';
+    require_once DIR_ROOT . '/core/Database.php';
+}
+
 //load app
 require_once DIR_ROOT . '/core/Route.php';
 require_once DIR_ROOT . '/app/App.php';

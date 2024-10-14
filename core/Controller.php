@@ -1,6 +1,5 @@
 <?php
 class Controller{
-    public $db;
     public function loadModel($model){
         if(file_exists(DIR_ROOT.'/app/models/'.$model.'.php')){
             require_once DIR_ROOT.'/app/models/'.$model.'.php';
