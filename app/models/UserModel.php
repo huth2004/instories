@@ -1,13 +1,15 @@
 <?php
 class UserModel extends Model{
+    public function __construct(){
+        parent::__construct();
+    }
     public function tableFill(){
         return 'users';
     }
     public function fieldFill(){
-        return 'user_id, name, avatar, cover, gender, birth, address, bio, role, created_at';
+        return '*';
     }
     public function primaryKey(){
         return 'user_id';
-    }
-    
+    }    
 }
