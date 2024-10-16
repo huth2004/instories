@@ -172,8 +172,7 @@ trait QueryBuilder
     }
     public function first()
     {
-        $this->limit(1);
-        $this->prepare();
+        $this->buildQuery();
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         if (!empty($query)) {
