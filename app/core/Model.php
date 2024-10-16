@@ -1,8 +1,9 @@
 <?php
 abstract class Model extends Database{
+    protected $db;
     public function __construct()
     {
-        parent::__construct(Config::get('database'));
+        $this->db = new Database(Config::get('database'));
     }
     abstract function tableFill();
     abstract function fieldFill();
@@ -10,28 +11,16 @@ abstract class Model extends Database{
     public function all(){
         $tableName = $this->tableFill();
         $fieldSelect = $this->fieldFill();
-        if(empty($fieldSelect)){
-            $fieldSelect='*';
-        }
-        $sql="SELECT $fieldSelect FROM $tableName";
-        $query=$this->query($sql);
-        if(!empty($query)){
-            return $query->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return false;
+        $data = $this->db->table(  $tableName)->select($fieldSelect)->get();
+        return $data;
     }
     public function find($id){
         $tableName = $this->tableFill();
         $fieldSelect = $this->fieldFill();
         $primaryKey = $this->primaryKey();
-        if(empty($fieldSelect)){
-            $fieldSelect='*';
-        }
-        $sql="SELECT $fieldSelect FROM $tableName WHERE $primaryKey=':id'";
-        $query=$this->query($sql,['id'=>$id]);
-        if(!empty($query)){
-            return $query->fetch(PDO::FETCH_ASSOC);
-        }
-        return false;
+        $data = $this->db->table($tableName)->select()->
+        where($primaryKey, "=", $id)
+        ->first();
+        return $data;
     }
 }
