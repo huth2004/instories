@@ -5,7 +5,7 @@ class Database
     private $pdo;
     public function __construct($config)
     {
-        $this->pdo = Connection::getInstance($config);
+        $this->pdo = Connection::getInstance($config)->getPDO();
     }
     public function query($sql, $params = [])
     {
@@ -24,7 +24,7 @@ class Database
             }
         } catch (Exception $e) {
             App::$app->loadError("database", ["message" => $e->getMessage()]);
-            die();
+            // die();
         }
         return $status ? $stmt : false;
     }
