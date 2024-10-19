@@ -22,12 +22,7 @@ class Config {
             'user' => '',
             'pass' => ''
         ],
-        'database' => [
-            'host' => 'localhost',
-            'user' => 'root',
-            'pass' => '',
-            'db' => 'Social'
-        ]
+
     ];
 
     public static function get($key) {

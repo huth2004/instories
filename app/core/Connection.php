@@ -1,18 +1,24 @@
 <?php
+
+namespace App\Core;
+use PDO;
+use App\App;
+use Exception;
+
 class Connection{
     private static $instance = null;
     private $pdo = null;
     private function __construct($config){
         try{
             //dns
-            $dns = 'mysql:dbname='.$config['db'].';host='.$config['host'];
+            $dns = 'mysql:dbname='.$_ENV['DB_NAME'].';host='.$_ENV['DB_HOST'];
             //option
             $option = [
                 PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8',
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
             ];
             //connection
-            $this->pdo = new PDO($dns,$config['user'],$config['pass'],$option);
+            $this->pdo = new PDO($dns,$_ENV['DB_USER'],$_ENV['DB_PASS'],$option);
         }
         catch(Exception $ex){
             $mess=$ex->getMessage();
