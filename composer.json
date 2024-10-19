@@ -1,0 +1,17 @@
+{
+    "name": "tryhard/ct275h01-project-kirito-2004",
+    "type": "library",
+    "authors": [
+        {
+            "name": "tran-thanh-phuc",
+            "email": "phucb2205955@student.ctu.edu.vn"
+        }
+    ],
+    "require": {},
+
+    "autoload": {
+		"psr-4": {
+            "App\\" : "app/"
+		}
+    }
+}
