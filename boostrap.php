@@ -17,6 +17,10 @@ define('WEB_ROOT',$web_root);
 // Load autoload
 require_once "vendor/autoload.php";
 
+// Quản lý biến môi trường
+$dotenv = Dotenv\Dotenv::createImmutable(DIR_ROOT);
+$dotenv->load();
+
 // require_once DIR_ROOT . '/app/core/Config.php';
 
 //load DB

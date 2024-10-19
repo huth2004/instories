@@ -7,7 +7,9 @@
             "email": "phucb2205955@student.ctu.edu.vn"
         }
     ],
-    "require": {},
+    "require": {
+        "vlucas/phpdotenv": "v5.6.0"
+    },
 
     "autoload": {
 		"psr-4": {
