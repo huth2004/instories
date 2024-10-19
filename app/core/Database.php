@@ -1,4 +1,9 @@
 <?php
+
+namespace App\Core;
+use Exception;
+use App\App;
+
 class Database
 {
     use QueryBuilder;

@@ -1,4 +1,7 @@
 <?php
+
+use App\Core\Model;
+
 class UserModel extends Model{
     public function __construct(){
         parent::__construct();

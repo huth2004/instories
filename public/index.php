@@ -1,3 +1,3 @@
 <?php
-require_once "../loader.php";
-$app = new App();
+require_once "../boostrap.php";
+$app = new App\App();

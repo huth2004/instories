@@ -1,4 +1,7 @@
 <?php
+
+namespace App\Core;
+
 class Route{
 
     public function handleRoute($url)

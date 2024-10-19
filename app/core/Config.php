@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Core;
+
 class Config {
     private static $config = [
         'app' => [
@@ -23,7 +25,7 @@ class Config {
         'database' => [
             'host' => 'localhost',
             'user' => 'root',
-            'pass' => 'root',
+            'pass' => '',
             'db' => 'Social'
         ]
     ];

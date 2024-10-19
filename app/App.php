@@ -1,4 +1,8 @@
 <?php
+
+namespace App;
+use App\Core\Route;
+
 class App
 {
     static public $app;

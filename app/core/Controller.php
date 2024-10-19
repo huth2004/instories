@@ -1,4 +1,7 @@
 <?php
+
+namespace App\Core;
+
 class Controller{
     public function loadModel($model){
         if(file_exists(DIR_ROOT.'/app/models/'.$model.'.php')){

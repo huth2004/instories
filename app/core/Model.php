@@ -1,4 +1,7 @@
 <?php
+
+namespace App\Core;
+
 abstract class Model extends Database{
     protected $db;
     public function __construct()

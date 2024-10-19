@@ -1,6 +1,7 @@
 <?php
-namespace App\Controllers;
+
 use App\Core\Controller;
+
 class Account extends Controller
 {
     public $model;
@@ -17,6 +18,7 @@ class Account extends Controller
 
         $this->data['pageTitle'] = "Đăng nhập";
         $this->data['page'] = "page/accounts/login";
+        // $this->data['subData']['datatest'] = $this->model->find($id);
         $this->renderView("page/client_account", $this->data);
     }
 
