@@ -8,9 +8,9 @@ class Database
 {
     use QueryBuilder;
     private $pdo;
-    public function __construct($config)
+    public function __construct()
     {
-        $this->pdo = Connection::getInstance($config)->getPDO();
+        $this->pdo = Connection::getInstance()->get('database');
     }
     public function query($sql, $params = [])
     {

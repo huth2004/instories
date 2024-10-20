@@ -6,7 +6,7 @@ abstract class Model extends Database{
     protected $db;
     public function __construct()
     {
-        $this->db = new Database(Config::get('database'));
+        $this->db = new Database((new Config())->get('database'));
     }
     abstract function tableFill();
     abstract function fieldFill();
@@ -21,8 +21,10 @@ abstract class Model extends Database{
         $tableName = $this->tableFill();
         $fieldSelect = $this->fieldFill();
         $primaryKey = $this->primaryKey();
-        $data = $this->db->table($tableName)->select()->
-        where($primaryKey, "=", $id)
+        $data = $this->db
+        ->table($tableName)
+        ->select()
+        ->where($primaryKey, "=", $id)
         ->first();
         return $data;
     }

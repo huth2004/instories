@@ -2,30 +2,54 @@
 
 namespace App\Core;
 
-class Config {
-    private static $config = [
-        'app' => [
-            'name' => '',
-            'url' => '',
-            'debug' => true
-        ],
-        'routes' => [
-            'default' => 'home',
-            'trang-chu' => 'home/index'
-        ],
-        'recaptcha' => [
-            'site_key' => '',
-        ],
-        'mail' => [
-            'host' => '',
-            'port' => '',
-            'user' => '',
-            'pass' => ''
-        ],
+class Config
+{
+    private static $instance = null;
+    private $config = [];
+    public function __construct()
+    {
+        $this->config = [
+            'app' => [
+                'name' => '',
+                'url' => '',
+                'debug' => true
+            ],
+            'routes' => [
+                '/' => '\Home',
+                '/home' => '\Home',
+                '/login' => '\Login',
+                '/register' => '\Register',
+                '/forgot' => '\Auth\Forgot',
+                '/reset' => '\Auth\Reset',
+                '/profile' => '\Profile',
+            ],
+            'recaptcha' => [
+                'site_key' => '',
+            ],
+            'mail' => [
+                'host' => '',
+                'port' => '',
+                'user' => '',
+                'pass' => ''
+            ],
+            'database' => [
+                'host' => $_ENV['DB_HOST'],
+                'name' => $_ENV['DB_NAME'],
+                'user' => $_ENV['DB_USER'],
+                'pass' => $_ENV['DB_PASS']
+            ]
+        ];
+    }
 
-    ];
-
-    public static function get($key) {
-        return self::$config[$key] ?? null;
+    public function get($key)
+    {
+        return $this->config[$key];
+    }
+    public static function getInstance()
+    {
+        if (self::$instance == null) {
+            self::$instance = new Config();
+        }
+        return self::$instance;
     }
 }

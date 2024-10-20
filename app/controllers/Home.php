@@ -1,5 +1,5 @@
 <?php
-
+namespace App\Controllers;
 use App\Core\Controller;
 
 class Home extends Controller{
@@ -8,7 +8,10 @@ class Home extends Controller{
         
     }
     function index(){
-       $data = [];
+        $data = [
+            'title' => 'Home',
+            'name' => 'Home'
+        ];
         $this->renderView('page/home',$data);
     }
     
