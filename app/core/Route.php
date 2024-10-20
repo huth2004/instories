@@ -38,7 +38,7 @@ class Route{
         else{
             $route .= '@index';
         }
-
+        
         return $route;
     }
 }

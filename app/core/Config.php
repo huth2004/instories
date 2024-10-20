@@ -17,8 +17,8 @@ class Config
             'routes' => [
                 '/' => '\Home',
                 '/home' => '\Home',
-                '/login' => '\Login',
-                '/register' => '\Register',
+                '/login' => '\Auth\Login',
+                '/register' => '\Auth\Register',
                 '/forgot' => '\Auth\Forgot',
                 '/reset' => '\Auth\Reset',
                 '/profile' => '\Profile',

@@ -27,7 +27,7 @@ class App
     {
         //Route 
         $route = Route::handleRoute($this->getUrl());
-        if ($route != null) {
+        if (!empty($route)) {
             //Controller
             $routeArr = explode('@', $route);
             $this->controller = $routeArr[0];

@@ -1,5 +1,5 @@
 <?php
-
+namespace App\Controllers\Auth;
 use App\Core\Controller;
 class Login extends Controller
 {
