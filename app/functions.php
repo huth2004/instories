@@ -21,3 +21,9 @@ function session_get_once($name, $default = null)
     }
     return $value;
 }
+
+// Fix XSS 
+function e($string)
+{
+    return htmlspecialchars($string);
+}
