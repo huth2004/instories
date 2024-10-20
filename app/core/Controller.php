@@ -19,4 +19,20 @@ class Controller{
             require_once DIR_ROOT.'/app/views/'.$view.'.php';
         }
     }
+
+     // Lưu các giá trị của form được cho trong $data vào $_SESSION 
+    protected function saveFormValues(array $data, array $except = [])
+    {
+        $form = [];
+        foreach ($data as $key => $value) {
+            if (!in_array($key, $except, true)) {
+                $form[$key] = $value;
+            }
+        }
+        $_SESSION['form'] = $form;
+    }
+    protected function getSavedFormValues()
+    {
+        return session_get_once('form', []);
+    }
 }
