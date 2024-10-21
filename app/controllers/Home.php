@@ -1,18 +1,13 @@
 <?php
 namespace App\Controllers;
 use App\Core\Controller;
-
 class Home extends Controller{
-    public $model = 'AccountModel';
+    public $userModel='UserModel';
     function __construct(){
-        
+        parent::__construct();
+        $userModel = $this->loadModel($this->userModel);
     }
     function index(){
-        $data = [
-            'title' => 'Home',
-            'name' => 'Home'
-        ];
-        $this->renderView('page/home',$data);
+       $this->renderView('home/index',[]);
     }
-    
 }

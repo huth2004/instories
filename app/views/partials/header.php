@@ -52,7 +52,7 @@
             </div>
         </div>
         <div class="nav__inner nav__inner--mid d-none col-0 d-sm-flex col-sm-4 col-md-6">
-            <?=$this->insert('partials/navbar_tab',['title' => $title])?>
+            <?=$this->insert('partials/navbar_tab')?>
         </div>
         <div class="nav__inner nav__inner--right d-flex col-6 d-sm-flex col-sm-4 col-md-3">
             <div class="nav__content nav__content--block " id="nav__content--block-2">
