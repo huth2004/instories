@@ -1,0 +1,65 @@
+<div class="row ms-1 me-1">
+    <div class="" style="margin: 50px auto">
+        <div class="form-wrapper">
+            <form action="/login/store" method="POST">
+
+                <p class="text-center fs-3 fw-semibold fw-bolder">Đăng nhập</p>
+
+                <div class="form-group  mg-form">
+                    <!-- FLASH MESSAGES -->
+                    <?php if (!empty($success)): ?>
+                        <div class="alert alert-success text-center">
+                            <strong><?= e($success) ?></strong>
+                        </div>
+                    <?php endif ?>
+
+                    <div class="form-floating mb-3 mt-3">
+                        <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"
+                            id="username" placeholder="Enter username" name="username" autocomplete="off"
+                            value="<?= isset($oldForm) ? e($oldForm['username']) : '' ?>">
+                        <label class="label-input" for="username">Tên đăng nhập</label>
+                    </div>
+                    <?php if (isset($errors['username'])): ?>
+                        <?php foreach ($errors['username'] as $value): ?>
+                            <span class="invalid-feedback" style="display: block">
+                                <strong><?= e($value) ?></strong>
+                            </span>
+                        <?php endforeach ?>
+                    <?php endif ?>
+                </div>
+
+                <div class="form-group  mg-form">
+                    <div class="form-floating mt-3 mb-3">
+                        <input type="password"
+                            class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?> pwd-mg"
+                            id="password" placeholder="Enter password" name="password" style="background-image: none">
+                        <i class="fa-solid fa-eye pwd-eye"></i>
+                        <label class="label-input" for="password">Mật khẩu</label>
+                    </div>
+                    <?php if (isset($errors['password'])): ?>
+                        <?php foreach ($errors['password'] as $value): ?>
+                            <span class="invalid-feedback" style="display: block">
+                                <strong><?= e($value) ?></strong>
+                            </span>
+                        <?php endforeach ?>
+                    <?php endif ?>
+                </div>
+
+                <div class="form-group  mg-form">
+                    <input type="checkbox" id="remember" name="remember" class="form-check-input">
+                    <label class="label-input" for="remember">Ghi nhớ</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary mg-btn">Đăng nhập</button>
+
+                <hr>
+                <p class=" text-center">Chưa có tài khoản?
+                    <a class="text-decoration-none" href="register">Đăng ký</a>
+                </p>
+                <p class=" text-center"><a class="text-decoration-none" href="forgot">Quên mật khẩu?</a>
+                </p>
+            </form>
+            <p class="text-center footer-form"><a href="">Hỗ trợ</a> | <a href="">Chính sách & bảo mật</a></p>
+        </div>
+    </div>
+</div>

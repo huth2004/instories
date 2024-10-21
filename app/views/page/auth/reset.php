@@ -7,8 +7,8 @@
 
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
-                        <input type="text" class="form-control" id="email" placeholder="" name="email" disabled>
-                        <label class="label-input" for="email">Thông tin Email người dùng</label>
+                        <input type="text" class="form-control" id="username" placeholder="" name="username" disabled>
+                        <label class="label-input" for="username">Thông tin username người dùng</label>
                     </div>
                 </div>
 
