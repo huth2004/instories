@@ -2,6 +2,8 @@
 
 namespace App\Controllers\Auth;
 use App\Core\Controller;
+use App\Models\ValidateModel;
+
 class Register extends Controller
 {
     private $model;
@@ -9,19 +11,20 @@ class Register extends Controller
 
     public function __construct()
     {
+        parent::__construct();
         $this->model = $this->loadModel("AccountModel");
     }
 
     public function index()
     {
         if (isset($_SESSION['user_id']))
-            redirect('/home');
-        
-        $this->data["subData"]['oldForm'] = session_get_once('oldForm');
+            // redirect('/home');
+
+            $this->data["subData"]['oldForm'] = session_get_once('oldForm');
         $this->data["subData"]['errors'] = session_get_once('errors');
         $this->data['pageTitle'] = "Đăng ký";
-        $this->data['page'] = "page/accounts/register";
-        $this->renderView("page/client_account", $this->data);
+        $this->data['page'] = "auth/register";
+        $this->renderView("auth/client", $this->data);
     }
 
     public function store()
@@ -32,20 +35,27 @@ class Register extends Controller
             $data = $this->getSavedFormValues();
 
             // Validate
-            $errors = $this->model->validate($data);
+            $validateModel = new ValidateModel($data);
+            $errors = $validateModel->validate();
+
+            // Check tên tài khoản trong DB
+            $check_Username = $this->model->getAccount($data['username']);
+            if (!empty($check_Username))
+                $errors['username']['unique'] = "Tên tài khoản đã tồn tại.";
+
             if (empty($errors)) {
-                // Lưu dữ liệu vào đối tượng và DB
+                // Đăng ký thành công
                 $this->model->fill($data)->createAccount();
                 $successMsg = "Đăng ký thành công";
                 redirect('/login', [
                     'success' => $successMsg
                 ]);
-            } else {
-                redirect("/register", [
-                    "oldForm" => $data,
-                    "errors" => $errors
-                ]);
             }
+            redirect("/register", [
+                "oldForm" => $data,
+                "errors" => $errors
+            ]);
+
         }
     }
 
