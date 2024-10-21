@@ -19,6 +19,11 @@
     --border-color: #ced4da;
 }
 
+html
+{
+    background: var(--main-bg);
+}
+
 main{
     min-height: 60rem;
     background: var(--main-bg);
@@ -52,6 +57,25 @@ main{
     color: var(--font-color) !important;
 }
 
+
+.form-control:focus{
+    box-shadow: 0 0 0 .05rem var( --main-color) !important;
+    background-color: var(--main-extra-bg) !important;
+    color: var(--font-color) !important;
+}
+
+.is-invalid
+{
+    border: 1px solid #dc3545 !important;
+    display: block !important;
+}
+
+.is-invalid:focus
+{
+    border-color: #dc3545 !important;
+    box-shadow: none !important;
+}
+
 .label-input
 {
     color: var(--font-input-color) !important;
@@ -72,12 +96,6 @@ main{
 
 .pwd-eye:hover{
     cursor: pointer;
-}
-
-.form-control:focus{
-    box-shadow: 0 0 0 .05rem var( --main-color) !important;
-    background-color: var(--main-extra-bg) !important;
-    color: var(--font-color) !important;
 }
 
 .mg-btn

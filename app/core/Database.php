@@ -28,7 +28,7 @@ class Database
             }
         } catch (Exception $e) {
             App::$app->loadError("database", ["message" => $e->getMessage()]);
-            // die();
+            die();
         }
         return $status ? $stmt : false;
     }
