@@ -27,3 +27,8 @@ function e($string)
 {
     return htmlspecialchars($string);
 }
+
+function isLogin()
+{
+    return isset($_SESSION['user_id']);
+}
