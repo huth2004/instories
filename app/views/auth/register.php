@@ -4,24 +4,7 @@
             <form action="register/store" method="POST">
 
                 <p class="text-center fs-3 fw-semibold fw-bolder">Đăng Ký</p>
-
-                <div class="form-group  mg-form">
-                    <div class="form-floating mb-3 mt-3">
-                        <input type="text" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>"
-                            id="phone" placeholder="Enter phone" name="phone" autocomplete="off"
-                            value="<?= isset($oldForm) ? e($oldForm['phone']) : '' ?>">
-                        <label class="label-input" for="phone">Số điện thoại</label>
-                    </div>
-
-                    <?php if (isset($errors['phone'])): ?>
-                        <?php foreach ($errors['phone'] as $value): ?>
-                            <span class="invalid-feedback" style="display: block">
-                                <strong><?= e($value) ?></strong>
-                            </span>
-                        <?php endforeach ?>
-                    <?php endif ?>
-                </div>
-
+                
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"

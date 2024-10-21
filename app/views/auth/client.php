@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en" data-bs-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -25,9 +25,9 @@
     <main>
         <?php
         if (isset($subData))
-            $this->renderView($page, $subData);
+            $this->insert($page, $subData);
         else
-            $this->renderView($page) ?>
+            $this->insert($page) ?>
         </main>
 
         <script src="<?= WEB_ROOT ?>/js/form.js"></script>
