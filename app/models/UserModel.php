@@ -3,7 +3,6 @@ namespace App\Models;
 use App\Core\Model;
 
 class UserModel extends Model{
-    private $userModel = 'UserModel';
     public function __construct(){
         parent::__construct();
     }
