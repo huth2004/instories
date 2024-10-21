@@ -22,7 +22,7 @@ function session_get_once($name, $default = null)
     return $value;
 }
 
-// Fix XSS 
+// XSS prevention
 function e($string)
 {
     return htmlspecialchars($string);

@@ -1,8 +1,7 @@
 <?php
-
 namespace App\Core;
-use Exception;
 use App\App;
+use Exception;
 
 class Database
 {

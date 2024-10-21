@@ -1,23 +1,20 @@
 <?php
-
 namespace App\Core;
+use League\Plates\Engine;
 
 class Controller{
+    protected $view;
+    public function __construct(){
+        $this->view = new Engine(DIR_ROOT.'app/views');
+    }
     public function loadModel($model){
-        if(file_exists(DIR_ROOT.'/app/models/'.$model.'.php')){
-            require_once DIR_ROOT.'/app/models/'.$model.'.php';
-            if(class_exists($model)){
-                $model = new $model();
-                return $model;
-            }
+        $modelClass = 'App\\Models\\'.$model;
+        if(class_exists($modelClass)){
+            return new $modelClass();
         }
-        return false;
     }
     public function renderView($view,$data=[]){
-        extract($data);
-        if(file_exists(DIR_ROOT.'/app/views/'.$view.'.php')){
-            require_once DIR_ROOT.'/app/views/'.$view.'.php';
-        }
+        exit( $this->view->render($view,$data));
     }
 
      // Lưu các giá trị của form được cho trong $data vào $_SESSION 
