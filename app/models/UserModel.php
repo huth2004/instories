@@ -1,5 +1,5 @@
 <?php
-
+namespace App\Models;
 use App\Core\Model;
 
 class UserModel extends Model{
@@ -14,5 +14,8 @@ class UserModel extends Model{
     }
     public function primaryKey(){
         return 'user_id';
-    }    
+    }
+    public function me(){
+        return $_SESSION['user_id'];
+    }
 }
