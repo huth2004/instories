@@ -3,6 +3,7 @@ namespace App\Models;
 use App\Core\Model;
 
 class UserModel extends Model{
+    private $userModel = 'UserModel';
     public function __construct(){
         parent::__construct();
     }
@@ -17,5 +18,9 @@ class UserModel extends Model{
     }
     public function me(){
         return $_SESSION['user_id'];
+    }
+    public function getUser($id){
+        $data = $this->find($id);
+        return $data;
     }
 }
