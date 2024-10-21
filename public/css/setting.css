@@ -156,6 +156,18 @@ main .settingUserInfo
     border-color: var( --main-color) !important;
 }
 
+.modal .is-invalid
+{
+    border: 1px solid #dc3545 !important;
+    display: block !important;
+}
+
+.modal .is-invalid:focus
+{
+    border-color: #dc3545 !important;
+    box-shadow: none !important;
+}
+
 .settingUserInfo__navWrapper__next
 {
     position: absolute;

@@ -34,10 +34,11 @@
         <div class="row">
             <?php
             $this->insert("setting/nav");
-            if (!empty($subData))
+            if (empty($subData))
+                $this->insert($page);
+            else
                 $this->insert($page, $subData);
-            $this->insert($page)
-                ?>
+            ?>
         </div>
     </main>
     <footer>
@@ -45,8 +46,9 @@
     </footer>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/config.js"></script>
-    <script src="../js/header-footer.js"></script>
+    <script src="<?= WEB_ROOT ?>/js/config.js"></script>
+    <script src="<?= WEB_ROOT ?>/js/header-footer.js"></script>
+    <script src="<?= WEB_ROOT ?>/js/validate.js?ver=3"></script>
 </body>
 
 </html>

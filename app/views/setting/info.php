@@ -5,8 +5,12 @@
         <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model1">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Thông tin liên lạc</p>
-            <p class="settingUserInfo__navWrapper__nav__info">kakashivncm123@gmail.com</p>
-            <p class="settingUserInfo__navWrapper__nav__info">0918242085</p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= isset($dataUser['email']) ? e($dataUser['email']) : e("Địa chỉ email") ?>
+            </p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= isset($dataUser['phone_number']) ? e($dataUser['phone_number']) : e("Số điện thoại") ?>
+            </p>
         </div>
 
         <!-- Modal -->
@@ -18,7 +22,7 @@
                             Thông tin liên lạc</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="" method="POST">
+                    <form action="" method="POST" onsubmit="return formConfirm(['email','phone'])">
                         <div class="modal-body">
                             <div class="row">
                                 <label for="email" class="form-label ">
@@ -26,14 +30,22 @@
                                 <div class="">
                                     <input type="text" name="email" id="email" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground"
-                                        value="kakashivncm123@gmail.com">
+                                        value="<?= isset($dataUser['email']) ? e($dataUser['email']) : "" ?>"
+                                        placeholder="Nhập vào email">
+                                    <span class="mb-3 invalid-feedback" style="display: block">
+
+                                    </span>
                                 </div>
 
                                 <label for="phone" class="form-label"> Số
                                     điện thoại:</label>
                                 <div class="">
                                     <input type="text" name="phone" id="phone" class="form-control mb-3
-                                                settingUserInfo__navWrapper__modalBackground" value="0918242085">
+                                                settingUserInfo__navWrapper__modalBackground"
+                                        value=" <?= isset($dataUser['phone_number']) ? e($dataUser['phone_number']) : e("") ?>"
+                                        placeholder="Nhập vào số điện thoại">
+                                    <span class="mb-3 invalid-feedback" style="display: block">
+
                                 </div>
                             </div>
                         </div>
@@ -51,7 +63,9 @@
         <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model2">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Tên</p>
-            <p class="settingUserInfo__navWrapper__nav__info">Trần Phúc</p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= isset($dataUser['name']) ? e($dataUser['name']) : e("Họ tên") ?>
+            </p>
         </div>
 
         <!-- Modal -->
@@ -63,14 +77,18 @@
                             Tên</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="" method="POST">
+                    <form action="" method="POST" onsubmit="return formConfirm(['name'])">
                         <div class="modal-body">
                             <div class="row">
                                 <label for="name" class="form-label ">
                                     Tên:</label>
                                 <div class="">
                                     <input type="text" name="name" id="name" class="form-control mb-3
-                                                settingUserInfo__navWrapper__modalBackground" value="Trần Phúc">
+                                                settingUserInfo__navWrapper__modalBackground"
+                                        value="<?= isset($dataUser['name']) ? e($dataUser['name']) : e("") ?>"
+                                        placeholder="Nhập vào họ tên">
+                                    <span class="mb-3 invalid-feedback" style="display: block">
+
                                 </div>
                             </div>
                         </div>
@@ -88,7 +106,9 @@
         <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model3">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Ngày sinh</p>
-            <p class="settingUserInfo__navWrapper__nav__info">01/01/2004</p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= isset($dataUser['birth']) ? e($dataUser['birth']) : e("mm/dd/yy") ?>
+            </p>
         </div>
 
         <!-- Modal -->
@@ -100,14 +120,15 @@
                             Ngày sinh</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="" method="POST">
+                    <form action="" method="POST" onsubmit="return birthdayValidate('birth')">
                         <div class="modal-body">
                             <div class="row">
-                                <label for="birthday" class="form-label ">
+                                <label for="birth" class="form-label ">
                                     Ngày:</label>
                                 <div class="">
-                                    <input type="date" name="birthday" id="birthday" class="form-control mb-3
+                                    <input type="date" name="birth" id="birth" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground">
+                                    <span class="mb-3 invalid-feedback" style="display: block">
                                 </div>
                             </div>
                         </div>
@@ -125,7 +146,9 @@
         <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model4">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Giới tính</p>
-            <p class="settingUserInfo__navWrapper__nav__info">Nam</p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= $dataUser['gender'] == "none" ? e("Giới tính") : e($dataUser['gender']) ?>
+            </p>
         </div>
 
         <!-- Modal -->
@@ -137,16 +160,20 @@
                             Giới tính</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="" method="POST">
+                    <form action="" method="POST" onsubmit="return genderValidate('gender')">
                         <div class="modal-body">
                             <div class="row">
                                 <label for="gender" class="form-label ">
                                     Giới tính:</label>
                                 <div class="">
                                     <input type="radio" id="gender" name="gender" class="form-check-input mb-3
-                                                settingUserInfo__navWrapper__modalBackground" value="nam"> Nam
+                                                settingUserInfo__navWrapper__modalBackground"
+                                        <?= $dataUser['gender'] == "male" ? "checked" : "" ?> value="male"> Nam
                                     <input type="radio" id="gender" name="gender" class="ms-1 form-check-input mb-3
-                                                settingUserInfo__navWrapper__modalBackground" value="nam"> Nữ
+                                                settingUserInfo__navWrapper__modalBackground"
+                                        <?= $dataUser['gender'] == "female" ? "checked" : "" ?> value="female"> Nữ
+                                    <span class="mb-3 invalid-feedback" style="display: block"></span>
+
                                 </div>
                             </div>
                         </div>
@@ -165,7 +192,9 @@
             data-bs-target="#Model5">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Quê quán</p>
-            <p class="settingUserInfo__navWrapper__nav__info">Cà Mau</p>
+            <p class="settingUserInfo__navWrapper__nav__info">
+                <?= isset($dataUser['address']) ? e($dataUser['address']) : e("Quê quán") ?>
+            </p>
         </div>
 
         <!-- Modal -->
@@ -177,14 +206,18 @@
                             Quê quán</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="" method="POST">
+                    <form action="" method="POST" onsubmit="return formConfirm(['address'])">
                         <div class="modal-body">
                             <div class="row">
-                                <label for="country" class="form-label ">
+                                <label for="address" class="form-label ">
                                     Quê quán:</label>
                                 <div class="">
-                                    <input type="text" id="country" name="country" class="form-control mb-3
-                                                settingUserInfo__navWrapper__modalBackground" value="Cà Mau">
+                                    <input type="text" id="address" name="address" class="form-control mb-3
+                                                settingUserInfo__navWrapper__modalBackground"
+                                        value="<?= isset($dataUser['address']) ? e($dataUser['address']) : e("") ?>"
+                                        placeholder="Nhập vào quê quán">
+                                    <span class="mb-3 invalid-feedback" style="display: block">
+
                                 </div>
                             </div>
                         </div>

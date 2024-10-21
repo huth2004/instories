@@ -8,17 +8,19 @@
 
     <div class="settingNavWrapper__nav__container row">
 
-        <a href="">
+        <a href="/setting/info">
             <div class="settingNavWrapper__nav">
                 <div class="settingNavWrappter__nav__icon"><i class="fa-solid fa-user"></i></div>
                 <div class="settingNavWrappter__nav__title">Thông tin cá nhân</div>
             </div>
         </a>
+        <a href="/setting/security">
         <div class="settingNavWrapper__nav">
             <div class="settingNavWrappter__nav__icon"><i class="fa-solid fa-lock"></i></div>
             <div class="settingNavWrappter__nav__title">Bảo mật</div>
         </div>
-        <a href="" class="settingNavWrapper__nav--redirect ">
+        </a>
+        <a href="/setting/theme" class="settingNavWrapper__nav--redirect ">
             <div class="settingNavWrapper__nav">
                 <div class="settingNavWrappter__nav__icon"><i class="fa-solid fa-moon"></i></div>
                 <div class="settingNavWrappter__nav__title">Giao diện</div>
