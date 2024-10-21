@@ -58,7 +58,7 @@ trait QueryBuilder
         if ($value == $field) {
             $this->where .= "$this->operator $field $compare $value";
         } else {
-            $param = uniqid($field);
+            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
             $this->where .= "$this->operator $field $compare :$param";
             $this->params[$param] = $value;
         }
@@ -74,7 +74,7 @@ trait QueryBuilder
         if ($value == $field) {
             $this->where .= "$this->operator $field $compare $value";
         } else {
-            $param = uniqid($field);
+            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
             $this->where .= "$this->operator $field $compare :$param";
             $this->params[$param] = $value;
         }
@@ -87,7 +87,7 @@ trait QueryBuilder
         } else {
             $this->operator = ' AND ';
         }
-        $param = uniqid($field);
+        $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
         $this->where .= "$this->operator $field LIKE '%:$param%'";
         $this->params[$param] = $value;
         return $this;
@@ -126,7 +126,7 @@ trait QueryBuilder
                     $this->data[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
                     $fieldStr .= $key . ',';
                     //SQL Injection prevention
-                    $param = uniqid($key);
+                    $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
                     $valueStr .= ":$param,";
                     $this->params[$param] = $value;
                     unset($this->params[$key]);
@@ -141,7 +141,7 @@ trait QueryBuilder
                     //XSS prevention
                     $this->data[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
                     //SQL Injection prevention
-                    $param = uniqid($key);
+                    $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
                     $updateStr .= "$key=:$param,";
                     $this->params[$param] = $value;
                     unset($this->params[$key]);

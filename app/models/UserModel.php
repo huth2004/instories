@@ -18,4 +18,8 @@ class UserModel extends Model{
     public function me(){
         return $_SESSION['user_id'];
     }
+    public function getUser($id){
+        $data = $this->find($id);
+        return $data;
+    }
 }

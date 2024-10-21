@@ -1,9 +1,9 @@
 <?php $this->layout('layouts/default', ['title' => 'Trang cá nhân']) ?>
 
 <?php $this->start('style') ?>
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/header-footer.css">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/profile.css">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/header-footer.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/profile.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=1">
 <?php $this->stop() ?>
 
 <?php $this->start('script') ?>
@@ -18,24 +18,27 @@
     <div class="profile">
         <div class="profile__header">
             <div class="profile__inner profile__inner--header">
-                <div class="profile__cover">
-                    <?= $this->insert('profile/profile_cover') ?>
-                </div>
-                <div class="profile__info">
-                    <?= $this->insert('profile/profile_info') ?>
-                </div>
-                <div class="profile__nav" data-nav-fixed="false">
-                    <?= $this->insert('profile/profile_navbar') ?>
-                </div>
+                <?= $this->insert('profile/cover') ?>
+                <?= $this->insert('profile/overview',['user' => $user, 'friends' => $friends]) ?>
+                <?= $this->insert('profile/navbar') ?>
             </div>
         </div>
         <div class="profile__content">
             <div class="profile__inner profile__inner--content">
-                <div class="profile__overview">
-                    <?= $this->insert('profile/profile_overview') ?>
-                </div>
+                <?= $this->insert('profile/info') ?>
                 <div class="profile__post">
-                    <?= $this->insert('profile/profile_post') ?>
+                    <div class="profile__card profile__card--post">
+                        <div class="profile__card__header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="profile__card__heading">Bài viết</div>
+                                <div class="profile__card__option">
+                                    <?= $this->insert('profile/filter') ?>
+                                    <?= $this->insert('profile/manager') ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?= $this->insert('partials/post', []) ?>
                 </div>
             </div>
         </div>
