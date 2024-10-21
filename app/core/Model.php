@@ -6,7 +6,7 @@ abstract class Model extends Database{
     protected $db;
     public function __construct()
     {
-        $this->db = new Database((new Config())->get('database'));
+        $this->db = new Database();
     }
     abstract function tableFill();
     abstract function fieldFill();
