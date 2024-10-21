@@ -22,6 +22,9 @@ class Config
                 '/forgot' => '\Auth\Forgot',
                 '/reset' => '\Auth\Reset',
                 '/profile' => '\Profile',
+                '/setting' => '\Setting',
+                '/friend' => '\Friend',
+                '/list-friend' => '\Friend@listFriend',
             ],
             'recaptcha' => [
                 'site_key' => '',
