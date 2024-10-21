@@ -60,6 +60,6 @@ class App
     function loadError($name = '404', $data = [])
     {
         extract($data);
-        require_once "views/error/" . $name . ".php";
+        require_once "views/errors/" . $name . ".php";
     }
 }
