@@ -45,9 +45,7 @@
                     </div>
                 </div>
                 <div class="nav__dropdown nav__dropdown--result" id="nav__dropdown--result">
-                    <ul>
-                        <?=$this->insert('partials/navbar_result',['recent' => [], 'search' => false,'result' => []])?>
-                    </ul>
+                    <?=$this->insert('partials/navbar_result',['recent' => [], 'search' => false, 'result' => []])?>
                 </div>
             </div>
         </div>
