@@ -32,4 +32,8 @@ class Controller{
     {
         return session_get_once('form', []);
     }
+    public function logout(){
+        session_destroy();
+        redirect('/login');
+    }
 }

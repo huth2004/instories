@@ -20,6 +20,7 @@ class App
         $url = "/";
         if (!empty($_SERVER['PATH_INFO']))
             $url = $_SERVER["PATH_INFO"];
+        if($url=="/") redirect('/home');
         return $url;
     }
 
