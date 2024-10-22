@@ -94,7 +94,11 @@ trait QueryBuilder
     }
     public function limit($number, $offset = 0)
     {
-        $this->limit = 'LIMIT ' . $offset . ', ' . $number;
+        $param_number = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($number));
+        $param_offset = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($offset));
+        $this->limit = "LIMIT :$param_number , :$param_offset";
+        $this->params[$param_number] = $number;
+        $this->params[$param_offset] = $offset;
         return $this;
     }
     public function orderBy($field_type)
@@ -122,8 +126,6 @@ trait QueryBuilder
                 $fieldStr = '';
                 $valueStr = '';
                 foreach ($this->params as $key => $value) {
-                    //XSS prevention
-                    $this->data[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
                     $fieldStr .= $key . ',';
                     //SQL Injection prevention
                     $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
@@ -138,8 +140,6 @@ trait QueryBuilder
             case 'UPDATE':
                 $updateStr = '';
                 foreach ($this->params as $key => $value) {
-                    //XSS prevention
-                    $this->data[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
                     //SQL Injection prevention
                     $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
                     $updateStr .= "$key=:$param,";

@@ -15,10 +15,6 @@ class Database
     {
         $status = false;
         try {
-            //XSS prevention
-            foreach ($params as $key => $value) {
-                $params[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-            }
             //SQL injection prevention
             $stmt = $this->pdo->prepare($sql);
             if (empty($params)) {
