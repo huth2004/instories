@@ -18,7 +18,7 @@ class Register extends Controller
     public function index()
     {
         if (isset($_SESSION['user_id']))
-            // redirect('/home');
+            redirect('/home');
 
             $this->data["subData"]['oldForm'] = session_get_once('oldForm');
         $this->data["subData"]['errors'] = session_get_once('errors');

@@ -17,7 +17,7 @@ class Login extends Controller
     public function index()
     {
         if (isset($_SESSION['user_id']))
-            // redirect('/home');
+            redirect('/home');
 
             $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
@@ -44,14 +44,12 @@ class Login extends Controller
             if (empty($errors)) {
                 // Kiểm tra DB
                 $account = $this->model->getAccount($data['username']);
-                var_dump($account);
                 if (empty($account))
                     $errors['username']['isset'] = 'Tên tài khoản không tồn tại.';
                 else {
                     // Xác thực thành công
                     if (password_verify($password, $account['password'])) {
-                        $this->model->fill($data);
-                        $user_id = $this->model->getUserID();
+                        $user_id = $this->model->getUserID($data['username']);
                         $_SESSION['user_id'] = $user_id;
                         redirect('/home');
                     } else
