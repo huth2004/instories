@@ -63,19 +63,19 @@ class AccountModel extends Model
     return $row;
   }
 
-  public function getAccountID()
+  public function getAccountID($username)
   {
-    $row = $this->getAccount();
+    $row = $this->getAccount($username);
     if (!empty($row))
       return $row['account_id'];
     return null;
   }
 
-  public function getUserID()
+  public function getUserID($username)
   {
     $row = $this->db->table("accounts")
       ->join("users", "accounts.account_id = users.account_id")
-      ->select("user_id")
+      ->select("user_id")->where("accounts.username", "=", $username)
       ->first();
     if (!empty($row))
       return $row['user_id'];
