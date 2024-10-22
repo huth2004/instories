@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 16, 2024 lúc 07:55 AM
+-- Thời gian đã tạo: Th10 22, 2024 lúc 08:08 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -35,12 +35,21 @@ CREATE TABLE `accounts` (
   `email_verified` tinyint(1) DEFAULT 0,
   `phone_number` varchar(15) DEFAULT NULL,
   `phone_verified` tinyint(1) DEFAULT 0,
-  `online` tinyint(1) DEFAULT 1,
-  `status` enum('active','banned') DEFAULT 'active',
+  `two_factor_auth` tinyint(1) DEFAULT 0,
+  `status` enum('actived','locked') DEFAULT 'actived',
   `role` enum('user','admin') DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `accounts`
+--
+
+INSERT INTO `accounts` (`account_id`, `username`, `password`, `email`, `email_verified`, `phone_number`, `phone_verified`, `two_factor_auth`, `status`, `role`, `created_at`, `update_at`) VALUES
+(20, 'kirito', '$2y$10$Fe6UHZh2DxdmD/Ks4rkiNeH9eoMIzk2X8/yOJD1p7qSWV0PMgAkDi', NULL, 0, NULL, 0, 0, '', 'user', '2024-10-21 19:52:50', '2024-10-21 20:03:34'),
+(23, 'kakashi', '$2y$10$gjM5T/1U1jJ2Fbi9v4x.HOeVQvjXVtc.YSeSv6NF.QOvvPKssldja', NULL, 0, '', 0, 0, '', 'user', '2024-10-21 20:04:51', '2024-10-21 20:04:51'),
+(26, 'naruto', '$2y$10$REqCLqJ.LNJGvdMcREiT5ewNn8akrZffeBFr.rS9iJiquwaI1AsnW', NULL, 0, NULL, 0, 0, '', 'user', '2024-10-22 05:25:04', '2024-10-22 05:25:04');
 
 -- --------------------------------------------------------
 
@@ -92,9 +101,16 @@ CREATE TABLE `emailverifications` (
 CREATE TABLE `friends` (
   `user_id` int(11) NOT NULL,
   `friend_id` int(11) NOT NULL,
-  `status` enum('pending','accepted','ignored') DEFAULT 'pending',
+  `status` enum('pending','accepted','received') DEFAULT 'pending',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `friends`
+--
+
+INSERT INTO `friends` (`user_id`, `friend_id`, `status`, `created_at`) VALUES
+(3, 2, 'accepted', '2024-10-22 03:22:51');
 
 -- --------------------------------------------------------
 
@@ -164,17 +180,26 @@ CREATE TABLE `sessions` (
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL,
   `account_id` int(11) NOT NULL,
-  `first_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `last_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `avatar` varchar(255) DEFAULT NULL,
   `cover` varchar(255) DEFAULT NULL,
   `gender` enum('none','male','female') DEFAULT 'none',
   `birth` date DEFAULT NULL,
   `address` text DEFAULT NULL,
   `bio` text DEFAULT NULL,
+  `online` tinyint(1) DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `users`
+--
+
+INSERT INTO `users` (`user_id`, `account_id`, `name`, `avatar`, `cover`, `gender`, `birth`, `address`, `bio`, `online`, `created_at`, `update_at`) VALUES
+(2, 20, 'Hữu Thọ', 'user.jpg', NULL, 'male', NULL, NULL, NULL, 0, '2024-10-21 19:52:50', '2024-10-21 20:00:41'),
+(3, 23, 'Kakashi', NULL, NULL, 'none', NULL, NULL, NULL, 0, '2024-10-21 20:04:51', '2024-10-22 05:29:59'),
+(4, 26, 'Naruto', NULL, NULL, 'none', NULL, NULL, NULL, 0, '2024-10-22 05:25:04', '2024-10-22 05:30:07');
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -262,7 +287,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT cho bảng `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT cho bảng `comments`
@@ -298,7 +323,7 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Các ràng buộc cho các bảng đã đổ
