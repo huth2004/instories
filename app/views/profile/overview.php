@@ -1,12 +1,14 @@
 <div class="profile__overview">
     <div class="profile__avt">
         <img src="<?= WEB_ROOT . 'images/avatar/' . $user['avatar'] ?>" alt=""></img>
-        <button aria-label="add-avt">
-            <i class="bi bi-camera-fill fs-6"></i>
-        </button>
+        <?php if ($user['user_id'] == $_SESSION['user_id']): ?>
+            <button aria-label="add-avt">
+                <i class="bi bi-camera-fill fs-6"></i>
+            </button>
+        <?php endif; ?>
     </div>
     <div class="profile__desc">
-        <h1 class="profile__name"><?= trim($user['first_name'] . ' ' . $user['last_name']) ?></h1>
+        <h1 class="profile__name"><?= $user['name'] ?></h1>
         <div class="profile__friend">
             <div class="profile__detail profile__detail--friend" href="#"><?= count($friends) ?> người bạn</div>
             <div class="profile__list profile__list--friend">
@@ -20,49 +22,60 @@
         </div>
     </div>
     <div class="profile__action">
-        <button class="profile__btn profile__btn--primary btn">
-            <i class="bi bi-plus-lg fs-6 me-2"></i>
-            Thêm vào tin
-        </button>
-        <button class="profile__btn profile__btn--secondary btn">
-            <i class="bi bi-pencil-fill fs-6 me-2"></i>
-            Chỉnh sửa trang cá nhân
-        </button>
 
-        <!-- <button class="profile__btn profile__btn--primary btn">
-                                <i class="bi bi-person-plus-fill fs-5 me-2"></i>
-                                Thêm bạn bè
-                            </button>
-                            <button class="profile__btn profile__btn--secondary btn">
-                                <i class="bi bi-messenger fs-6 me-2"></i>
-                                 Nhắn tin
-                            </button> -->
+        <?php if ($user['user_id'] == $_SESSION['user_id']): ?>
+            <button class="profile__btn profile__btn--primary btn">
+                <i class="bi bi-plus-lg fs-6 me-2"></i>
+                Thêm vào tin
+            </button>
+            <button class="profile__btn profile__btn--secondary btn">
+                <i class="bi bi-pencil-fill fs-6 me-2"></i>
+                Chỉnh sửa trang cá nhân
+            </button>
 
-        <!-- <button class="profile__btn profile__btn--primary btn">
-                                <i class="bi bi-person-x-fill fs-5 me-2"></i>
-                                Hủy lời mời
-                            </button>
-                            <button class="profile__btn profile__btn--secondary btn">
-                                <i class="bi bi-messenger fs-6 me-2"></i>
-                                 Nhắn tin
-                            </button> -->
+        <?php elseif ($status == 'accepted'): ?>
+            <button class="profile__btn profile__btn--secondary btn">
+                <i class="bi bi-person-check-fill fs-5 me-2"></i>
+                Bạn bè
+            </button>
+            <button class="profile__btn profile__btn--primary btn">
+                <i class="bi bi-messenger fs-6 me-2"></i>
+                Nhắn tin
+            </button>
 
-        <!-- <button class="profile__btn profile__btn--secondary btn">
-                                <i class="bi bi-person-check-fill fs-5 me-2"></i>
-                                Bạn bè
-                            </button>
-                            <button class="profile__btn profile__btn--primary btn">
-                                <i class="bi bi-messenger fs-6 me-2"></i>
-                                 Nhắn tin
-                            </button> -->
+        <?php elseif ($status == 'received'): ?>
+            <button class="profile__btn profile__btn--primary btn">
+                <i class="bi bi-person-check-fill fs-5 me-2"></i>
+                Chấp nhận
+            </button>
+            <button class="profile__btn profile__btn--secondary btn">
+                <i class="bi bi-messenger fs-6 me-2"></i>
+                Nhắn tin
+            </button>
 
-        <!-- <button class="profile__btn profile__btn--primary btn">
-                                <i class="bi bi-person-check-fill fs-5 me-2"></i>
-                                Chấp nhận
-                            </button>
-                            <button class="profile__btn profile__btn--secondary btn">
-                                <i class="bi bi-messenger fs-6 me-2"></i>
-                                 Nhắn tin
-                            </button> -->
+
+        <?php elseif ($status == 'pending'): ?>
+            <button class="profile__btn profile__btn--primary btn">
+                <i class="bi bi-person-x-fill fs-5 me-2"></i>
+                Hủy lời mời
+            </button>
+            <button class="profile__btn profile__btn--secondary btn">
+                <i class="bi bi-messenger fs-6 me-2"></i>
+                Nhắn tin
+            </button>
+
+
+
+        <?php else: ?>
+            <button class="profile__btn profile__btn--primary btn">
+                <i class="bi bi-person-plus-fill fs-5 me-2"></i>
+                Thêm bạn bè
+            </button>
+            <button class="profile__btn profile__btn--secondary btn">
+                <i class="bi bi-messenger fs-6 me-2"></i>
+                Nhắn tin
+            </button>
+        <?php endif; ?>
+
     </div>
 </div>

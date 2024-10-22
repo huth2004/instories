@@ -2,7 +2,7 @@
 
 <?php $this->start('style') ?>
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/header-footer.css?ver=1">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/profile.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/profile.css?ver=5">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=1">
 <?php $this->stop() ?>
 
@@ -18,8 +18,8 @@
     <div class="profile">
         <div class="profile__header">
             <div class="profile__inner profile__inner--header">
-                <?= $this->insert('profile/cover') ?>
-                <?= $this->insert('profile/overview',['user' => $user, 'friends' => $friends]) ?>
+                <?= $this->insert('profile/cover',['user' => $user]) ?>
+                <?= $this->insert('profile/overview',['user' => $user, 'status' => $status , 'friends' => $friends]) ?>
                 <?= $this->insert('profile/navbar') ?>
             </div>
         </div>
