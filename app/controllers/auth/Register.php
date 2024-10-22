@@ -20,7 +20,7 @@ class Register extends Controller
         if (isset($_SESSION['user_id']))
             redirect('/home');
 
-            $this->data["subData"]['oldForm'] = session_get_once('oldForm');
+        $this->data["subData"]['oldForm'] = session_get_once('oldForm');
         $this->data["subData"]['errors'] = session_get_once('errors');
         $this->data['pageTitle'] = "Đăng ký";
         $this->data['page'] = "auth/register";
@@ -45,7 +45,7 @@ class Register extends Controller
 
             if (empty($errors)) {
                 // Đăng ký thành công
-                $this->model->fill($data)->createAccount();
+                $this->model->fill($data)->createAccount($data);
                 $successMsg = "Đăng ký thành công";
                 redirect('/login', [
                     'success' => $successMsg

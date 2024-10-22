@@ -4,6 +4,22 @@
             <form action="register/store" method="POST">
 
                 <p class="text-center fs-3 fw-semibold fw-bolder">Đăng Ký</p>
+
+                <div class="form-group  mg-form">
+                    <div class="form-floating mb-3 mt-3">
+                        <input type="text" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                            id="name" placeholder="Enter name" name="name" autocomplete="off"
+                            value="<?= isset($oldForm) ? e($oldForm['name']) : '' ?>">
+                        <label class="label-input" for="name">Họ tên</label>
+                    </div>
+                    <?php if (isset($errors['name'])): ?>
+                        <?php foreach ($errors['name'] as $value): ?>
+                            <span class="invalid-feedback" style="display: block">
+                                <strong><?= e($value) ?></strong>
+                            </span>
+                        <?php endforeach ?>
+                    <?php endif ?>
+                </div>
                 
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">

@@ -6,7 +6,6 @@ use App\Core\Model;
 class AccountModel extends Model
 {
   private $email, $phone, $username, $password, $account_id;
-  private $user_id;
   public function __construct()
   {
     parent::__construct();
@@ -35,23 +34,26 @@ class AccountModel extends Model
     return $this;
   }
 
-  public function createAccount()
+  public function createAccount($data)
   {
-    $data = [
-      'phone_number' => $this->phone,
-      'username' => $this->username,
-      'password' => $this->password,
-    ];
     // Tạo account
-    $this->db->table('accounts')->insert($data)->execute();
-    $this->account_id = $this->db->lastInsertId();
+    $dataAccount = [
+      'username' => $data['username'],
+      'password' => password_hash($data['password'], PASSWORD_DEFAULT),
+    ];
+    $this->db->table('accounts')->insert($dataAccount)->execute();
+    $account_id = $this->db->lastInsertId();
 
     // Tạo user
+    $dataUser = [
+      "account_id" => $account_id,
+      "name" => $data['name'],
+      "avatar" => "user.jpg"
+    ];
     $this->db->query(
-      "INSERT INTO users(account_id) VALUES (:account_id)",
-      ["account_id" => $this->account_id]
+      "INSERT INTO users(account_id, name, avatar) VALUES (:account_id, :name, :avatar)",
+      $dataUser
     );
-    $this->user_id = $this->db->lastInsertId();
   }
 
   public function getAccount($username = '')
