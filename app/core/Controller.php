@@ -13,6 +13,12 @@ class Controller{
             return new $modelClass();
         }
     }
+    public function loadService($service){
+        $serviceClass = 'App\\Services\\'.$service;
+        if(class_exists($serviceClass)){
+            return new $serviceClass();
+        }
+    }
     public function renderView($view,$data=[]){
         exit( $this->view->render($view,$data));
     }
