@@ -6,13 +6,13 @@ use App\Models\ValidateModel;
 
 class Register extends Controller
 {
-    private $model;
+    private $accountModel;
     private $data;
 
     public function __construct()
     {
         parent::__construct();
-        $this->model = $this->loadModel("AccountModel");
+        $this->accountModel = $this->loadModel("AccountModel");
     }
 
     public function index()
@@ -35,17 +35,16 @@ class Register extends Controller
             $data = $this->getSavedFormValues();
 
             // Validate
-            $validateModel = new ValidateModel($data);
-            $errors = $validateModel->validate();
+            $errors = $this->accountModel->validate($data);
 
             // Check tên tài khoản trong DB
-            $check_Username = $this->model->getAccount($data['username']);
+            $check_Username = $this->accountModel->getAccountByUsername($data['username']);
             if (!empty($check_Username))
                 $errors['username']['unique'] = "Tên tài khoản đã tồn tại.";
 
             if (empty($errors)) {
                 // Đăng ký thành công
-                $this->model->fill($data)->createAccount($data);
+                $this->accountModel->fill($data)->createAccount($data);
                 $successMsg = "Đăng ký thành công";
                 redirect('/login', [
                     'success' => $successMsg

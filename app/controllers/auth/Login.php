@@ -6,13 +6,15 @@ use App\Models\ValidateModel;
 
 class Login extends Controller
 {
-    private $model;
+    private $accountModel;
+    private $userModel;
     private $data;
 
     public function __construct()
     {
         parent::__construct();
-        $this->model = $this->loadModel('AccountModel');
+        $this->accountModel = $this->loadModel('AccountModel');
+        $this->userModel = $this->loadModel("UserModel");
     }
     public function index()
     {
@@ -38,19 +40,20 @@ class Login extends Controller
             unset($data['password']);
 
             // Validate
-            $validate = new ValidateModel($data);
-            $errors = $validate->validate();
+            $errors = $this->accountModel->validate($data);
 
             if (empty($errors)) {
                 // Kiểm tra DB
-                $account = $this->model->getAccount($data['username']);
+                $account = $this->accountModel->getAccountByUsername($data['username']);
                 if (empty($account))
                     $errors['username']['isset'] = 'Tên tài khoản không tồn tại.';
                 else {
                     // Xác thực thành công
                     if (password_verify($password, $account['password'])) {
-                        $user_id = $this->model->getUserID($data['username']);
+                        $user_id = $this->userModel->getIdByUsername($data['username']);
+                        $account_id = $this->accountModel->getIdByUsername($data['username']);
                         $_SESSION['user_id'] = $user_id;
+                        $_SESSION['account_id'] = $account_id;
                         redirect('/home');
                     } else
                         $errors['password']['match'] = 'Mật khẩu không chính xác.';
