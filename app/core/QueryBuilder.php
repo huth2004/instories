@@ -6,8 +6,6 @@ use PDO;
 trait QueryBuilder
 {
     public $tableName = '';
-    public $option = '';
-    public $selectField = '*';
     public $innerJoin = '';
     public $where = '';
     public $operator = '';
@@ -22,25 +20,43 @@ trait QueryBuilder
     }
     public function select($field = '*')
     {
-        $this->option = 'SELECT';
-        $this->selectField = $field;
+        $this->sqlQuery = "SELECT $field FROM $this->tableName";
         return $this;
     }
     public function insert($data)
     {
-        $this->option = 'INSERT';
-        $this->params = $data;
+        $fieldStr = '';
+        $valueStr = '';
+        foreach ($data as $key => $value) {
+            $fieldStr .= $key . ',';
+            //SQL Injection prevention
+            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
+            $valueStr .= ":$param,";
+            $this->params[$param] = $value;
+        }
+        $fieldStr = rtrim($fieldStr, ",");
+        $valueStr = rtrim($valueStr, ",");
+
+        $this->sqlQuery = "INSERT INTO $this->tableName ($fieldStr) VALUES ($valueStr)";
         return $this;
     }
     public function update($data)
     {
-        $this->option = 'UPDATE';
-        $this->params = $data;
+        $updateStr = '';
+        foreach ($data as $key => $value) {
+            //SQL Injection prevention
+            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
+            $updateStr .= "$key=:$param,";
+            $this->params[$param] = $value;
+        }
+        $updateStr = rtrim($updateStr, ",");
+
+        $this->sqlQuery = "UPDATE $this->tableName SET $updateStr";
         return $this;
     }
     public function delete()
     {
-        $this->option = 'DELETE';
+        $this->sqlQuery = "DELETE FROM $this->tableName";
         return $this;
     }
     public function join($tableName, $relationship)
@@ -88,7 +104,7 @@ trait QueryBuilder
             $this->operator = ' AND ';
         }
         $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
-        $this->where .= "$this->operator $field LIKE '%:$param%'";
+        $this->where .= "$this->operator $field LIKE :$param";
         $this->params[$param] = $value;
         return $this;
     }
@@ -116,67 +132,17 @@ trait QueryBuilder
         }
         return $this;
     }
-    public function buildQuery()
-    {
-        switch ($this->option) {
-            case 'SELECT':
-                $query = "SELECT $this->selectField FROM $this->tableName $this->innerJoin $this->where $this->orderBy $this->limit";
-                break;
-            case 'INSERT':
-                $fieldStr = '';
-                $valueStr = '';
-                foreach ($this->params as $key => $value) {
-                    $fieldStr .= $key . ',';
-                    //SQL Injection prevention
-                    $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
-                    $valueStr .= ":$param,";
-                    $this->params[$param] = $value;
-                    unset($this->params[$key]);
-                }
-                $fieldStr = rtrim($fieldStr, ",");
-                $valueStr = rtrim($valueStr, ",");
-                $query = "INSERT INTO $this->tableName ($fieldStr) VALUES ($valueStr)";
-                break;
-            case 'UPDATE':
-                $updateStr = '';
-                foreach ($this->params as $key => $value) {
-                    //SQL Injection prevention
-                    $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
-                    $updateStr .= "$key=:$param,";
-                    $this->params[$param] = $value;
-                    unset($this->params[$key]);
-                }
-                $updateStr = rtrim($updateStr, ",");
-                $query = "UPDATE $this->tableName SET $updateStr $this->where";
-                break;
-            case 'DELETE':
-                $query = "DELETE FROM $this->tableName $this->where";
-                break;
-        }
-        
-        $this->sqlQuery = trim($query);
-        return $this;
-    }
     public function execute()
     {
-        $this->buildQuery();
+        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where";
+        echo $this->sqlQuery;
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         return $query;
     }
-    public function get()
-    {
-        $this->buildQuery();
-        $query = $this->query($this->sqlQuery, $this->params);
-        $this->resetQuery();
-        if (!empty($query)) {
-            return $query->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return false;
-    }
     public function first()
     {
-        $this->buildQuery();
+        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where $this->orderBy";
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         if (!empty($query)) {
@@ -184,13 +150,21 @@ trait QueryBuilder
         }
         return false;
     }
+    public function get()
+    {
+        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where $this->orderBy $this->limit";
+        $query = $this->query($this->sqlQuery, $this->params);
+        $this->resetQuery();
+        if (!empty($query)) {
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return false;
+    }
     public function resetQuery()
     {
         $this->tableName = '';
-        $this->option = '';
         $this->where = '';
         $this->operator = '';
-        $this->selectField = '';
         $this->limit = '';
         $this->orderBy = '';
         $this->innerJoin = '';
