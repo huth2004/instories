@@ -26,7 +26,7 @@ class UserModel extends Model
     }
 
     // Lấy đối tượng User bằng user_id
-    public function getUserById($user_id)
+    public function getUser($user_id)
     {
         $data = $this->find($user_id);
         return $data;
