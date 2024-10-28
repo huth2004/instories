@@ -3,7 +3,9 @@ namespace App\Core;
 use League\Plates\Engine;
 
 class Controller{
+    use LoadData;
     protected $view;
+    protected $data = [];
     public function __construct(){
         $this->view = new Engine(DIR_ROOT.'app/views');
     }
