@@ -1,19 +1,20 @@
 <?php
-class UserService{
-    private $usermodel = 'UserModel';
+namespace App\Services;
+use App\Core\Service;
+use App\Models\UserModel;
+
+class UserService extends Service {
+    private $model;
     function __construct() {
-        $this->usermodel = new $this->usermodel();
+        $this->model = new UserModel();
     }
-    function createUser(){
-
+    public function search($name) {
+        if(!empty($name)){
+            return $this->model->search($name);
+        }
+        return [];
     }
-    function updateUser(){
-
-    }
-    function deleteUser(){
-
-    }
-    function getUser()  {
-        
+    public function getUser($user_id) {
+        return $this->model->getUser($user_id);
     }
 }

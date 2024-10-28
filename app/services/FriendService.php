@@ -14,17 +14,17 @@ class FriendService extends Service
     {
         return $this->model->getFriend($user_id);
     }
-    public function getMutualFriend($user_id, $friend_id)
-    {
-        $friends = $this->model->getFriend($user_id);
-        $mutual = [];
-        foreach($friends as $friend){
-            if($this->model->getStatus($friend['user_id'], $friend_id) == 'accepted'){
-                $mutual[] = $friend;
-            }
-        }
-        return $mutual;
-    }
+    // public function getMutualFriend($user_id, $friend_id)
+    // {
+    //     $friends = $this->model->getFriend($user_id);
+    //     $mutual = [];
+    //     foreach($friends as $friend){
+    //         if($this->model->getStatus($friend['user_id'], $friend_id) == 'accepted'){
+    //             $mutual[] = $friend;
+    //         }
+    //     }
+    //     return $mutual;
+    // }
     public function getStatus($user_id, $friend_id)
     {
         if($user_id == $friend_id){
