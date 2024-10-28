@@ -4,6 +4,9 @@ class Request{
     public function getMethod(){
         return strtolower($_SERVER['REQUEST_METHOD']);
     }
+    public function isAjax(){
+        return (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest')?true:false;
+    }
     public function isPost(){
         return ($this->getMethod() == 'post')?true:false;
     }
