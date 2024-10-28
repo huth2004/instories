@@ -1,0 +1,15 @@
+<div class="profile__post">
+    <div class="profile__card profile__card--post">
+        <div class="profile__card__header">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="profile__card__heading">Bài viết</div>
+                <div class="profile__card__option">
+                    <?= $this->insert('profile/components/post/filter') ?>
+                    <?= $this->insert('profile/components/post/manager') ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?= $this->insert('shared/components/post/upload') ?>
+    <?= $this->insert('shared/components/post/card') ?>
+</div>

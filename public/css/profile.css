@@ -32,12 +32,15 @@ main {
 
 .profile__cover{
     position: relative;
+    background-color: var(--main-bg);
     margin-inline: -1rem;
+    width: 100%;
+    aspect-ratio: 256/95;
 }
 
 .profile__cover img{
-    width: 100%;
-    aspect-ratio: 256/95;
+    width: inherit;
+    aspect-ratio: inherit;
     object-fit: cover;
     border-bottom-left-radius: 0.5rem;
     border-bottom-right-radius: 0.5rem;
@@ -53,12 +56,12 @@ main {
     gap: 0.25rem;
     height: 2.5rem;
     min-width: 2.5rem;
-    color: var(--main-bg);
+    color: #000;
     font-weight: 600;
     padding-inline: 0.6rem;
     border: none;
     border-radius: 0.6rem;
-    background-color: var(--font-color);
+    background-color: #fff;
 }
 
 .profile__cover p{
@@ -102,7 +105,7 @@ main {
     background-color: var(--extra-bg);
 }
 
-.profile__desc{
+.profile__info{
     display: block;
     padding-top: 2rem;
     padding-bottom: 1rem;
@@ -114,22 +117,24 @@ main {
     font-weight: 700;
     line-height: 1.1875rem;
     width: max-content;
+    min-width: 100%;
 }
 
-.profile__friend{
+.profile__preview{
     padding-top: 0.375rem;
     color: var(--font-extra-color);
     width: max-content;
+    min-width: 100%;
 }
 
-.profile__detail{
+.profile__count{
     color: inherit;
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.25rem;
 }
 
-.profile__detail:hover{
+.profile__count:hover{
     text-decoration: underline;
 }
 
@@ -140,6 +145,7 @@ main {
     margin-left: -0.2rem;
     transform: scaleX(-1);
     justify-content: flex-end;
+    width: max-content;
 }
 
 .profile__list div,
@@ -283,9 +289,12 @@ main {
 
 .profile__post{
     flex-basis: 58.5%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
-.profile__info{
+.profile__detail{
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -299,10 +308,6 @@ main {
     box-shadow: rgba(0, 0, 0, 0.1) 0.1rem 0.1rem 0.1rem;
     padding-inline: 1rem;
     padding-block: 0.35rem;
-}
-
-.profile__card--post{
-    margin-bottom: 1rem;
 }
 
 .profile__card__header{
@@ -443,15 +448,15 @@ main {
         margin-left: 0;
     }
 
-    .profile__desc{
+    .profile__info{
         padding-top: 1rem;
         padding-bottom: 1.75rem;
-        text-align: center;
     }
 
-    .profile__list--friend{
-        display: flex;
-        justify-content: center;
+    .profile__name,
+    .profile__preview{
+        justify-items: center;
+        text-align: center;
     }
 
     .profile__action{

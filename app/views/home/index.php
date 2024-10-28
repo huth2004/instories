@@ -1,19 +1,25 @@
-<?php $this->layout('layouts/default', ['title' => 'Trang chủ']); ?>
+<?php $this->layout('shared/layouts/default', ['title' => 'Trang chủ']); ?>
 
 <?php $this->start('style'); ?>
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/header-footer.css?ver=1">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/home.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/home.css?ver=2">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=1">
 <?php $this->stop(); ?>
 
 <?php $this->start('script'); ?>
-<script src="<?= WEB_ROOT ?>js/header-footer.js"></script>
-<script src="<?= WEB_ROOT ?>js/home.js"></script>
+<script src="<?= WEB_ROOT ?>js/shared.js"></script>
+<script src="<?= WEB_ROOT ?>js/story.js"></script>
 <script src="<?= WEB_ROOT ?>js/post.js"></script>
 <?php $this->stop(); ?>
 
 <?php $this->start('page'); ?>
-<?= $this->insert('partials/header') ?>
+<?= $this->insert('shared/partials/header',[
+    'my_profile' => $my_profile,
+    'my_friend' => $my_friend,
+    'search_result' => $search_result,
+    'search_recent' => $search_recent,
+    'search_fav' => $search_fav
+]) ?>
 <main class="main-block container-fluid">
     <div class="main-row row">
         <div class="main-left-grid d-none d-xl-flex col-xl-3">
@@ -46,7 +52,7 @@
                 </div>
 
                 <div class="main-mid__post">
-                    <?= $this->insert('partials/post') ?>
+                    <?= $this->insert('home/partials/post') ?>
                 </div>
             </div>
         </div>
@@ -67,5 +73,5 @@
         </div>
     </div>
 </main>
-<?= $this->insert('partials/footer') ?>
+<?= $this->insert('shared/partials/footer') ?>
 <?php $this->stop(); ?>

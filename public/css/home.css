@@ -21,7 +21,7 @@ main {
 .main-left-container, 
 .main-right-container {
     position: fixed;
-    width: 100%;
+    /* width: 100%; */
     padding-inline: 1rem;
 }
 
