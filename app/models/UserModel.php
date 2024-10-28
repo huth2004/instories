@@ -46,13 +46,6 @@ class UserModel extends Model
 
     public function update($user_id, $data = [])
     {
-        // Update User
-
-        // $this->db->table(tableName: "users")
-        // ->update($data)
-        // ->where("user_id", "=", $user_id)
-        // ->execute();
-
         foreach ($data as $key => $value) {
             $field .= "$key = :$key ,";
         }
@@ -65,7 +58,7 @@ class UserModel extends Model
     {
         $data = $this->db->table($this->tableFill())
             ->select($this->fieldFill())
-            ->whereLike('name', "%$name%")
+            ->whereLike("REPLACE(name, ' ', '')", "%$name%")
             ->get();
         return $data;
     }
