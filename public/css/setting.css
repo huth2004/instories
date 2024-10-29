@@ -130,11 +130,29 @@ main .settingUserInfo
     color: var(--font-color);
 }
 
+.modal-dialog .form-group
+{
+    position: relative;
+}
+
 .modal-dialog .form-control{
     background-color: var(--main-extra-bg) !important;
     border: 1px solid var(--border-color) !important;
     border-radius: 0.6rem !important;
     color: var(--font-color) !important;
+}
+
+.pwd-eye
+{
+    position: absolute;
+    top: 0.7rem;
+    right: 1.5rem;
+    color: var(--font-input-color);
+}
+
+.pwd-eye:hover{
+    cursor: pointer !important;
+    
 }
 
 .modal-dialog .form-control:focus{
