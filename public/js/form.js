@@ -1,9 +1,6 @@
 // Hide, show Password
 var eyeElements = document.querySelectorAll(".pwd-eye");
 var inputPassword = document.getElementById("pwd");
-console.log(eyeElements);
-console.log(inputPassword);
-
 
 eyeElements.forEach((eye) =>
 {

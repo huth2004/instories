@@ -13,6 +13,12 @@
                         </div>
                     <?php endif ?>
 
+                    <?php if (!empty($mustLogin)): ?>
+                        <div class="alert alert-warning text-center">
+                            <strong><?= e($mustLogin) ?></strong>
+                        </div>
+                    <?php endif ?>
+
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"
                             id="username" placeholder="Enter username" name="username" autocomplete="off"

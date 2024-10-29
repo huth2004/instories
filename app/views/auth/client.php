@@ -1,36 +1,22 @@
-<!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<?php
+$this->layout("shared/layouts/default", ["title" => $pageTitle]) ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php $this->start("style") ?>
+<!-- Link My CSS -->
+<link rel="stylesheet" href="<?= WEB_ROOT ?>/css/auth.css?ver=2">
+<?php $this->end() ?>
 
-    <!-- Link config CSS -->
-    <link rel="stylesheet" href="<?= WEB_ROOT ?>/css/config.css?ver=1">
+<?php $this->start("page") ?>
+<main>
+    <?php
+    if (isset($subData))
+        $this->insert($page, $subData);
+    else
+        $this->insert($page) ?>
+    </main>
 
-    <!-- Link My CSS -->
-    <link rel="stylesheet" href="<?= WEB_ROOT ?>/css/form.css?ver=2">
+<?php $this->stop() ?>
 
-    <!-- Link Boostrap  -->
-    <link rel="stylesheet" href="<?= WEB_ROOT ?>/css/bootstrap.min.css?ver=3">
-    <script src="<?= WEB_ROOT ?>/js/bootstrap.min.js"></script>
-
-    <!-- Link icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <title><?= !empty($pageTitle) ? $pageTitle : "Account" ?></title>
-</head>
-
-<body>
-    <main>
-        <?php
-        if (isset($subData))
-            $this->insert($page, $subData);
-        else
-            $this->insert($page) ?>
-        </main>
-
-        <script src="<?= WEB_ROOT ?>/js/form.js"></script>
-</body>
-
-</html>
+<?php $this->start("script") ?>
+<script src="<?= WEB_ROOT ?>/js/form.js"></script>
+<?php $this->end() ?> 
