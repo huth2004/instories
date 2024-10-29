@@ -2,12 +2,10 @@
 
 namespace App\Controllers\Auth;
 use App\Core\Controller;
-use App\Models\ValidateModel;
 
 class Register extends Controller
 {
     private $accountModel;
-    private $data;
 
     public function __construct()
     {
