@@ -1,8 +1,15 @@
 <?php
 
 namespace App\Models;
+use App\App;
 use App\Core\Model;
+// Validate
 use Respect\Validation\Validator as v;
+
+// Php Mailer
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
 
 class AccountModel extends Model
 {
@@ -66,8 +73,21 @@ class AccountModel extends Model
   {
     if (!isset($username))
       $username = $this->username;
-    $row = $this->db->table("accounts")->select("*")
-      ->where("username", '=', $username)->first();
+    $row = $this->db->table("accounts")
+      ->select("*")
+      ->where("username", '=', $username)
+      ->first();
+    return $row;
+  }
+
+  public function getAccountByEmail($email = '')
+  {
+    if (!isset($email))
+      $email = $this->email;
+    $row = $this->db->table("accounts")
+      ->select("*")
+      ->where("email", '=', $email)
+      ->first();
     return $row;
   }
 
@@ -75,8 +95,10 @@ class AccountModel extends Model
   {
     if (!isset($account_id))
       $account_id = $this->account_id;
-    $row = $this->db->table("accounts")->select("*")
-      ->where("account_id", '=', $account_id)->first();
+    $row = $this->db->table("accounts")
+      ->select("*")
+      ->where("account_id", '=', $account_id)
+      ->first();
     return $row;
   }
 
@@ -93,21 +115,56 @@ class AccountModel extends Model
   {
     // Update Account
 
-    // $this->db->table(tableName: "users")
-    // ->update($data)
-    // ->where("user_id", "=", $user_id)
-    // ->execute();
+    $this->db->table(tableName: "accounts")
+    ->update($data)
+    ->where("account_id", "=", $account_id)
+    ->execute();
+  }
 
-    $field = "";
-    foreach ($data as $key => $value) {
-      $field .= "$key = :$key ,";
-    }
-    $data['account_id'] = $account_id;
-    echo '<pre>';
-    print_r($data);
-    echo '</pre>';
-    $field = trim($field, ",");
-    $this->db->query("UPDATE accounts SET $field WHERE account_id=:account_id", $data);
+  public function setPassword($account_id, $password)
+  {
+    // Update password
+    $password = password_hash($password, PASSWORD_DEFAULT);
+
+    $this->db->table("accounts")
+      ->update(['password' => $password])
+      ->where("account_id", "=", $account_id)
+      ->execute();
+  }
+
+  // Tạo token 
+  public function createEmailToken($account_id, $email, $token)
+  {
+    $data = [
+      "account_id" => $account_id,
+      "email" => $email,
+      "token" => $token,
+      "verified" => 0
+    ];
+
+    // Insert emailverifications
+    $this->db->table("emailverifications")
+      ->insert($data)
+      ->execute();
+  }
+
+  public function deleteEmailToken($email)
+  {
+    // Delete emailverifications
+    $this->db->table("emailverifications")
+      ->delete()
+      ->where("email", "=", $email)
+      ->execute();
+  }
+
+  public function checkEmailToken($email, $token)
+  {
+    $row = $this->db->table("emailverifications")
+      ->select("email")
+      ->where("token", "=", $token)
+      ->where("email", "=", $email)
+      ->first();
+    return $row;
   }
 
 
@@ -185,9 +242,46 @@ class AccountModel extends Model
       else if (!v::regex('/^[A-Za-z]{1,}/')->validate($address))
         $errors['address']['format'] = "Địa chỉ không hợp lệ";
     }
-
-
     return $errors;
   }
 
+  public function sendMail($email, $subject, $content)
+  {
+    //Create an instance; passing `true` enables exceptions
+    $mail = new PHPMailer(true);
+    $check = 1;
+    try {
+      //Server settings
+      $mail->CharSet = "UTF-8";
+      $mail->SMTPDebug = SMTP::DEBUG_OFF;                      //Enable verbose debug output
+      $mail->isSMTP();                                            //Send using SMTP
+      $mail->Host = 'smtp.gmail.com';                     //Set the SMTP server to send through
+      $mail->SMTPAuth = true;                                   //Enable SMTP authentication
+      $mail->Username = 'kakashivncm123@gmail.com';                     //SMTP username
+      $mail->Password = 'lxeksevjywkcyyqn';                               //SMTP password
+      $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
+      $mail->Port = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+
+      //Recipients
+      $mail->setFrom('kakashivncm123@gmail.com', 'Trần Thanh Phúc'); // Địa chỉ gửi
+      $mail->addAddress($email);     // Địa chỉ nhận
+
+      //Content
+      $mail->isHTML(true);                                  //Set email format to HTML
+
+      $mail->Subject = $subject;      // Tiêu đề
+      $mail->Body = $content;      // Thân Email
+
+
+      $sendMainStatus = $mail->send();
+      if ($sendMainStatus) {
+        return true;
+      }
+    } catch (Exception $e) {
+      $check = 0;
+      App::$app->loadError("sendMail", ["message" => $mail->ErrorInfo]);
+      return $check;
+    }
+    return $check;
+  }
 }
