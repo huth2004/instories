@@ -1,14 +1,13 @@
 <?php
 
 namespace App\Controllers\Auth;
+use App\App;
 use App\Core\Controller;
-use App\Models\ValidateModel;
 
 class Login extends Controller
 {
     private $accountModel;
     private $userModel;
-    private $data;
 
     public function __construct()
     {
@@ -18,10 +17,11 @@ class Login extends Controller
     }
     public function index()
     {
-        if (isset($_SESSION['user_id']))
+        if (isLogin())
             redirect('/home');
 
-            $this->data['subData']['errors'] = session_get_once("errors");
+        $this->data['subData']['mustLogin'] = session_get_once("mustLogin");
+        $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
         $this->data['subData']['success'] = session_get_once("success");
         $this->data['pageTitle'] = "Đăng nhập";
@@ -34,7 +34,7 @@ class Login extends Controller
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
             $this->saveFormValues($_POST);
             $data = $this->getSavedFormValues();
-            
+
             // Không validate mật khẩu
             $password = $data['password'] ?? "";
             unset($data['password']);
@@ -51,16 +51,38 @@ class Login extends Controller
                     // Xác thực thành công
                     if (password_verify($password, $account['password'])) {
                         $user_id = $this->userModel->getIdByUsername($data['username']);
-                        $account_id = $this->accountModel->getIdByUsername($data['username']);
+                        $account_id = $account['account_id'];
+
+                        // Xác thực 2 bước
+                        if ($account['two_step_auth'] == 1) {
+                            // Tạo token
+                            $loginToken = sha1(uniqid());
+
+                            // Nội dung gmail
+                            $subject = 'Xác thực 2 bước';
+                            $message = "Có phải bạn đang đăng nhập? Vui lòng xác minh theo đường link dưới đây <br>";
+                            $message .= WEB_ROOT . "login/twoStepAuth/" . $account_id . "/" . $loginToken;
+
+                            $sendMailStatus = $this->accountModel->sendMail($account['email'], $subject, $message);
+                            if ($sendMailStatus) {
+                                // Tạo token mới
+                                $this->accountModel->update($account_id, ['token_login' => $loginToken]);
+
+                                $success = "Vui lòng kiểm tra email để hoàn thành xác thực 2 bước";
+                                redirect("/login", [
+                                    "success" => $success
+                                ]);
+                            }
+                        }
+
                         $_SESSION['user_id'] = $user_id;
                         $_SESSION['account_id'] = $account_id;
                         redirect('/home');
+
                     } else
                         $errors['password']['match'] = 'Mật khẩu không chính xác.';
                 }
             }
-            $this->data['subData']['errors'] = $errors;
-            $this->data['subData']['oldForm'] = $data;
         }
         redirect('/login', [
             "oldForm" => $data,
@@ -68,4 +90,24 @@ class Login extends Controller
         ]);
     }
 
+    public function twoStepAuth($account_id, $token)
+    {
+        if (isLogin())
+        {
+            redirect('/home');
+        }
+
+        $account = $this->accountModel->getAccountById($account_id);
+        if ($account['token_login'] == $token) {
+            // Xóa token login
+            $this->accountModel->update($account_id, ['token_login' => 0]);
+            // Set session
+            $user_id = $this->userModel->getIdByUsername($account['username']);
+            $_SESSION['user_id'] = $user_id;
+            $_SESSION['account_id'] = $account_id;
+            redirect("/home");
+        } else {
+            App::$app->loadError("token");
+        }
+    }
 }
