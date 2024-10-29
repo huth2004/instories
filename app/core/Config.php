@@ -19,6 +19,7 @@ class Config
                 '/home' => '\Home',
                 '/login' => '\Auth\Login',
                 '/register' => '\Auth\Register',
+                '/active' => '\Auth\Verify',
                 '/forgot' => '\Auth\Forgot',
                 '/reset' => '\Auth\Reset',
                 '/profile' => '\Profile',
