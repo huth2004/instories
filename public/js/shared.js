@@ -104,10 +104,25 @@ function deleteResult(user_id) {
 //Theme toggle
 $('#theme-toggle').change(function () {
     if ($(this).is(':checked')) {
+        $('#theme-toggle-2').prop('checked', true);
         $('html').attr('data-bs-theme', 'dark');
         document.cookie = "theme=dark";
     }
     else {
+        $('#theme-toggle-2').prop('checked', false);
+        $('html').attr('data-bs-theme', 'light');
+        document.cookie = "theme=light";
+    }
+});
+
+$('#theme-toggle-2').change(function () {
+    if ($(this).is(':checked')) {
+        $('#theme-toggle').prop('checked', true);
+        $('html').attr('data-bs-theme', 'dark');
+        document.cookie = "theme=dark";
+    }
+    else {
+        $('#theme-toggle').prop('checked', false);
         $('html').attr('data-bs-theme', 'light');
         document.cookie = "theme=light";
     }
