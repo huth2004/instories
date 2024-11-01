@@ -68,9 +68,6 @@ class Verify extends Controller
         $this->data['subData']['dataAccount'] = $this->account;
         $this->data['pageTitle'] = "Xác thực email";
         $this->data['page'] = "auth/activeEmail";
-        echo '<pre>';
-        print_r($this->data);
-        echo '</pre>';
         $this->renderView("auth/client", $this->data);
     }
 
