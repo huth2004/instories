@@ -1,17 +1,165 @@
 <?php
 
+namespace App\Controllers\Auth;
+use App\App;
 use App\Core\Controller;
+
 class Forgot extends Controller
 {
-    private $model;
-    private $data;
+    private $accountModel, $userModel;
+    private $account, $user;
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->accountModel = $this->loadModel('AccountModel');
+        $this->userModel = $this->loadModel("UserModel");
+    }
     public function index()
     {
-        $this->model = $this->loadModel("AccountModel");
+        if (isLogin())
+            redirect('/home');
+
+        // Xóa dữ liệu tạm (dùng kiểm tra truy cập)
+        unset($_SESSION['forgot_user_id']);
+        unset($_SESSION['forgot_account_id']);
+        unset($_SESSION['check']);
+
+        // Lấy data
+        $this->data['subData']['oldForm'] = session_get_once("oldForm");
+        $this->data['subData']['msg'] = session_get_once("msg");
+        $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['pageTitle'] = "Quên mật khẩu";
-        $this->data['page'] = "page/accounts/forgot";
-        $this->renderView("page/client_account", $this->data);
+        $this->data['page'] = "auth/forgot";
+        $this->renderView("auth/client", $this->data);
+    }
+
+    public function findUser()
+    {
+        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+            $this->saveFormValues($_POST);
+            $data = $this->getSavedFormValues();
+
+            // Validate
+            $errors = $this->accountModel->validate($data);
+
+            if (empty($errors)) {
+                // Kiểm tra DB
+                $this->account = $this->accountModel->getAccountByUsername($data['username']);
+
+                if (!empty($this->account)) {
+                    $user_id = $this->userModel->getIdByUsername($data['username']);
+
+                    // Lưu thông tin tạm vào session
+                    $_SESSION['forgot_account_id'] = $this->account['account_id'];
+                    $_SESSION['forgot_user_id'] = $user_id;
+                    redirect("/forgot/sendBy");
+                } else {
+                    $msg = "Tài khoản không tồn tại";
+                }
+            }
+
+            redirect("/forgot", [
+                'errors' => $errors,
+                'oldForm' => $data,
+                'msg' => $msg
+            ]);
+        }
+    }
+
+    public function sendBy()
+    {
+        // Check xem người dùng có truy cập hợp lệ không
+        if (!isset($_SESSION['forgot_account_id']) || !isset($_SESSION['forgot_user_id']))
+            redirect('/forgot');
+
+        // Xóa biến kiểm tra truy cập
+        unset($_SESSION['check']);
+
+        // Lấy user, account
+        $this->user = $this->userModel->getUser($_SESSION['forgot_user_id']);
+        $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+
+        // Lấy data
+        $this->data['subData']['msg'] = session_get_once("msg");
+        $this->data['subData']['user'] = $this->user;
+        $this->data['subData']['account'] = $this->account;
+        $this->data['pageTitle'] = "Quên mật khẩu";
+        $this->data['page'] = "auth/sendBy";
+        $this->renderView("auth/client", $this->data);
+    }
+
+    public function sendMail()
+    {
+        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+            // Lấy account và user
+            $this->user = $this->userModel->getUser($_SESSION['forgot_user_id']);
+            $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+
+            // Kiểm tra người dùng có email
+            if ($this->account['email'] == "") {
+                $msg['fail'] = "Tài khoản chưa cập nhật email";
+                redirect("/forgot/sendBy", [
+                    'msg' => $msg
+                ]);
+            }
+
+            // Kiểm tra email đã được kích hoạt
+            if ($this->account['email_active'] == 0) {
+                $msg['fail'] = "Email chưa được kích hoạt";
+                redirect("/forgot/sendBy", [
+                    "msg" => $msg
+                ]);
+            }
+
+            // Tạo token
+            $activeToken = sha1(uniqid());
+
+            // Nội dung gmail
+            $subject = 'Đặt lại mật khẩu';
+            $message = "Xin chào " . $this->user['name'] . ", vui lòng đặt lại mật khẩu theo liên kết dưới đây: <br>";
+            $message .= WEB_ROOT . "forgot/checkToken/" . $activeToken;
+
+            $sendMailStatus = $this->accountModel->sendMail($this->account['email'], $subject, $message);
+            if ($sendMailStatus) {
+                // Xóa token cũ
+                $this->accountModel->deleteEmailToken($this->account['email']);
+                // Tạo token mới
+                $this->accountModel->createEmailToken($this->account['account_id'], $this->account['email'], $activeToken);
+
+                $msg['success'] = "Gửi thành công! Vui lòng kiểm tra email";
+                redirect("/forgot/sendBy", [
+                    "msg" => $msg
+                ]);
+            }
+        }
+    }
+
+    public function checkToken($token)
+    {
+        if (empty($token)) {
+            $msg['fail'] = "Đã có lỗi xảy ra! Vui lòng thử lại";
+            redirect("/forgot/sendBy", [
+                "msg" => $msg
+            ]);
+        }
+
+        $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+
+        // Kiểm tra token trong DB
+        $row = $this->accountModel->checkEmailToken($this->account['email'], $token);
+
+        if (!empty($row)) {
+            // Xóa token
+            $this->accountModel->deleteEmailToken($row['email']);
+
+            $msg['warning'] = "Vui lòng cập nhật lại mật khẩu";
+            redirect("/reset", [
+                "msg" => $msg,
+                "check" => 1
+            ]);
+        } else
+            App::$app->loadError("token");
     }
 
 }
