@@ -18,5 +18,5 @@ $this->layout("shared/layouts/default", ["title" => $pageTitle]) ?>
 <?php $this->stop() ?>
 
 <?php $this->start("script") ?>
-<script src="<?= WEB_ROOT ?>/js/form.js"></script>
-<?php $this->end() ?> 
+<script src="<?= WEB_ROOT ?>/js/auth.js"></script>
+<?php $this->end() ?>

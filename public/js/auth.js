@@ -1,13 +1,13 @@
 // Hide, show Password
-var eyeElements = document.querySelectorAll(".pwd-eye");
-var inputPassword = document.getElementById("pwd");
+let eyeElements = document.querySelectorAll(".pwd-eye");
+let inputPassword = document.getElementById("pwd");
 
 eyeElements.forEach((eye) =>
 {
-    var parent = eye.parentElement;
+    let parent = eye.parentElement;
     eye.onclick = (e) =>
     {
-        var passInput = parent.querySelector("input");
+        let passInput = parent.querySelector("input");
 
         // Ẩn, hiện mật khẩu
         if (passInput.type == "password")
@@ -21,3 +21,9 @@ eyeElements.forEach((eye) =>
             eye.classList.replace("fa-eye-slash", "fa-eye");
         }
 }})
+
+// Load lại capcha
+$("#reload-capcha").click(function(){
+    console.log(123); 
+    $("#capcha-group").load(window.location.href + " #capcha-group > *", function(){});
+})

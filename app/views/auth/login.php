@@ -6,6 +6,7 @@
                 <p class="text-center fs-3 fw-semibold fw-bolder">Đăng nhập</p>
 
                 <div class="form-group  mg-form">
+
                     <!-- FLASH MESSAGES -->
                     <?php if (!empty($success)): ?>
                         <div class="alert alert-success text-center">
@@ -19,6 +20,7 @@
                         </div>
                     <?php endif ?>
 
+                    <!-- Username -->
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"
                             id="username" placeholder="Enter username" name="username" autocomplete="off"
@@ -34,8 +36,9 @@
                     <?php endif ?>
                 </div>
 
+                <!-- Password -->
                 <div class="form-group  mg-form">
-                    <div class="form-floating mt-3 mb-3">
+                    <div class="form-floating mt-3 mb-0">
                         <input type="password"
                             class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?> pwd-mg"
                             id="password" placeholder="Enter password" name="password" style="background-image: none">
@@ -50,6 +53,29 @@
                         <?php endforeach ?>
                     <?php endif ?>
                 </div>
+
+                <!-- Capcha -->
+                <div class="form-group  mg-form mb-3" style="align-items: center">
+                    <div class="form-floating mt-3 mb-0 d-flex justify-content-start" style="align-items: center"
+                    id="capcha-group"> 
+                        <input type="text" class="form-control  <?= isset($errors['capcha']) ? 'is-invalid' : '' ?>"
+                            placeholder="" name="capcha">
+                        <label class="label-input" for="">Capcha</label>
+
+                        <img id="capcha-img" src="<?php echo $capcha->inline(); ?>" style="height: 100%"
+                            class="ms-3 me-3" />
+
+                        <i id="reload-capcha" class="fa-solid fa-rotate-right"></i>
+                    </div>
+                    <?php if (isset($errors['capcha'])): ?>
+                        <?php foreach ($errors['capcha'] as $value): ?>
+                            <span class="invalid-feedback" style="display: block">
+                                <strong><?= e($value) ?></strong>
+                            </span>
+                        <?php endforeach ?>
+                    <?php endif ?>
+                </div>
+
 
                 <div class="form-group  mg-form">
                     <input type="checkbox" id="remember" name="remember" class="form-check-input">

@@ -16,6 +16,7 @@
                     </div>
                 <?php endif ?>
 
+                <!-- Username -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"
@@ -32,12 +33,26 @@
                     <?php endif ?>
                 </div>
 
-                <div class="form-group  mg-form">
-                    <div class="form-floating mt-3 mb-3">
-                        <input type="password" class="form-control pwd-mg" id="pwd_confirm"
-                            placeholder="Enter password_confirm" name="pwd_confirm" disabled>
-                        <label class="label-input" for="pwd_confirm">(capcha)</label>
+                <!-- Capcha -->
+                <div class="form-group  mg-form mb-3" style="align-items: center">
+                    <div class="form-floating mt-3 mb-0 d-flex justify-content-start" style="align-items: center"
+                        id="capcha-group">
+                        <input type="text" class="form-control  <?= isset($errors['capcha']) ? 'is-invalid' : '' ?>"
+                            placeholder="" name="capcha">
+                        <label class="label-input" for="">Capcha</label>
+
+                        <img id="capcha-img" src="<?php echo $capcha->inline(); ?>" style="height: 100%"
+                            class="ms-3 me-3" />
+
+                        <i id="reload-capcha" class="fa-solid fa-rotate-right"></i>
                     </div>
+                    <?php if (isset($errors['capcha'])): ?>
+                        <?php foreach ($errors['capcha'] as $value): ?>
+                            <span class="invalid-feedback" style="display: block">
+                                <strong><?= e($value) ?></strong>
+                            </span>
+                        <?php endforeach ?>
+                    <?php endif ?>
                 </div>
 
                 <button type="submit" class="btn btn-primary mg-btn">Tìm tài khoản</button>

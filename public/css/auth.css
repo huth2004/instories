@@ -47,6 +47,7 @@ main{
     border-radius: 1rem;
     box-shadow: 0 0.2rem 0.5rem 0 rgba(51, 62, 73, 0.1);
     position: relative;
+    min-width: 100%;
 }
 
 .form-control
@@ -98,6 +99,13 @@ main{
     cursor: pointer;
 }
 
+#reload-capcha{
+    font-size: 1.4rem;
+}
+
+#reload-capcha:hover{
+    cursor: pointer;
+}
 .mg-btn
 {
     display: block;
