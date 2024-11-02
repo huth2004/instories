@@ -11,7 +11,8 @@
         "vlucas/phpdotenv": "v5.6.0",
         "phpmailer/phpmailer": "^6.9",
         "league/plates": "^3.5",
-        "respect/validation": "^2.3"
+        "respect/validation": "^2.3",
+        "gregwar/captcha": "^1.2"
     },
 
     "autoload": {
