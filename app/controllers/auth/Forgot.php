@@ -3,17 +3,24 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use Gregwar\Captcha\CaptchaBuilder;
+use Gregwar\Captcha\PhraseBuilder;
 
 class Forgot extends Controller
 {
     private $accountModel, $userModel;
-    private $account, $user;
+    private $account, $user, $capcha;
 
     public function __construct()
     {
         parent::__construct();
         $this->accountModel = $this->loadModel('AccountModel');
         $this->userModel = $this->loadModel("UserModel");
+
+        // Tạo capcha
+        $phraseBuilder = new PhraseBuilder(5, '0123456789');
+        $this->capcha = new CaptchaBuilder(null, $phraseBuilder);
+        $this->capcha->build();
     }
     public function index()
     {
@@ -24,6 +31,10 @@ class Forgot extends Controller
         unset($_SESSION['forgot_user_id']);
         unset($_SESSION['forgot_account_id']);
         unset($_SESSION['check']);
+
+        // Lưu capcha
+        $_SESSION['phrase'] = $this->capcha->getPhrase();
+        $this->data['subData']['capcha'] = $this->capcha;
 
         // Lấy data
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
@@ -39,6 +50,15 @@ class Forgot extends Controller
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
             $this->saveFormValues($_POST);
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra Capcha
+            if ($data['capcha'] != $_SESSION['phrase']) {
+                $errors['capcha']['match'] = "Capcha không hợp lệ";
+                redirect('/forgot', [
+                    "oldForm" => $data,
+                    "errors" => $errors
+                ]);
+            }
 
             // Validate
             $errors = $this->accountModel->validate($data);

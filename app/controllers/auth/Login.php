@@ -3,23 +3,41 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use Gregwar\Captcha\CaptchaBuilder;
+use Gregwar\Captcha\PhraseBuilder;
+
 
 class Login extends Controller
 {
     private $accountModel;
     private $userModel;
+    private $capcha;
 
     public function __construct()
     {
         parent::__construct();
         $this->accountModel = $this->loadModel('AccountModel');
         $this->userModel = $this->loadModel("UserModel");
+
+        // Tạo capcha
+        $phraseBuilder = new PhraseBuilder(5, '0123456789');
+        $this->capcha = new CaptchaBuilder(null, $phraseBuilder);
+        $this->capcha->build();
     }
     public function index()
     {
         if (isLogin())
             redirect('/home');
 
+        // Xóa dữ liệu tạm (dùng kiểm tra truy cập)
+        unset($_SESSION['forgot_user_id']);
+        unset($_SESSION['forgot_account_id']);
+        unset($_SESSION['check']);
+
+        // Lưu capcha
+        $_SESSION['phrase'] = $this->capcha->getPhrase();
+        $this->data['subData']['capcha'] = $this->capcha;
+        
         $this->data['subData']['mustLogin'] = session_get_once("mustLogin");
         $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
@@ -34,6 +52,15 @@ class Login extends Controller
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
             $this->saveFormValues($_POST);
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra Capcha
+            if ($data['capcha'] != $_SESSION['phrase']) {
+                $errors['capcha']['match'] = "Capcha không hợp lệ";
+                redirect('/login', [
+                    "oldForm" => $data,
+                    "errors" => $errors
+                ]);
+            }
 
             // Không validate mật khẩu
             $password = $data['password'] ?? "";
@@ -92,8 +119,7 @@ class Login extends Controller
 
     public function twoStepAuth($account_id, $token)
     {
-        if (isLogin())
-        {
+        if (isLogin()) {
             redirect('/home');
         }
 
