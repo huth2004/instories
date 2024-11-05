@@ -1,71 +1,114 @@
 <div class="friendList col-12 col-sm-8 offset-sm-2">
-    <div class="friendList__header">
-        <div class="friendList__header__title">
+    <div class="friendList__header row">
+        <div class="friendList__header__title col-4 col-lg-2">
             Bạn bè
         </div>
-        <div class="friendList__header__search">
-            <div class="nav__main friendList__header__search" id="nav__main-1">
-                <label class="nav__search-bar" for="friendList__header__search-input">
-                    <div class="nav__icon nav__icon--search friendList__header__search__icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            viewBox="0 0 512 512">
-                            <path
-                                d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" />
-                        </svg>
-                    </div>
-                    <input class="nav__input nav__input--search friendList__header__search-input"
-                        id="friendList__header__search-input" type="search" placeholder="Tìm kiếm...">
-                </label>
-            </div>
+        <div class="friendList__header__search col-4 col-lg-8">
+            <form action="/friend/list">
+                <div class="input-group">
+                    <span class="input-group-text "><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input class="friendList__header__search-input form-control" name="search" placeholder="Tìm kiếm..."
+                        value="<?= !empty($oldSearch) ? e($oldSearch) : "" ?>">
+                </div>
+            </form>
         </div>
 
-        <a href="invite.html">
-            <div class="friendList__header__makeFriend">
-                <p>Lời mời kết bạn</p>
-            </div>
-        </a>
+        <div class="friendList__header__invite col-4 col-lg-2">
+            <a href="/friend/invite">
+                Lời mời kết bạn
+            </a>
+        </div>
     </div>
 
     <hr>
 
     <div class="friendList__main row">
-        <a href="" class="col-12 col-lg-6">
-            <div class="friendList__main__info">
-                <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
-                    class="friendList__main__info__avt" alt=""></img>
-                <div class="friendList__main__info__name">
-                    <p>Trần Phúc</p>
-                </div>
-            </div>
-        </a>
 
-        <a href="" class="col-12 col-lg-6">
-            <div class="friendList__main__info">
-                <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
-                    class="friendList__main__info__avt" alt=""></img>
-                <div class="friendList__main__info__name">
-                    <p>Trần Phúc</p>
-                </div>
+        <!-- FLASH MESSAGES -->
+        <?php if (!empty($msg)): ?>
+            <?php foreach($msg as $key => $value): ?>
+            <div class="alert alert-<?=e($key)?> text-center">
+                <strong><?= e($value) ?></strong>
             </div>
-        </a>
+            <?php endforeach;?>
+        <?php endif ?>
 
-        <a href="" class="col-12 col-lg-6">
-            <div class="friendList__main__info">
-                <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
-                    class="friendList__main__info__avt" alt=""></img>
-                <div class="friendList__main__info__name">
-                    <p>Trần Phúc</p>
+        <!-- Danh sách bạn bè -->
+        <?php
+        $k = 1;
+        if (!empty($listFriends)):
+            if (!empty($oldSearch)): ?>
+                <div class="col-12 d-flex justify-content-center">
+                    <p class="fs-4 fw-normal">Kết quả của tên <strong><?= e($oldSearch) ?></strong></p>
                 </div>
-            </div>
-        </a>
+            <?php endif; ?>
+            <?php foreach ($listFriends as $friend): ?>
+                <div class="col-12 col-lg-6 mb-3">
+                    <div class="friendList__main__info ">
+                        <a href="/profile/<?= $friend['user_id'] ?>" class="d-flex">
+                            <img src="<?= WEB_ROOT ?>/images/avatar/<?= $friend['avatar'] ?>"
+                                class="friendList__main__info__avt" alt=""></img>
+                            <div class="friendList__main__info__name d-flex align-items-center">
+                                <p><?= e($friend['name']) ?></p>
+                            </div>
+                        </a>
+                        <i class="fa-solid fa-caret-down fs-4 friendList__main__info__menu__activeMenu"
+                            data-bs-toggle="dropdown"></i>
+                        <ul class="dropdown-menu friendList__main__info__dropdownMenu"
+                            data-bs-theme="<?= $_COOKIE['theme'] ?? 'light' ?>">
+                            <li><a class="dropdown-item" href="/profile/<?= $friend['user_id'] ?>"
+                                    style="color: var(--font-color)">Xem trang cá nhân</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                                </hr>
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#modal<?= $k ?>"><strong>Hủy kết bạn</strong></a></li>
+                        </ul>
+                    </div>
+                </div>
 
-        <a href="" class="col-12 col-lg-6">
-            <div class="friendList__main__info">
-                <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg"
-                    class="friendList__main__info__avt" alt=""></img>
-                <div class="friendList__main__info__name">
-                    <p>Trần Phúc</p>
+                <!-- Modal -->
+                <div class="modal" id="modal<?= $k ?>">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+
+                            <!-- Modal Header -->
+                            <div class="modal-header">
+                                <h4 class="modal-title">Xóa kết bạn</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <!-- Modal body -->
+                            <div class="modal-body">
+                                Bạn có chắc chắn xóa kết bạn với <strong><?= e($friend['name']) ?></strong> ?
+                            </div>
+
+                            <!-- Modal footer -->
+                            <form action="/friend/removeFriend" method="POST">
+                                <input type="hidden" name="friend_id" value="<?= $friend['user_id'] ?>">
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                    <button type="submit" class="btn btn-danger" data-bs-dismiss="modal">Xóa</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </a>
+
+                <?php $k++;
+            endforeach; ?>
+        <?php else: ?>
+            <?php if (empty($oldSearch)): ?>
+                <div class="col-12 d-flex justify-content-center">
+                    <p class="fs-4 fw-light">Hiện tại bạn chưa có người bạn nào</p>
+                </div>
+            <?php else: ?>
+                <div class="col-12 d-flex justify-content-center">
+                    <p class="fs-4 fw-light">Không có người bạn nào tên <strong><?= e($oldSearch) ?></strong></p>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
+
     </div>
