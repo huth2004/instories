@@ -21,7 +21,7 @@ class FriendModel extends Model{
         ->join('users', 'users.user_id = friends.friend_id')
         ->select('users.*')
         ->where('friends.user_id', '=', $user_id)
-        ->where('friends.status', '=', 'accepted')
+        ->and('friends.status', '=', 'accepted')
         ->get();
         return $data;
     }
@@ -30,7 +30,7 @@ class FriendModel extends Model{
         ->table($this->tableFill())
         ->select('status')
         ->where('user_id', '=', $user_id)
-        ->where('friend_id', '=', $friend_id)
+        ->and('friend_id', '=', $friend_id)
         ->first();
         return $data['status']??null;
     }
@@ -50,7 +50,7 @@ class FriendModel extends Model{
             'status' => $status
         ])
         ->where('user_id', '=', $user_id)
-        ->where('friend_id', '=', $friend_id)
+        ->and('friend_id', '=', $friend_id)
         ->execute();
     }
     public function removeFriend($user_id, $friend_id){
@@ -58,15 +58,18 @@ class FriendModel extends Model{
         ->table($this->tableFill())
         ->delete()
         ->where('user_id', '=', $user_id)
-        ->where('friend_id', '=', $friend_id)
+        ->and('friend_id', '=', $friend_id)
         ->execute();
     }
-    public function countFriend(){
-        $userId = $_SESSION['user_id'] ?? null;
+    public function getInvite($user_id){
         $data = $this->db
         ->table($this->tableFill())
-        ->select('count(*) as count')
-        ->first();
-        return $data['count']??0;   
+        ->join('users', 'users.user_id = friends.friend_id')
+        ->select('users.*')
+        ->where('friends.user_id', '=', $user_id)
+        ->and('friends.status', '=', 'received')
+        ->get();
+        return $data;
     }
+
 }
