@@ -25,7 +25,6 @@ class Config
                 '/profile' => '\Profile',
                 '/setting' => '\Setting',
                 '/friend' => '\Friend',
-                '/list-friend' => '\Friend@listFriend',
             ],
             'recaptcha' => [
                 'site_key' => '',
