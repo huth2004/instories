@@ -6,13 +6,14 @@ use PDO;
 trait QueryBuilder
 {
     public $tableName = '';
-    public $innerJoin = '';
+    public $join = '';
     public $where = '';
-    public $operator = '';
     public $limit = '';
     public $orderBy = '';
-    public $params = [];
+    public $groupBy = '';
+    public $having = '';
     public $sqlQuery = '';
+    public $params = [];
     public function table($tableName)
     {
         $this->tableName = $tableName;
@@ -27,10 +28,10 @@ trait QueryBuilder
     {
         $fieldStr = '';
         $valueStr = '';
-        foreach ($data as $key => $value) {
-            $fieldStr .= $key . ',';
+        foreach ($data as $field => $value) {
             //SQL Injection prevention
-            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
+            $fieldStr .=  $field . ',';
+            $param = $this->createParam($field);
             $valueStr .= ":$param,";
             $this->params[$param] = $value;
         }
@@ -43,10 +44,10 @@ trait QueryBuilder
     public function update($data)
     {
         $updateStr = '';
-        foreach ($data as $key => $value) {
+        foreach ($data as $fỉeld => $value) {
             //SQL Injection prevention
-            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($key));
-            $updateStr .= "$key=:$param,";
+            $param = $this->createParam($fỉeld);
+            $updateStr .= "$fỉeld=:$param,";
             $this->params[$param] = $value;
         }
         $updateStr = rtrim($updateStr, ",");
@@ -59,90 +60,117 @@ trait QueryBuilder
         $this->sqlQuery = "DELETE FROM $this->tableName";
         return $this;
     }
-    public function join($tableName, $relationship)
+    public function join($tableName, $relationship, $type = 'INNER')
     {
-        $this->innerJoin .= 'INNER JOIN ' . $tableName . ' ON ' . $relationship . ' ';
+        $this->join .= "$type JOIN $tableName ON $relationship ";
         return $this;
     }
-    public function where($field, $compare, $value)
+    public function groupStart()
     {
-        if (empty($this->where)) {
-            $this->operator = ' WHERE ';
+        if(empty($this->where)) {
+            $this->where .= ' WHERE ( ';
         } else {
-            $this->operator = ' AND ';
+            $this->where .= " ( ";
         }
+        return $this;
+    }
+    public function groupEnd()
+    {
+        $this->where .= ' ) ';
+        return $this;
+    }
+    public function andGroup()
+    {
+        $this->where .= ' AND ';
+        $this->groupStart();
+        return $this;
+    }
+    public function orGroup()
+    {
+        $this->where .= ' OR ';
+        $this->groupStart();
+        return $this;
+    }
+    public function where($field, $compare, $value, $function = '')
+    {
+        if(empty($this->where)) {
+            $this->where .= ' WHERE ';
+        }
+        else {
+            $this->where .= ' ';
+        }
+        
         if ($value == $field) {
-            $this->where .= "$this->operator $field $compare $value";
+            $field = empty($function) ? $field : $function;
+            $this->where .= "$field $compare $field";
         } else {
-            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
-            $this->where .= "$this->operator $field $compare :$param";
+            $param = $this->createParam($field);
+            $field = empty($function) ? $field : $function;
+            $this->where .= "$field $compare :$param";
             $this->params[$param] = $value;
         }
         return $this;
     }
-    public function orWhere($field, $compare, $value)
+    public function and($field, $compare, $value, $function = '')
     {
-        if (empty($this->where)) {
-            $this->operator = ' WHERE ';
-        } else {
-            $this->operator = ' OR ';
-        }
-        if ($value == $field) {
-            $this->where .= "$this->operator $field $compare $value";
-        } else {
-            $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
-            $this->where .= "$this->operator $field $compare :$param";
-            $this->params[$param] = $value;
-        }
+        $this->where .= ' AND ';
+        $this->where($field, $compare, $value, $function);
         return $this;
     }
-    public function whereLike($field, $value)
+    public function or($field, $compare, $value, $function = '')
     {
-        if (empty($this->where)) {
-            $this->operator = ' WHERE ';
-        } else {
-            $this->operator = ' AND ';
-        }
-        $param = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($field));
-        $this->where .= "$this->operator $field LIKE :$param";
-        $this->params[$param] = $value;
+        $this->where .= ' OR ';
+        $this->where($field, $compare, $value, $function);
         return $this;
     }
     public function limit($number, $offset = 0)
     {
-        $param_number = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($number));
-        $param_offset = preg_replace('/[^a-zA-Z0-9]/', '', uniqid($offset));
+        $param_number = $this->createParam($number);
+        $param_offset = $this->createParam($offset);
         $this->limit = "LIMIT :$param_number , :$param_offset";
         $this->params[$param_number] = $number;
         $this->params[$param_offset] = $offset;
         return $this;
     }
-    public function orderBy($field_type)
+    public function orderBy($field, $order = 'ASC')
     {
-        $fieldArr = array_filter(explode(',', $field_type));
-        if (!empty($fieldArr) && count($fieldArr) >= 2) {
-            $this->orderBy = 'ORDER BY ' . implode(', ', $fieldArr);
+        if (empty($this->orderBy)) {
+            $this->orderBy = 'ORDER BY ';
         } else {
-            $fieldArr = array_filter(explode(' ', $field_type));
-            if (!empty($fieldArr) && count($fieldArr) == 2) {
-                $this->orderBy = 'ORDER BY ' . $field_type;
-            } else {
-                $this->orderBy = 'ORDER BY ' . $field_type . ' ASC';
-            }
+            $this->orderBy .= ', ';
         }
+        $this->orderBy .= "$field $order";
+        return $this;
+    }
+    public function groupBy($field)
+    {
+        $this->groupBy = "GROUP BY $field";
+        return $this;
+    }
+    public function having($field, $compare, $value)
+    {
+        if (empty($this->groupBy)) {
+            return $this;
+        }
+        $param = $this->createParam($field);
+        $this->having .= " HAVING $field $compare :$param";
+        $this->params[$param] = $value;
         return $this;
     }
     public function execute()
     {
-        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where";
-        echo $this->sqlQuery;
+        $this->sqlQuery = "$this->sqlQuery $this->join $this->where";
+        // echo $this->sqlQuery;
+        // echo '<br>';
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         return $query;
     }
     public function first()
     {
-        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where $this->orderBy";
+        $this->sqlQuery = "$this->sqlQuery $this->join $this->where $this->orderBy";
+        // echo $this->sqlQuery;
+        // echo '<br>';
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         if (!empty($query)) {
@@ -152,7 +180,9 @@ trait QueryBuilder
     }
     public function get()
     {
-        $this->sqlQuery = "$this->sqlQuery $this->innerJoin $this->where $this->orderBy $this->limit";
+        $this->sqlQuery = "$this->sqlQuery $this->join $this->where $this->orderBy $this->limit";
+        // echo $this->sqlQuery;
+        // echo '<br>';
         $query = $this->query($this->sqlQuery, $this->params);
         $this->resetQuery();
         if (!empty($query)) {
@@ -164,11 +194,19 @@ trait QueryBuilder
     {
         $this->tableName = '';
         $this->where = '';
-        $this->operator = '';
         $this->limit = '';
         $this->orderBy = '';
-        $this->innerJoin = '';
+        $this->join = '';
         $this->sqlQuery = '';
+        $this->groupBy = '';
+        $this->having = '';
         $this->params = [];
+    }
+    public function createParam($field)
+    {
+        //Filter class name from field before creating param
+        $fieldArr = explode('.', $field);
+        $field = end($fieldArr);
+        return uniqid($field);
     }
 }
