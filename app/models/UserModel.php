@@ -20,10 +20,6 @@ class UserModel extends Model
     {
         return 'user_id';
     }
-    public function me()
-    {
-        return $_SESSION['user_id'] ?? "";
-    }
 
     // Lấy đối tượng User bằng user_id
     public function getUser($user_id)
@@ -35,8 +31,8 @@ class UserModel extends Model
     // Lấy Id của user thông qua username
     public function getIdByUsername($username)
     {
-        $row = $this->db->table("accounts")
-            ->join("users", "accounts.account_id = users.account_id")
+        $row = $this->db->table($this->tableFill())
+            ->join("accounts", "accounts.account_id = users.account_id")
             ->select("user_id")->where("accounts.username", "=", $username)
             ->first();
         if (!empty($row))
@@ -45,21 +41,26 @@ class UserModel extends Model
     }
 
     public function update($user_id, $data = [])
-    {
-        foreach ($data as $key => $value) {
-            $field .= "$key = :$key ,";
-        }
-        $data['user_id'] = $user_id;
-        $field = trim($field, ",");
-        $this->db->query("UPDATE users SET $field WHERE user_id=:user_id", $data);
+    {   
+        $this->db->table($this->tableFill())
+        ->update($data)
+        ->where("user_id", "=", $user_id)
+        ->execute();
     }
 
     public function search($name)
     {
         $data = $this->db->table($this->tableFill())
             ->select($this->fieldFill())
-            ->whereLike("REPLACE(name, ' ', '')", "%$name%")
+            ->where("name", "LIKE", "%$name%", "REPLACE(name,' ','')")
             ->get();
         return $data;
+    }
+
+    public function addUser($data)
+    {
+        $this->db->table($this->tableFill())
+            ->insert($data)
+            ->execute();
     }
 }
