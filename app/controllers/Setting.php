@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 use App\Core\Controller;
-use App\Models\UserModel;
+
 class Setting extends Controller
 {
     private $accountModel, $userModel;
@@ -11,23 +11,6 @@ class Setting extends Controller
 
     public function __construct()
     {
-        parent::__construct();
-        $this->loadAllData();
-        $this->accountModel = $this->loadModel('AccountModel');
-        $this->userModel = $this->loadModel('UserModel');
-
-
-        // Lấy ra id của User, Account
-        $this->user_id = $this->userModel->me();
-        $this->account_id = $this->accountModel->me();
-
-        // Lấy ra tất cả thông tin của User, Account
-        $this->user = $this->userModel->getUser($this->user_id);
-        $this->account = $this->accountModel->getAccountById($this->account_id);
-    }
-
-    public function index()
-    {
         if (!isLogin())
         {
             $mustLogin = "Vui lòng đăng nhập vào tài khoản";
@@ -35,6 +18,24 @@ class Setting extends Controller
                 'mustLogin' => $mustLogin
             ]);
         }
+
+        parent::__construct();
+        $this->loadAllData();
+        $this->accountModel = $this->loadModel('AccountModel');
+        $this->userModel = $this->loadModel('UserModel');
+
+
+        // Lấy ra id của User, Account
+        $this->user_id = $_SESSION['user_id'] ?? "";
+        $this->account_id = $_SESSION['account_id'] ?? "";
+
+        // Lấy ra tất cả thông tin của User, Account
+        $this->user = $this->userModel->getUser($this->user_id);
+        $this->account = $this->accountModel->getAccountByField("account_id", $this->account_id);
+    }
+
+    public function index()
+    {
         redirect("/setting/info");
     }
 
@@ -50,7 +51,7 @@ class Setting extends Controller
 
         $this->data['pageTitle'] = "Cài đặt";
         $this->data['page'] = "setting/info";
-        $this->renderView("setting/client", $this->data);
+        $this->renderView("setting/index", $this->data);
     }
 
     public function security()
@@ -60,14 +61,14 @@ class Setting extends Controller
         $this->data['subData']['msg'] = session_get_once("msg");
         $this->data['pageTitle'] = "Cài đặt";
         $this->data['page'] = "setting/security";
-        $this->renderView("setting/client", $this->data);
+        $this->renderView("setting/index", $this->data);
     }
 
     public function theme()
     {
         $this->data['pageTitle'] = "Cài đặt";
         $this->data['page'] = "setting/theme";
-        $this->renderView("setting/client", $this->data);
+        $this->renderView("setting/index", $this->data);
 
 
     }
@@ -92,9 +93,7 @@ class Setting extends Controller
             }
 
             // Thất bại
-            $msg['fail'] = "Đã xảy ra lỗi khi cập nhật thông tin !";
             redirect("/setting/info", [
-                "msg" => $msg,
                 "errors" => $errors
             ]);
         }
@@ -111,12 +110,12 @@ class Setting extends Controller
             $errors = $this->accountModel->validate($data);
 
             // Kiểm tra email xem có phải là duy nhất
-            $checkEmail = $this->accountModel->getAccountByEmail($data['email']);
+            $checkEmail = $this->accountModel->getAccountByField("email", $data['email']);
             if (!empty($checkEmail) && $checkEmail['account_id'] != $this->account_id)
                 $errors['email']['unique'] = "Email đã tồn tại.";
 
             if (empty($errors)) {
-                // Cập nhật thành công
+                // Cập nhật thành công 
                 // Kiểm tra xem email nếu có thay đổi không
                 if ($this->account['email'] != $data['email'])
                     $data['email_active'] = 0;
@@ -129,9 +128,7 @@ class Setting extends Controller
             }
 
             // Thất bại
-            $msg['fail'] = "Đã xảy ra lỗi khi cập nhật thông tin !";
             redirect("/setting/info", [
-                "msg" => $msg,
                 'errors' => $errors
             ]);
         }
@@ -156,7 +153,7 @@ class Setting extends Controller
                 $msg['success'] = "Đổi mật khẩu thành công";
             } else {
                 // Thất bại
-                $msg['fail'] = "Đã xảy ra lỗi khi cập nhật thông tin !";
+                $msg['danger'] = "Đã xảy ra lỗi khi cập nhật thông tin !";
             }
 
             redirect("/setting/security", [
