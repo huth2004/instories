@@ -1,11 +1,12 @@
 <?php
 $this->layout("shared/layouts/default", ["title" => $pageTitle]) ?>
 
-<?php $this->start("style") ?>
+<?php $this->start("style") ?> 
 <!-- My CSS -->
 <link rel="stylesheet" href="<?= WEB_ROOT ?>/css/setting.css">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>/css/shared.css">
 <?php $this->end() ?>
+
 <?php $this->start("page") ?>
 <?=
     $this->insert("shared/partials/header", [

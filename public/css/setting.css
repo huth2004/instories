@@ -92,7 +92,7 @@ main .settingNavWrapper
 main .settingUserInfo
 {
     margin-top: 2rem;
-    margin-bottom: 2rem;
+    margin-bottom: 5rem;
     background-color: var(--main-extra-bg);
     border-radius: 1rem;
     padding: 2rem 3rem;
@@ -104,12 +104,7 @@ main .settingUserInfo
 {
     font-size: 1.4rem;
     font-weight: 600;
-    margin-bottom: .8rem;
-}
-
-.settingUserInfo__navWrapper
-{
-    padding: 2rem;
+    margin-bottom: 2rem;
 }
 
 .settingUserInfo__navWrapper__nav
@@ -117,8 +112,6 @@ main .settingUserInfo
     position: relative;
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    text-wrap: nowrap;
     padding: .4rem;
     border: 1px solid var(--extra-bg);
     box-shadow: rgba(0, 0, 0, 0.1) 0.1rem 0.05rem;
@@ -271,3 +264,18 @@ main .settingUserInfo
     /* background-color: var(--main-extra-bg) !important; */
     color: var(--font-color) !important;
 }
+
+/* Thích ứng */
+@media screen and (max-width: 36rem) {
+    main .settingUserInfo
+    {
+        margin-top: 0rem;
+        margin-bottom: 0rem;
+        border-radius: 0rem;
+    }
+
+    main .settingNavWrapper
+    {
+        border-radius: 0rem;
+    }
+  }

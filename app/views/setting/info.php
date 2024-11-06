@@ -1,11 +1,13 @@
-<div class="settingUserInfo col-12 offset-sm-1 col-sm-6 offset-lg-1 col-lg-6 offset-xl-1 col-xl-7">
+<div class="settingUserInfo col-10 col-sm-8 offset-sm-1 offset-lg-1 col-lg-7 offset-xl-1 col-xl-7">
     <p class="settingUserInfo__title">Thông tin cá nhân</p>
 
     <!-- FLASH MESSAGE -->
-    <?php if (!empty($msg['success'])): ?>
-        <div class="alert alert-success text-center">
-            <strong><?= e($msg['success']) ?></strong>
-        </div>
+    <?php if (!empty($msg)): ?>
+        <?php foreach ($msg as $key => $value): ?>
+            <div class="alert alert-<?= e($key) ?> text-center">
+                <strong><?= e($value) ?></strong>
+            </div>
+        <?php endforeach; ?>
     <?php endif ?>
     <?php if (!empty($errors)): ?>
         <?php foreach ($errors as $fields): ?>
@@ -17,8 +19,9 @@
         <?php endforeach ?>
     <?php endif ?>
 
-    <div class="settingUserInfo__navWrapper">
-        <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model1">
+    <div class="settingUserInfo__navWrapper row">
+        <div class="settingUserInfo__navWrapper__nav col-12 col-lg-10 offset-lg-1" data-bs-toggle="modal"
+            data-bs-target="#Model1">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Thông tin liên lạc</p>
             <p class="settingUserInfo__navWrapper__nav__info mb-0">
@@ -36,12 +39,14 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
-                        <strong><h1 class="modal-title text-center fs-5 ms-auto">
-                            Thông tin liên lạc</h1></strong>
+                        <strong>
+                            <h1 class="modal-title text-center fs-5 ms-auto">
+                                Thông tin liên lạc</h1>
+                        </strong>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/setting/storeAccount" method="POST"
@@ -88,7 +93,8 @@
             </div>
         </div>
 
-        <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model2">
+        <div class="settingUserInfo__navWrapper__nav col-12 col-lg-10 offset-lg-1" data-bs-toggle="modal"
+            data-bs-target="#Model2">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Tên</p>
             <p class="settingUserInfo__navWrapper__nav__info">
@@ -97,12 +103,14 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model2" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model2" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
-                        <strong><h1 class="modal-title text-center fs-5 ms-auto">
-                            Tên</h1></strong>
+                        <strong>
+                            <h1 class="modal-title text-center fs-5 ms-auto">
+                                Tên</h1>
+                        </strong>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/setting/storeUser" method="POST" onsubmit="return formConfirm(['name'])">
@@ -131,7 +139,8 @@
             </div>
         </div>
 
-        <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model3">
+        <div class="settingUserInfo__navWrapper__nav col-12 col-lg-10 offset-lg-1" data-bs-toggle="modal"
+            data-bs-target="#Model3">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Ngày sinh</p>
             <p class="settingUserInfo__navWrapper__nav__info">
@@ -140,12 +149,14 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model3" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model3" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
-                        <strong><h1 class="modal-title text-center fs-5 ms-auto">
-                            Ngày sinh</h1></strong>
+                        <strong>
+                            <h1 class="modal-title text-center fs-5 ms-auto">
+                                Ngày sinh</h1>
+                        </strong>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/setting/storeUser" method="POST" onsubmit="return birthdayValidate('birth')">
@@ -172,7 +183,8 @@
             </div>
         </div>
 
-        <div class="settingUserInfo__navWrapper__nav" data-bs-toggle="modal" data-bs-target="#Model4">
+        <div class="settingUserInfo__navWrapper__nav col-12 col-lg-10 offset-lg-1" data-bs-toggle="modal"
+            data-bs-target="#Model4">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Giới tính</p>
             <p class="settingUserInfo__navWrapper__nav__info">
@@ -185,12 +197,14 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model4" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model4" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
-                        <strong><h1 class="modal-title text-center fs-5 ms-auto">
-                            Giới tính</h1></strong>
+                        <strong>
+                            <h1 class="modal-title text-center fs-5 ms-auto">
+                                Giới tính</h1>
+                        </strong>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/setting/storeUser" method="POST" onsubmit="return genderValidate('gender')">
@@ -221,8 +235,8 @@
             </div>
         </div>
 
-        <div class="settingUserInfo__navWrapper__nav settingUserInfo__navWrapper__nav--last" data-bs-toggle="modal"
-            data-bs-target="#Model5">
+        <div class="settingUserInfo__navWrapper__nav settingUserInfo__navWrapper__nav--last col-12 col-lg-10 offset-lg-1"
+            data-bs-toggle="modal" data-bs-target="#Model5">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title">Quê quán</p>
             <p class="settingUserInfo__navWrapper__nav__info">
@@ -231,12 +245,14 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model5" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model5" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
-                        <strong><h1 class="modal-title text-center fs-5 ms-auto">
-                            Quê quán</h1></strong>
+                        <strong>
+                            <h1 class="modal-title text-center fs-5 ms-auto">
+                                Quê quán</h1>
+                        </strong>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/setting/storeUser" method="POST" onsubmit="return formConfirm(['address'])">

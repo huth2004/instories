@@ -1,5 +1,5 @@
 <div class="settingUserInfo settingSecurity
-            col-12 offset-sm-1 col-sm-6 offset-lg-1 col-lg-6 offset-xl-1 col-xl-7">
+            col-10 col-sm-8 offset-sm-1 offset-lg-1 col-lg-7 offset-xl-1 col-xl-7">
     <p class="settingUserInfo__title">Bảo mật</p>
 
     <!-- FLASH MESSAGE -->
@@ -24,16 +24,16 @@
 
 
 
-    <div class="settingUserInfo__navWrapper settingSecurity__navWrapper">
-        <div class="settingUserInfo__navWrapper__nav settingSecurity_navWrapper__nav" data-bs-toggle="modal"
-            data-bs-target="#Model1">
+    <div class="settingUserInfo__navWrapper settingSecurity__navWrapper row">
+        <div class="settingUserInfo__navWrapper__nav settingSecurity_navWrapper__nav col-12 col-lg-10 offset-lg-1"
+            data-bs-toggle="modal" data-bs-target="#Model1">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title
                         settingSecurity_navWrapper__nav__title">Đổi mật khẩu</p>
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Model1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Model1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">
@@ -101,7 +101,8 @@
         </div>
 
         <div class="settingUserInfo__navWrapper__nav settingSecurity_navWrapper__nav
-        settingUserInfo__navWrapper__nav--last" data-bs-toggle="modal" data-bs-target="#Modal2">
+        settingUserInfo__navWrapper__nav--last col-12 col-lg-10 offset-lg-1" data-bs-toggle="modal"
+            data-bs-target="#Modal2">
             <i class="fa-solid fa-angle-right settingUserInfo__navWrapper__next"></i>
             <p class="settingUserInfo__navWrapper__nav__title
                         settingSecurity_navWrapper__nav__title">Xác thực 2 bước
@@ -115,7 +116,7 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal" id="Modal2" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="Modal2" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog ">
                 <div class="modal-content settingUserInfo__navWrapper__modalBackground">
                     <div class="modal-header">

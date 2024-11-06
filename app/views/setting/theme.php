@@ -1,7 +1,7 @@
 <div class="settingUserInfo settingTheme
-            col-12 offset-sm-1 col-sm-6 offset-lg-1 col-lg-6 offset-xl-1 col-xl-7">
+            col-10 col-sm-8 offset-sm-1 offset-lg-1 col-lg-7 offset-xl-1 col-xl-7">
     <p class="settingUserInfo__title">Giao diện</p>
-    <div class="settingTheme__container" style="position: relative">
+    <div class="settingTheme__container col-12 col-lg-10 offset-lg-1" style="position: relative">
 
         <p class="settingUserInfo__navWrapper__nav__title
             settingSecurity_navWrapper__nav__title">Giao diện tối</p>
