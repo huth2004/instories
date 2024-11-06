@@ -196,13 +196,14 @@ main .friendInvite__main__info:hover
 {
     display: flex;
     flex-direction: column;
+    margin-top: -1rem;
 }
 
 .friendInvite__main__info__option a
 {
     display: block;
     align-self: center;
-    width: 90%;
+    width: 100%;
     flex-wrap: nowrap;
     text-wrap: nowrap;
     font-weight: 500;
