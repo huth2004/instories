@@ -1,5 +1,5 @@
-<div class="row ms-1 me-1">
-    <div class="" style="margin: 50px auto">
+<div class="row">
+    <div class="">
         <div class="form-wrapper">
             <form action="/forgot/findUser" method="POST">
 
@@ -11,9 +11,11 @@
 
                 <!-- FLASH MESSAGES -->
                 <?php if (!empty($msg)): ?>
-                    <div class="alert alert-danger text-center">
-                        <strong><?= e($msg) ?></strong>
-                    </div>
+                    <?php foreach ($msg as $key => $value): ?>
+                        <div class="alert alert-<?= e($key) ?> text-center">
+                            <strong><?= e($value) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
                 <?php endif ?>
 
                 <!-- Username -->
@@ -44,7 +46,7 @@
                         <img id="capcha-img" src="<?php echo $capcha->inline(); ?>" style="height: 100%"
                             class="ms-3 me-3" />
 
-                        <i id="reload-capcha" class="fa-solid fa-rotate-right"></i>
+                        <i id="reload-capcha" onclick="reloadCapcha()" class="fa-solid fa-rotate-right"></i>
                     </div>
                     <?php if (isset($errors['capcha'])): ?>
                         <?php foreach ($errors['capcha'] as $value): ?>

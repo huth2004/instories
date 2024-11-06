@@ -1,5 +1,5 @@
 <div class="row ms-1 me-1">
-    <div class="" style="margin: 50px auto">
+    <div class="">
         <div class="form-wrapper">
             <form action="/login/store" method="POST">
 
@@ -8,10 +8,12 @@
                 <div class="form-group  mg-form">
 
                     <!-- FLASH MESSAGES -->
-                    <?php if (!empty($success)): ?>
-                        <div class="alert alert-success text-center">
-                            <strong><?= e($success) ?></strong>
-                        </div>
+                    <?php if (!empty($msg)): ?>
+                        <?php foreach ($msg as $key => $value): ?>
+                            <div class="alert alert-<?= e($key) ?> text-center">
+                                <strong><?= e($value) ?></strong>
+                            </div>
+                        <?php endforeach; ?>
                     <?php endif ?>
 
                     <?php if (!empty($mustLogin)): ?>
@@ -57,7 +59,7 @@
                 <!-- Capcha -->
                 <div class="form-group  mg-form mb-3" style="align-items: center">
                     <div class="form-floating mt-3 mb-0 d-flex justify-content-start" style="align-items: center"
-                    id="capcha-group"> 
+                        id="capcha-group">
                         <input type="text" class="form-control  <?= isset($errors['capcha']) ? 'is-invalid' : '' ?>"
                             placeholder="" name="capcha">
                         <label class="label-input" for="">Capcha</label>
@@ -65,7 +67,7 @@
                         <img id="capcha-img" src="<?php echo $capcha->inline(); ?>" style="height: 100%"
                             class="ms-3 me-3" />
 
-                        <i id="reload-capcha" class="fa-solid fa-rotate-right"></i>
+                        <i id="reload-capcha" onclick="reloadCapcha()" class="fa-solid fa-rotate-right"></i>
                     </div>
                     <?php if (isset($errors['capcha'])): ?>
                         <?php foreach ($errors['capcha'] as $value): ?>
@@ -74,12 +76,6 @@
                             </span>
                         <?php endforeach ?>
                     <?php endif ?>
-                </div>
-
-
-                <div class="form-group  mg-form">
-                    <input type="checkbox" id="remember" name="remember" class="form-check-input">
-                    <label class="label-input" for="remember">Ghi nhớ</label>
                 </div>
 
                 <button type="submit" class="btn btn-primary mg-btn">Đăng nhập</button>

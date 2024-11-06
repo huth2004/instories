@@ -1,5 +1,5 @@
-<div class="row ms-1 me-1">
-    <div class="" style="margin: 50px auto">
+<div class="row">
+    <div class="">
         <div class="form-wrapper">
 
             <a href="/forgot"><i class="fa-solid fa-arrow-left back"></i></a>
@@ -10,29 +10,26 @@
             <p class="text-center">Vui lòng chọn phương thức để lấy lại mật khẩu</p>
 
             <!-- FLASH MESSAGES -->
-            <?php if (!empty($msg['success'])): ?>
-                <div class="alert alert-success text-center">
-                    <strong><?= e($msg['success']) ?></strong>
-                </div>
-            <?php endif ?>
-
-            <?php if (!empty($msg['fail'])): ?>
-                <div class="alert alert-danger text-center">
-                    <strong><?= e($msg['fail']) ?></strong>
-                </div>
+            <?php if (!empty($msg)): ?>
+                <?php foreach ($msg as $key => $value): ?>
+                    <div class="alert alert-<?= e($key) ?> text-center">
+                        <strong><?= e($value) ?></strong>
+                    </div>
+                <?php endforeach; ?>
             <?php endif ?>
 
             <div class="form-group  mg-form">
                 <!-- Email -->
                 <div class="form-floating mb-3 mt-3" data-bs-toggle="modal" data-bs-target="#Model1">
                     <p type="text" class="form-control" id="email" name="email">
-                        <?= !empty($account['email']) ? e($account['email']) : "" ?>
+                        <?= !empty($account['email']) ? e($account['email']) : e("(Chưa có email)") ?>
                     </p>
                     <label class="label-input" for="email">Email</label>
                 </div>
 
                 <!-- Modal -->
-                <div class="modal" id="Model1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal fade" id="Model1" tabindex="-1" aria-labelledby="exampleModalLabel"
+                    aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
@@ -69,12 +66,12 @@
                 <div class="form-group  mg-form" data-bs-toggle="modal" data-bs-target="#Model2">
                     <div class="form-floating mt-3 mb-3">
                         <p type="text" class="form-control" id="phone" name="phone">
-                        <?= !empty($account['phone_number']) ? e($account['phone_number']) : "" ?>
+                        <?= !empty($account['phone_number']) ? e($account['phone_number']) : e("(Chưa có SĐT)") ?>
                     </p>
                     <label class="label-input" for="phone">Số điện thoại</label>
 
                     <!-- Modal -->
-                    <div class="modal" id="Model2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="Model2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -114,15 +111,6 @@
 
 
     <style>
-        .modal-backdrop {
-            display: none !important;
-        }
-
-        .modal-content {
-            background-color: var(--main-extra-bg) !important;
-            color: var(--font-color);
-        }
-
         .form-group:hover {
             cursor: pointer;
             box-shadow: 0 0 0 .05rem var(--main-color) !important;

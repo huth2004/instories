@@ -1,5 +1,5 @@
-<div class="row ms-1 me-1">
-    <div class="" style="margin: 50px auto">
+<div class="row">
+    <div class="">
         <div class="form-wrapper">
             <form action="/reset/store" method="POST">
 
@@ -7,9 +7,11 @@
 
                 <!-- FLASH MESSAGES -->
                 <?php if (!empty($msg)): ?>
-                    <div class="alert alert-warning text-center">
-                        <strong><?= e($msg['warning']) ?></strong>
-                    </div>
+                    <?php foreach ($msg as $key => $value): ?>
+                        <div class="alert alert-<?= e($key) ?> text-center">
+                            <strong><?= e($value) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
                 <?php endif ?>
 
                 <div class="form-group  mg-form">

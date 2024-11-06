@@ -1,47 +1,43 @@
 /* Style CSS */
-
 /* Theme Dark */
-[data-bs-theme=dark]:root{
-    --main-bg:rgb(58, 59, 60);
-    --main-extra-bg:rgb(36, 37, 38);
-    --extra-bg:rgb(24, 25, 26);
-    --font-color:#fff;
+[data-bs-theme=dark]:root {
+    --main-bg: rgb(58, 59, 60);
+    --main-extra-bg: rgb(36, 37, 38);
+    --extra-bg: rgb(24, 25, 26);
+    --font-color: #fff;
     --font-input-color: #8a8a8a;
     --border-color: #555555;
 }
 
 /* Theme Light */
-[data-bs-theme=light]:root{
-    --main-bg:rgb(240, 242, 245);
-    --main-extra-bg:#fff;
-    --extra-bg:rgb(240, 242, 245);
-    --font-color:#000;
+[data-bs-theme=light]:root {
+    --main-bg: rgb(240, 242, 245);
+    --main-extra-bg: #fff;
+    --extra-bg: rgb(240, 242, 245);
+    --font-color: #000;
     --border-color: #ced4da;
 }
 
-html
-{
+html {
     background: var(--main-bg);
 }
 
-main{
-    min-height: 60rem;
+main {
+    display: flex;
+    justify-content: center;
     background: var(--main-bg);
     color: var(--font-color);
-    position: relative;
-    /* margin-top: var(--header-heigh); */
+    /* position: relative; */
+    padding-inline: 1rem;
 }
 
-.row{
-    position: absolute;
-    left: 50%;
-    transform: translate(-50%);
+.row {
+    margin: auto 1rem;
     width: 35rem;
 }
 
-.form-wrapper
-{
-    margin-top: auto;
+.form-wrapper {
+    margin-top: 3rem;
     padding: 3.5rem;
     background-color: var(--main-extra-bg);
     border-radius: 1rem;
@@ -50,8 +46,7 @@ main{
     min-width: 100%;
 }
 
-.form-control
-{
+.form-control {
     background-color: var(--main-extra-bg) !important;
     border: 1px solid var(--border-color) !important;
     border-radius: 0.6rem !important;
@@ -59,81 +54,75 @@ main{
 }
 
 
-.form-control:focus{
-    box-shadow: 0 0 0 .05rem var( --main-color) !important;
+.form-control:focus {
+    box-shadow: 0 0 0 .05rem var(--main-color) !important;
     background-color: var(--main-extra-bg) !important;
     color: var(--font-color) !important;
 }
 
-.is-invalid
-{
+.is-invalid {
     border: 1px solid #dc3545 !important;
     display: block !important;
 }
 
-.is-invalid:focus
-{
+.is-invalid:focus {
     border-color: #dc3545 !important;
     box-shadow: none !important;
 }
 
-.label-input
-{
+.label-input {
     color: var(--font-input-color) !important;
 
 }
 
-.form-control .pwd-mg{
+.form-control .pwd-mg {
     position: relative;
 }
 
-.pwd-eye
-{
+.pwd-eye {
     position: absolute;
     right: 1rem;
     top: 1.5rem;
     color: var(--font-input-color);
 }
 
-.pwd-eye:hover{
+.pwd-eye:hover {
     cursor: pointer;
 }
 
-#reload-capcha{
+#reload-capcha {
     font-size: 1.4rem;
 }
 
-#reload-capcha:hover{
+#reload-capcha:hover {
     cursor: pointer;
 }
-.mg-btn
-{
+
+.mg-btn {
     display: block;
     width: 100%;
-    background-color:  var( --main-color) !important;
-    border-color:  var( --main-color) !important;
-    box-shadow: 0 0 0 .05rem var( --main-color) !important;
-    border-radius: 0.6rem !important  ;
+    background-color: var(--main-color) !important;
+    border-color: var(--main-color) !important;
+    box-shadow: 0 0 0 .05rem var(--main-color) !important;
+    border-radius: 0.6rem !important;
     margin: 1.2rem 0;
 }
 
-.mg-btn:focus
-{
+.mg-btn:focus {
     box-shadow: 0 0 0 .25rem rgb(213 214 215) !important;
 
 }
 
-.form-check-input{
+.form-check-input {
     background-color: var(--font-input-color) !important;
 }
 
 .form-check-input:checked {
-    background-color:var( --main-color) !important;
-    border-color: var( --main-color) !important;
+    background-color: var(--main-color) !important;
+    border-color: var(--main-color) !important;
 }
 
-.footer-form
-{
+.footer-form {
     position: absolute;
     bottom: -5rem;
     left: 50%;
@@ -141,26 +130,22 @@ main{
     font-size: 1rem;
 }
 
-.footer-form a
-{
+.footer-form a {
     text-decoration: none;
     color: var(--font-color);
 }
 
-a:hover
-{
+a:hover {
     color: var(--main-color) !important;
 }
 
-i.back
-{
+i.back {
     position: absolute;
     top: 1.5rem;
     left: 2rem;
     font-size: 1.2rem;
 }
 
-i.back:hover
-{
+i.back:hover {
     cursor: pointer;
 }

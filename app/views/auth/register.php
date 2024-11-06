@@ -1,5 +1,5 @@
-<div class="row ms-1 me-1">
-    <div class="" style="margin: 60px auto">
+<div class="row">
+    <div class="">
         <div class="form-wrapper">
             <form action="register/store" method="POST">
 
@@ -87,7 +87,7 @@
                         <img id="capcha-img" src="<?php echo $capcha->inline(); ?>" style="height: 100%"
                             class="ms-3 me-3" />
 
-                        <i id="reload-capcha" class="fa-solid fa-rotate-right"></i>
+                        <i id="reload-capcha" onclick="reloadCapcha()" class="fa-solid fa-rotate-right"></i>
                     </div>
                     <?php if (isset($errors['capcha'])): ?>
                         <?php foreach ($errors['capcha'] as $value): ?>

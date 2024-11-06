@@ -23,7 +23,7 @@ eyeElements.forEach((eye) =>
 }})
 
 // Load lại capcha
-$("#reload-capcha").click(function(){
-    console.log(123); 
+function reloadCapcha()
+{
     $("#capcha-group").load(window.location.href + " #capcha-group > *", function(){});
-})
+}
