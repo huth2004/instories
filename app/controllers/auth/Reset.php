@@ -12,7 +12,7 @@ class Reset extends Controller
         parent::__construct();
         $this->accountModel = $this->loadModel('AccountModel');
         $this->userModel = $this->loadModel("UserModel");
-        $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id'] ?? "");
+        $this->account = $this->accountModel->getAccountByField("account_id", $_SESSION['forgot_account_id'] ?? "");
         $this->user = $this->userModel->getUser($_SESSION['forgot_user_id'] ?? "");
     }
 
@@ -31,7 +31,7 @@ class Reset extends Controller
         $this->data['subData']['account'] = $this->account;
         $this->data['pageTitle'] = "Đặt lại mật khẩu";
         $this->data['page'] = "auth/reset";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function store()
@@ -49,15 +49,15 @@ class Reset extends Controller
                 $this->accountModel->update($this->account['account_id'], [
                     'password' => password_hash($data['password'], PASSWORD_DEFAULT)
                 ]);
-                $success = "Đổi mật khẩu thành công";
+                $msg['success'] = "Đổi mật khẩu thành công";
 
                 // Xóa thông tin người cũ
                 unset($_SESSION['forgot_user_id']);
                 unset($_SESSION['forgot_account_id']);
                 unset($_SESSION['check']);
-                
+
                 redirect('/login', [
-                    'success' => $success
+                    'msg' => $msg
                 ]);
             }
             redirect("/reset", [

@@ -42,7 +42,7 @@ class Forgot extends Controller
         $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['pageTitle'] = "Quên mật khẩu";
         $this->data['page'] = "auth/forgot";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function findUser()
@@ -65,7 +65,7 @@ class Forgot extends Controller
 
             if (empty($errors)) {
                 // Kiểm tra DB
-                $this->account = $this->accountModel->getAccountByUsername($data['username']);
+                $this->account = $this->accountModel->getAccountByField("username", $data['username']);
 
                 if (!empty($this->account)) {
                     $user_id = $this->userModel->getIdByUsername($data['username']);
@@ -75,7 +75,7 @@ class Forgot extends Controller
                     $_SESSION['forgot_user_id'] = $user_id;
                     redirect("/forgot/sendBy");
                 } else {
-                    $msg = "Tài khoản không tồn tại";
+                    $msg['danger'] = "Tài khoản không tồn tại";
                 }
             }
 
@@ -98,7 +98,8 @@ class Forgot extends Controller
 
         // Lấy user, account
         $this->user = $this->userModel->getUser($_SESSION['forgot_user_id']);
-        $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+        $this->account = $this->accountModel->getAccountByField("account_id", $_SESSION['forgot_account_id']);
+
 
         // Lấy data
         $this->data['subData']['msg'] = session_get_once("msg");
@@ -106,7 +107,7 @@ class Forgot extends Controller
         $this->data['subData']['account'] = $this->account;
         $this->data['pageTitle'] = "Quên mật khẩu";
         $this->data['page'] = "auth/sendBy";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function sendMail()
@@ -114,11 +115,12 @@ class Forgot extends Controller
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
             // Lấy account và user
             $this->user = $this->userModel->getUser($_SESSION['forgot_user_id']);
-            $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+            $this->account = $this->accountModel->getAccountByField("account_id", $_SESSION['forgot_account_id']);
+
 
             // Kiểm tra người dùng có email
             if ($this->account['email'] == "") {
-                $msg['fail'] = "Tài khoản chưa cập nhật email";
+                $msg['danger'] = "Tài khoản chưa cập nhật email";
                 redirect("/forgot/sendBy", [
                     'msg' => $msg
                 ]);
@@ -126,7 +128,7 @@ class Forgot extends Controller
 
             // Kiểm tra email đã được kích hoạt
             if ($this->account['email_active'] == 0) {
-                $msg['fail'] = "Email chưa được kích hoạt";
+                $msg['danger'] = "Email chưa được kích hoạt";
                 redirect("/forgot/sendBy", [
                     "msg" => $msg
                 ]);
@@ -158,13 +160,13 @@ class Forgot extends Controller
     public function checkToken($token)
     {
         if (empty($token)) {
-            $msg['fail'] = "Đã có lỗi xảy ra! Vui lòng thử lại";
+            $msg['danger'] = "Đã có lỗi xảy ra! Vui lòng thử lại";
             redirect("/forgot/sendBy", [
                 "msg" => $msg
             ]);
         }
 
-        $this->account = $this->accountModel->getAccountById($_SESSION['forgot_account_id']);
+        $this->account = $this->accountModel->getAccountByField("account_id", $_SESSION['forgot_account_id']);
 
         // Kiểm tra token trong DB
         $row = $this->accountModel->checkEmailToken($this->account['email'], $token);

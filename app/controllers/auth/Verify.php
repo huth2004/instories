@@ -3,36 +3,41 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use Gregwar\Captcha\CaptchaBuilder;
+use Gregwar\Captcha\PhraseBuilder;
 class Verify extends Controller
 {
     private $accountModel, $userModel;
     private $user, $user_id;
     private $account, $account_id;
+    private $capcha;
 
     public function __construct()
     {
+        if (!isLogin()) {
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
+        }
+
         parent::__construct();
         $this->accountModel = $this->loadModel('AccountModel');
         $this->userModel = $this->loadModel("UserModel");
-        $this->user_id = $this->userModel->me();
-        $this->account_id = $this->accountModel->me();
-        $this->account = $this->accountModel->getAccountById($this->account_id);
+        $this->user_id = $_SESSION['user_id'] ?? "";
+        $this->account_id = $_SESSION['account_id'] ?? "";
+        $this->account = $this->accountModel->getAccountByField("account_id", $this->account_id);
         $this->user = $this->userModel->getUser($this->user_id);
-
+        // Tạo capcha
+        $phraseBuilder = new PhraseBuilder(5, '0123456789');
+        $this->capcha = new CaptchaBuilder(null, $phraseBuilder);
+        $this->capcha->build();
     }
 
     public function index()
     {
         if (!isset($_GET['token']))
             redirect("/setting");
-
-        if (!isLogin())
-        {
-            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
-            redirect('/login', [
-                'mustLogin' => $mustLogin
-            ]);
-        }
 
         $activeToken = $_GET['token'];
         $row = $this->accountModel->checkEmailToken($this->account['email'], $activeToken);
@@ -51,29 +56,41 @@ class Verify extends Controller
             redirect("/setting/info", [
                 "msg" => $msg
             ]);
-        } 
-        else
+        } else
             App::$app->loadError("token");
     }
 
     public function email()
     {
-        if (!isLogin())
-            redirect("/login");
-
         if ($this->account['email_active'] != 0)
             redirect("/setting/info");
 
+        // Lưu capcha
+        $_SESSION['phrase'] = $this->capcha->getPhrase();
+        $this->data['subData']['capcha'] = $this->capcha;
+
+        $this->data["subData"]["errors"] = session_get_once("errors");
         $this->data["subData"]["msg"] = session_get_once("msg");
         $this->data['subData']['dataAccount'] = $this->account;
         $this->data['pageTitle'] = "Xác thực email";
         $this->data['page'] = "auth/activeEmail";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function sendEmailToken()
     {
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
+            $this->saveFormValues($_POST);
+            $data = $this->getSavedFormValues();
+
+            // Kiểm tra Capcha
+            if ($data['capcha'] != $_SESSION['phrase']) {
+                $errors['capcha']['match'] = "Capcha không hợp lệ";
+                redirect('/active/email', [
+                    "errors" => $errors
+                ]);
+            }
+
             // Tạo token
             $activeToken = sha1(uniqid());
 

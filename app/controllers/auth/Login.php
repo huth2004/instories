@@ -41,10 +41,10 @@ class Login extends Controller
         $this->data['subData']['mustLogin'] = session_get_once("mustLogin");
         $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
-        $this->data['subData']['success'] = session_get_once("success");
+        $this->data['subData']['msg'] = session_get_once("msg");
         $this->data['pageTitle'] = "Đăng nhập";
         $this->data['page'] = "auth/login";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function store()
@@ -71,7 +71,8 @@ class Login extends Controller
 
             if (empty($errors)) {
                 // Kiểm tra DB
-                $account = $this->accountModel->getAccountByUsername($data['username']);
+                $account = $this->accountModel->getAccountByField("username", $data['username']);
+                
                 if (empty($account))
                     $errors['username']['isset'] = 'Tên tài khoản không tồn tại.';
                 else {
@@ -95,9 +96,9 @@ class Login extends Controller
                                 // Tạo token mới
                                 $this->accountModel->update($account_id, ['token_login' => $loginToken]);
 
-                                $success = "Vui lòng kiểm tra email để hoàn thành xác thực 2 bước";
+                                $msg['success'] = "Vui lòng kiểm tra email để hoàn thành xác thực 2 bước";
                                 redirect("/login", [
-                                    "success" => $success
+                                    "msg" => $msg
                                 ]);
                             }
                         }
@@ -123,7 +124,7 @@ class Login extends Controller
             redirect('/home');
         }
 
-        $account = $this->accountModel->getAccountById($account_id);
+        $account = $this->accountModel->getAccountByField("account_id", $account_id);
         if ($account['token_login'] == $token) {
             // Xóa token login
             $this->accountModel->update($account_id, ['token_login' => 0]);

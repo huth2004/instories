@@ -2,18 +2,20 @@
 
 namespace App\Controllers\Auth;
 use App\Core\Controller;
+use App\Core\Request;
 use Gregwar\Captcha\CaptchaBuilder;
 use Gregwar\Captcha\PhraseBuilder;
 
 class Register extends Controller
 {
-    private $accountModel;
+    private $accountModel, $userModel;
     private $capcha;
 
     public function __construct()
     {
         parent::__construct();
         $this->accountModel = $this->loadModel("AccountModel");
+        $this->userModel = $this->loadModel("UserModel");
         // Tạo capcha
         $phraseBuilder = new PhraseBuilder(5, '0123456789');
         $this->capcha = new CaptchaBuilder(null, $phraseBuilder);
@@ -38,14 +40,15 @@ class Register extends Controller
         $this->data["subData"]['errors'] = session_get_once('errors');
         $this->data['pageTitle'] = "Đăng ký";
         $this->data['page'] = "auth/register";
-        $this->renderView("auth/client", $this->data);
+        $this->renderView("auth/index", $this->data);
     }
 
     public function store()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
             // Lấy dữ liệu từ form
-            $this->saveFormValues($_POST);
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
 
             // Kiểm tra Capcha
@@ -61,16 +64,25 @@ class Register extends Controller
             $errors = $this->accountModel->validate($data);
 
             // Check tên tài khoản trong DB
-            $check_Username = $this->accountModel->getAccountByUsername($data['username']);
+            $check_Username = $this->accountModel->getAccountByField("username", $data['username']);
             if (!empty($check_Username))
                 $errors['username']['unique'] = "Tên tài khoản đã tồn tại.";
 
             if (empty($errors)) {
                 // Đăng ký thành công
-                $this->accountModel->fill($data)->createAccount($data);
-                $successMsg = "Đăng ký thành công";
+                $this->accountModel->createAccount($data);
+                // Tạo user
+                $account = $this->accountModel->getAccountByField("username", $data['username']);
+                $dataUser = [
+                    "account_id" => $account['account_id'],
+                    "name" => $data['name'],
+                    "cover" => "",
+                    "avatar" => "user.jpg"
+                ];
+                $this->userModel->addUser($dataUser);
+                $msg['success'] = "Đăng ký thành công";
                 redirect('/login', [
-                    'success' => $successMsg
+                    'msg' => $msg
                 ]);
             }
             redirect("/register", [
