@@ -2,18 +2,15 @@
 
 namespace App\Models;
 use App\App;
+use App\Core\Connection;
 use App\Core\Model;
 // Validate
 use Respect\Validation\Validator as v;
-
-// Php Mailer
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
+// PhpMailer
 use PHPMailer\PHPMailer\Exception;
 
 class AccountModel extends Model
 {
-  private $email, $phone, $username, $password, $account_id;
   public function __construct()
   {
     parent::__construct();
@@ -32,21 +29,6 @@ class AccountModel extends Model
     return 'account_id';
   }
 
-  public function me()
-  {
-    return $_SESSION['account_id'] ?? "";
-  }
-
-  public function fill($data)
-  {
-    $this->phone = $data['phone'] ?? "";
-    $this->email = $data['email'] ?? "";
-    $this->username = $data['username'] ?? "";
-    $this->password = isset($data['password']) ?
-      password_hash($data['password'], PASSWORD_DEFAULT) : "";
-    return $this;
-  }
-
   public function createAccount($data)
   {
     // Tạo account
@@ -54,71 +36,27 @@ class AccountModel extends Model
       'username' => $data['username'],
       'password' => password_hash($data['password'], PASSWORD_DEFAULT),
     ];
-    $this->db->table('accounts')->insert($dataAccount)->execute();
-    $account_id = $this->db->lastInsertId();
-
-    // Tạo user
-    $dataUser = [
-      "account_id" => $account_id,
-      "name" => $data['name'],
-      "avatar" => "user.jpg"
-    ];
-    $this->db->query(
-      "INSERT INTO users(account_id, name, avatar) VALUES (:account_id, :name, :avatar)",
-      $dataUser
-    );
+    $this->db->table($this->tableFill())
+      ->insert($dataAccount)
+      ->execute();
   }
 
-  public function getAccountByUsername($username = '')
+  public function getAccountByField($field, $value)
   {
-    if (!isset($username))
-      $username = $this->username;
-    $row = $this->db->table("accounts")
+    $row = $this->db->table($this->tableFill())
       ->select("*")
-      ->where("username", '=', $username)
+      ->where($field, '=', $value)
       ->first();
     return $row;
-  }
-
-  public function getAccountByEmail($email = '')
-  {
-    if (!isset($email))
-      $email = $this->email;
-    $row = $this->db->table("accounts")
-      ->select("*")
-      ->where("email", '=', $email)
-      ->first();
-    return $row;
-  }
-
-  public function getAccountById($account_id = "")
-  {
-    if (!isset($account_id))
-      $account_id = $this->account_id;
-    $row = $this->db->table("accounts")
-      ->select("*")
-      ->where("account_id", '=', $account_id)
-      ->first();
-    return $row;
-  }
-
-
-  public function getIdByUsername($username)
-  {
-    $row = $this->getAccountByUsername($username);
-    if (!empty($row))
-      return $row['account_id'];
-    return null;
   }
 
   public function update($account_id, $data = [])
   {
     // Update Account
-
-    $this->db->table(tableName: "accounts")
-    ->update($data)
-    ->where("account_id", "=", $account_id)
-    ->execute();
+    $this->db->table($this->tableFill())
+      ->update($data)
+      ->where("account_id", "=", $account_id)
+      ->execute();
   }
 
   public function setPassword($account_id, $password)
@@ -126,7 +64,7 @@ class AccountModel extends Model
     // Update password
     $password = password_hash($password, PASSWORD_DEFAULT);
 
-    $this->db->table("accounts")
+    $this->db->table($this->tableFill())
       ->update(['password' => $password])
       ->where("account_id", "=", $account_id)
       ->execute();
@@ -162,7 +100,7 @@ class AccountModel extends Model
     $row = $this->db->table("emailverifications")
       ->select("email")
       ->where("token", "=", $token)
-      ->where("email", "=", $email)
+      ->and("email", "=", $email)
       ->first();
     return $row;
   }
@@ -181,11 +119,11 @@ class AccountModel extends Model
       if (empty($username))
         $errors['username']['require'] = "Vui lòng nhập tên đăng nhập";
       else if (!v::regex('/^[a-zA-Z0-9]*$/')->validate($username))
-        $errors['username']['format'] = "Tên đăng nhập không được chứa kí tự đặc biệt";
+        $errors['username']['format'] = "Tên đăng nhập không được chứa ký tự đặc biệt";
       else if (!v::regex('/^[A-Za-z]{1,}/')->validate($username))
-        $errors['username']['format'] = "Tên đăng nhập phải bắt đầu là ký tự";
+        $errors['username']['format'] = "Tên đăng nhập phải bắt đầu bằng chữ cái";
       else if (!v::length(4, 32)->validate($username))
-        $errors['username']['format'] = "Tên đăng nhập phải lớn hơn 4 và bé hơn 32 ký tự";
+        $errors['username']['format'] = "Tên đăng nhập phải có độ dài từ 4 - 32 ký tự";
     }
 
     // -----------  Email --------------
@@ -239,7 +177,7 @@ class AccountModel extends Model
       $address = trim($data['address']);
       if (empty($address))
         $errors['address']['require'] = "Vui lòng nhập địa chỉ";
-      else if (!v::regex('/^[A-Za-z]{1,}/')->validate($address))
+      else if (!v::regex('/^([a-zA-Z\sÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ]*)$/')->validate($address))
         $errors['address']['format'] = "Địa chỉ không hợp lệ";
     }
     return $errors;
@@ -248,38 +186,23 @@ class AccountModel extends Model
   public function sendMail($email, $subject, $content)
   {
     //Create an instance; passing `true` enables exceptions
-    $mail = new PHPMailer(true);
+    $mailer = Connection::getInstance()->get("mail");
     $check = 1;
     try {
-      //Server settings
-      $mail->CharSet = "UTF-8";
-      $mail->SMTPDebug = SMTP::DEBUG_OFF;                      //Enable verbose debug output
-      $mail->isSMTP();                                            //Send using SMTP
-      $mail->Host = 'smtp.gmail.com';                     //Set the SMTP server to send through
-      $mail->SMTPAuth = true;                                   //Enable SMTP authentication
-      $mail->Username = 'kakashivncm123@gmail.com';                     //SMTP username
-      $mail->Password = 'lxeksevjywkcyyqn';                               //SMTP password
-      $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
-      $mail->Port = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
-
-      //Recipients
-      $mail->setFrom('kakashivncm123@gmail.com', 'Trần Thanh Phúc'); // Địa chỉ gửi
-      $mail->addAddress($email);     // Địa chỉ nhận
+      // To
+      $mailer->addAddress($email);     // Địa chỉ nhận
 
       //Content
-      $mail->isHTML(true);                                  //Set email format to HTML
+      $mailer->Subject = $subject;      // Tiêu đề
+      $mailer->Body = $content;      // Thân Email
 
-      $mail->Subject = $subject;      // Tiêu đề
-      $mail->Body = $content;      // Thân Email
-
-
-      $sendMainStatus = $mail->send();
+      $sendMainStatus = $mailer->send();
       if ($sendMainStatus) {
         return true;
       }
     } catch (Exception $e) {
       $check = 0;
-      App::$app->loadError("sendMail", ["message" => $mail->ErrorInfo]);
+      App::$app->loadError("sendMail", ["message" => $mailer->ErrorInfo]);
       return $check;
     }
     return $check;
