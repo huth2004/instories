@@ -17,11 +17,13 @@ class Config
             'routes' => [
                 '/' => '\Home',
                 '/home' => '\Home',
+                '/search' => '\Home@search',
                 '/login' => '\Auth\Login',
                 '/register' => '\Auth\Register',
                 '/active' => '\Auth\Verify',
                 '/forgot' => '\Auth\Forgot',
                 '/reset' => '\Auth\Reset',
+                '/logout' => '\Auth\Logout',
                 '/profile' => '\Profile',
                 '/setting' => '\Setting',
                 '/friend' => '\Friend',
@@ -30,10 +32,11 @@ class Config
                 'site_key' => '',
             ],
             'mail' => [
-                'host' => '',
-                'port' => '',
-                'user' => '',
-                'pass' => ''
+                'host' => $_ENV['MAIL_HOST'],
+                'port' => $_ENV['MAIL_PORT'],
+                'user' => $_ENV['MAIL_USER'],
+                'pass' => $_ENV['MAIL_PASS'],
+                'name' => $_ENV['MAIL_NAME']
             ],
             'database' => [
                 'host' => $_ENV['DB_HOST'],
