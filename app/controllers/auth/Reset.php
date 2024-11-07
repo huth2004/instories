@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Controllers\Auth;
+use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 class Reset extends Controller
 {
     private $accountModel, $userModel;
@@ -36,10 +38,20 @@ class Reset extends Controller
 
     public function store()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
             // Lấy dữ liệu từ form
-            $this->saveFormValues($_POST);
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
 
             // Validate
             $errors = $this->accountModel->validate($data);

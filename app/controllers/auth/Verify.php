@@ -3,6 +3,7 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 use Gregwar\Captcha\CaptchaBuilder;
 use Gregwar\Captcha\PhraseBuilder;
 class Verify extends Controller
@@ -79,9 +80,19 @@ class Verify extends Controller
 
     public function sendEmailToken()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
-            $this->saveFormValues($_POST);
+        $request = new Request();
+        if ($request->isPost()) {
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
 
             // Kiểm tra Capcha
             if ($data['capcha'] != $_SESSION['phrase']) {

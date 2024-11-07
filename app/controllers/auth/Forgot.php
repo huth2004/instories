@@ -3,6 +3,7 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 use Gregwar\Captcha\CaptchaBuilder;
 use Gregwar\Captcha\PhraseBuilder;
 
@@ -47,9 +48,19 @@ class Forgot extends Controller
 
     public function findUser()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
-            $this->saveFormValues($_POST);
+        $request = new Request();
+        if ($request->isPost()) {
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
 
             // Kiểm tra Capcha
             if ($data['capcha'] != $_SESSION['phrase']) {
@@ -112,7 +123,20 @@ class Forgot extends Controller
 
     public function sendMail()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
+            $this->saveFormValues($request->getData());
+            $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
             // Lấy account và user
             $this->user = $this->userModel->getUser($_SESSION['forgot_user_id']);
             $this->account = $this->accountModel->getAccountByField("account_id", $_SESSION['forgot_account_id']);
@@ -159,6 +183,12 @@ class Forgot extends Controller
 
     public function checkToken($token)
     {
+        if (!isset($_SESSION['forgot_account_id'])) {
+            $msg['danger'] = "Vui lòng truy cập vào tài khoản";
+            redirect('/forgot', [
+                "msg" => $msg 
+            ]);
+        }
         if (empty($token)) {
             $msg['danger'] = "Đã có lỗi xảy ra! Vui lòng thử lại";
             redirect("/forgot/sendBy", [

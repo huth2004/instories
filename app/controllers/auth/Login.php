@@ -3,9 +3,9 @@
 namespace App\Controllers\Auth;
 use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 use Gregwar\Captcha\CaptchaBuilder;
 use Gregwar\Captcha\PhraseBuilder;
-
 
 class Login extends Controller
 {
@@ -37,7 +37,7 @@ class Login extends Controller
         // Lưu capcha
         $_SESSION['phrase'] = $this->capcha->getPhrase();
         $this->data['subData']['capcha'] = $this->capcha;
-        
+
         $this->data['subData']['mustLogin'] = session_get_once("mustLogin");
         $this->data['subData']['errors'] = session_get_once("errors");
         $this->data['subData']['oldForm'] = session_get_once("oldForm");
@@ -49,9 +49,19 @@ class Login extends Controller
 
     public function store()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
-            $this->saveFormValues($_POST);
+        $request = new Request();
+        if ($request->isPost()) {
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
 
             // Kiểm tra Capcha
             if ($data['capcha'] != $_SESSION['phrase']) {
@@ -72,7 +82,7 @@ class Login extends Controller
             if (empty($errors)) {
                 // Kiểm tra DB
                 $account = $this->accountModel->getAccountByField("username", $data['username']);
-                
+
                 if (empty($account))
                     $errors['username']['isset'] = 'Tên tài khoản không tồn tại.';
                 else {
