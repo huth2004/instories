@@ -56,6 +56,9 @@
                                 <label for="email" class="form-label ">
                                     Email:</label>
                                 <div class="">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                                     <input type="text" name="email" id="email" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground" value="<?= (isset($dataAccount['email'])) ?
                                                     e($dataAccount['email']) :
@@ -119,6 +122,9 @@
                                 <label for="name" class="form-label ">
                                     Tên:</label>
                                 <div class="">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                                     <input type="text" name="name" id="name" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground"
                                         value="<?= isset($dataUser['name']) ? e($dataUser['name']) : e("") ?>"
@@ -165,6 +171,9 @@
                                 <label for="birth" class="form-label ">
                                     Ngày:</label>
                                 <div class="">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                                     <input type="date" name="birth" id="birth" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground"
                                         value="<?= isset($dataUser['birth']) ? e($dataUser['birth']) : e("") ?>">
@@ -213,6 +222,9 @@
                                 <label for="gender" class="form-label ">
                                     Giới tính:</label>
                                 <div class="">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                                     <input type="radio" id="gender" name="gender" class="form-check-input mb-3
                                                 settingUserInfo__navWrapper__modalBackground"
                                         <?= $dataUser['gender'] == "male" ? "checked" : "" ?> value="male"> Nam
@@ -261,6 +273,9 @@
                                 <label for="address" class="form-label ">
                                     Quê quán:</label>
                                 <div class="">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+                                    
                                     <input type="text" id="address" name="address" class="form-control mb-3
                                                 settingUserInfo__navWrapper__modalBackground"
                                         value="<?= isset($dataUser['address']) ? e($dataUser['address']) : e("") ?>"

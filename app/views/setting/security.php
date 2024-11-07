@@ -3,10 +3,12 @@
     <p class="settingUserInfo__title">Bảo mật</p>
 
     <!-- FLASH MESSAGE -->
-    <?php if (!empty($msg['success'])): ?>
-        <div class="alert alert-success text-center">
-            <strong><?= e($msg['success']) ?></strong>
-        </div>
+    <?php if (!empty($msg)): ?>
+        <?php foreach ($msg as $key => $value): ?>
+            <div class="alert alert-<?= e($key) ?> text-center">
+                <strong><?= e($value) ?></strong>
+            </div>
+        <?php endforeach; ?>
     <?php endif ?>
     <?php if (!empty($errors['password']['match'])): ?>
         <div class="alert alert-danger text-center">
@@ -48,6 +50,9 @@
                         onsubmit="return formConfirm(['oldpass', 'password', 'password_confirm'])">
                         <div class="modal-body">
                             <div class="row">
+                                <!-- Fix CSRF -->
+                                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                                 <label for="oldpass" class="form-label ">
                                     Mật khẩu cũ:</label>
                                 <div class="form-group">

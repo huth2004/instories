@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Controllers;
+use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 
 class Setting extends Controller
 {
@@ -11,8 +13,7 @@ class Setting extends Controller
 
     public function __construct()
     {
-        if (!isLogin())
-        {
+        if (!isLogin()) {
             $mustLogin = "Vui lòng đăng nhập vào tài khoản";
             redirect('/login', [
                 'mustLogin' => $mustLogin
@@ -75,10 +76,22 @@ class Setting extends Controller
 
     public function storeUser()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
             // Lấy dữ liệu từ form
-            $this->saveFormValues($_POST);
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
+            unset($data['token']);
 
             // Validate
             $errors = $this->accountModel->validate($data);
@@ -101,10 +114,22 @@ class Setting extends Controller
 
     public function storeAccount()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
             // Lấy dữ liệu từ form
-            $this->saveFormValues($_POST);
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
+            unset($data['token']);
 
             // Validate
             $errors = $this->accountModel->validate($data);
@@ -136,10 +161,22 @@ class Setting extends Controller
 
     public function changePassword()
     {
-        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+        $request = new Request();
+        if ($request->isPost()) {
             // Lấy dữ liệu từ form
-            $this->saveFormValues($_POST);
+            $this->saveFormValues($request->getData());
             $data = $this->getSavedFormValues();
+
+            // Kiểm tra CSRF Token
+            $token = session_get_once("token");
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
+            unset($data['token']);
 
             // Validate
             $errors = $this->accountModel->validate($data);
