@@ -38,6 +38,8 @@
                                     aria-label="Close"></button>
                             </div>
                             <form action="/forgot/sendMail" method="POST">
+                                <!-- Fix CSRF -->
+                                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                                 <div class="modal-body">
                                     <p>
                                         <?php if (isset($account['email'])) {
@@ -71,7 +73,8 @@
                     <label class="label-input" for="phone">Số điện thoại</label>
 
                     <!-- Modal -->
-                    <div class="modal fade" id="Model2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="Model2" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -80,6 +83,8 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <form action="" method="POST" onsubmit="return false">
+                                    <!-- Fix CSRF -->
+                                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                                     <div class="modal-body">
                                         <p>
                                             <?php if (isset($account['phone_number'])) {
@@ -111,6 +116,11 @@
 
 
     <style>
+        .modal-content {
+            background-color: var(--extra-bg) !important;
+            color: var(--font-color);
+        }
+
         .form-group:hover {
             cursor: pointer;
             box-shadow: 0 0 0 .05rem var(--main-color) !important;

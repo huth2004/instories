@@ -4,20 +4,25 @@
             <form action="/active/sendEmailToken" method="POST">
                 <a href="/setting"><i class="fa-solid fa-arrow-left back"></i></a>
 
-                <!-- FLASH MESSAGE -->
-                <?php if (!empty($msg['success'])): ?>
-                    <div class="alert alert-success text-center">
-                        <strong><?= e($msg['success']) ?></strong>
-                    </div>
+                <!-- FLASH MESSAGES -->
+                <?php if (!empty($msg)): ?>
+                    <?php foreach ($msg as $key => $value): ?>
+                        <div class="alert alert-<?= e($key) ?> text-center">
+                            <strong><?= e($value) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
                 <?php endif ?>
-                
+
                 <p class="text-center fs-3 fw-semibold fw-bolder">Xác thực email</p>
+
+                <!-- Fix CSRF -->
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
 
                 <!-- Email -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control" id="email" placeholder="Enter email" name="email"
-                            autocomplete="off" disabled value="<?= $dataAccount['email'] ?? "" ?>">
+                            autocomplete="off" disabled value="<?= e($dataAccount['email']) ?? "" ?>">
                         <label class="label-input" for="email">Email</label>
                     </div>
                 </div>

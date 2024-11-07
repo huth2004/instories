@@ -5,6 +5,18 @@
 
                 <p class="text-center fs-3 fw-semibold fw-bolder">Đăng Ký</p>
 
+                <!-- FLASH MESSAGES -->
+                <?php if (!empty($msg)): ?>
+                    <?php foreach ($msg as $key => $value): ?>
+                        <div class="alert alert-<?= e($key) ?> text-center">
+                            <strong><?= e($value) ?></strong>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif ?>
+
+                <!-- Fix CSRF -->
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                 <!-- Name -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">

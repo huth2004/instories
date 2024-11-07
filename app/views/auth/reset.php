@@ -14,6 +14,10 @@
                     <?php endforeach; ?>
                 <?php endif ?>
 
+                <!-- Fix CSRF -->
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
+                <!-- Username -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control" id="username" placeholder="" name="username" disabled
@@ -22,6 +26,7 @@
                     </div>
                 </div>
 
+                <!-- Password -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mt-3 mb-3">
                         <input type="password"
@@ -39,6 +44,7 @@
                     <?php endif ?>
                 </div>
 
+                <!-- Password Confirm -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mt-3 mb-3">
                         <input type="password"

@@ -22,6 +22,9 @@
                         </div>
                     <?php endif ?>
 
+                    <!-- Fix CSRF -->
+                    <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                     <!-- Username -->
                     <div class="form-floating mb-3 mt-3">
                         <input type="text" class="form-control <?= isset($errors['username']) ? 'is-invalid' : '' ?>"

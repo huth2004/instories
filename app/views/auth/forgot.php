@@ -18,6 +18,9 @@
                     <?php endforeach; ?>
                 <?php endif ?>
 
+                <!-- Fix CSRF -->
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+                
                 <!-- Username -->
                 <div class="form-group  mg-form">
                     <div class="form-floating mb-3 mt-3">
