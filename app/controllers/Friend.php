@@ -1,12 +1,21 @@
 <?php
 namespace App\Controllers;
+use App\App;
 use App\Core\Controller;
+use App\Core\Request;
 
 class Friend extends Controller
 {
     private $userSv = 'UserService', $friendModel = 'FriendModel';
     public function __construct()
     {
+        if (!isLogin()) {
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
+        }
+
         parent::__construct();
         $this->loadAllData();
         $this->friendModel = $this->loadModel($this->friendModel);
@@ -36,18 +45,34 @@ class Friend extends Controller
     public function list()
     {
         $userId = $_SESSION['user_id'];
-        $listFriends = [];
-        $search = $_GET['search'] ?? "";
-        if (empty($search)) {
-            $listFriends = $this->friendModel->getFriend($userId);
-        } else {
-            $list = $this->userSv->search($search);
-            foreach ($list as $friend) {
-                $status = $this->friendModel->getStatus($userId, $friend['user_id']);
-                if ($status == "accepted")
-                    $listFriends[] = $friend;
+        $request = new Request();
+        if ($request->isPost()) {
+            $data = $request->getData();
+
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $data['token']) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
+            $listFriends = [];
+            $search = trim($data['search'] ?? "");
+            if (empty($search)) {
+                $listFriends = $this->friendModel->getFriend($userId);
+            } else {
+                $list = $this->userSv->search($search);
+                foreach ($list as $friend) {
+                    $status = $this->friendModel->getStatus($userId, $friend['user_id']);
+                    if ($status == "accepted")
+                        $listFriends[] = $friend;
+                }
             }
             $this->data['subData']['oldSearch'] = $search;
+        } else {
+            $listFriends = $this->friendModel->getFriend($userId);
         }
 
         $this->data['subData']['msg'] = session_get_once('msg');
@@ -72,7 +97,7 @@ class Friend extends Controller
     {
         $userId = $_SESSION['user_id'];
         $status = $this->friendModel->getStatus($userId, $friendId);
-        if($status == 'received'){
+        if ($status == 'received') {
             $this->friendModel->updateFriend($userId, $friendId, 'accepted');
             $this->friendModel->updateFriend($friendId, $userId, 'accepted');
         }
@@ -86,7 +111,7 @@ class Friend extends Controller
     {
         $userId = $_SESSION['user_id'];
         $status = $this->friendModel->getStatus($userId, $friendId);
-        if($status == 'received'){
+        if ($status == 'received') {
             $this->friendModel->removeFriend($userId, $friendId, 'accepted');
             $this->friendModel->removeFriend($friendId, $userId, 'accepted');
         }

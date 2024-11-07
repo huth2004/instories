@@ -4,7 +4,10 @@
             Bạn bè
         </div>
         <div class="friendList__header__search col-4 col-lg-8">
-            <form action="/friend/list">
+            <form action="/friend/list" method="POST">
+                <!-- Fix CSRF -->
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+
                 <div class="input-group">
                     <span class="input-group-text "><i class="fa-solid fa-magnifying-glass"></i></span>
                     <input class="friendList__header__search-input form-control" name="search" placeholder="Tìm kiếm..."
@@ -26,11 +29,11 @@
 
         <!-- FLASH MESSAGES -->
         <?php if (!empty($msg)): ?>
-            <?php foreach($msg as $key => $value): ?>
-            <div class="alert alert-<?=e($key)?> text-center">
-                <strong><?= e($value) ?></strong>
-            </div>
-            <?php endforeach;?>
+            <?php foreach ($msg as $key => $value): ?>
+                <div class="alert alert-<?= e($key) ?> text-center">
+                    <strong><?= e($value) ?></strong>
+                </div>
+            <?php endforeach; ?>
         <?php endif ?>
 
         <!-- Danh sách bạn bè -->
@@ -86,7 +89,10 @@
 
                             <!-- Modal footer -->
                             <form action="/friend/removeFriend" method="POST">
-                                <input type="hidden" name="friend_id" value="<?= $friend['user_id'] ?>">
+                                <!-- Fix CSRF -->
+                                <input type="hidden" name="sesskey" value="<?= $_SESSION['sesskey'] ?>">
+                                
+                                <input type="hidden" name="friend_id" value="<?= e($friend['user_id']) ?>">
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
                                     <button type="submit" class="btn btn-danger" data-bs-dismiss="modal">Xóa</button>
