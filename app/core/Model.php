@@ -23,7 +23,7 @@ abstract class Model extends Database{
         $primaryKey = $this->primaryKey();
         $data = $this->db
         ->table($tableName)
-        ->select()
+        ->select($fieldSelect)
         ->where($primaryKey, "=", $id)
         ->first();
         return $data;

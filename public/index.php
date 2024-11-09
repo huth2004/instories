@@ -1,6 +1,6 @@
 <?php
 session_start();
-// Tạo token cho phiên làm việc
+date_default_timezone_set('Asia/Ho_Chi_Minh');
 if (!isset($_SESSION['token']))
     $_SESSION['token'] = md5(uniqid());
 

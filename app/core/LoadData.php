@@ -1,16 +1,16 @@
 <?php
 namespace App\Core;
 trait LoadData{
-    protected $userService='UserService',$friendService='FriendService' ;
+    protected $userService='UserService', $friendService='FriendService', $postService='PostService';
     protected function loadMyProfile(){
         $this->data['my_profile'] = $this->userService->getUser($_SESSION['user_id']);
     }
     protected function loadMyFriend(){
-        $this->data['my_friend'] = $this->friendService->getFriend($_SESSION['user_id']);
+        $this->data['my_friend'] = $this->friendService->getFriendList($_SESSION['user_id']);
     }
     protected function loadSearchResult(){
         $name = $_SESSION['search_query']??'';  
-        $this->data['search_result'] = $this->userService->search($name);
+        $this->data['search_result'] = $this->userService->searchUser($name);
     }
     protected function loadSearchRecent(){
         $recent = [];
@@ -33,6 +33,7 @@ trait LoadData{
     protected function loadAllData(){
         $this->userService = $this->loadService($this->userService);
         $this->friendService = $this->loadService($this->friendService);
+        $this->postService = $this->loadService($this->postService);
         $this->loadSearchResult();
         $this->loadSearchRecent();
         $this->loadSearchFav();

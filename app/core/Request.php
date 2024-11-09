@@ -36,6 +36,31 @@ class Request{
                     }    
                 }
             }
+
+            if(!empty($_FILES)){
+                foreach($_FILES as $key => $value){
+                    if(is_array($value['name'])){
+                        $data[$key] = [];
+                        foreach($value['name'] as $index => $name){
+                            $data[$key][$index] = [
+                                'name' => $name,
+                                'type' => $value['type'][$index],
+                                'tmp_name' => $value['tmp_name'][$index],
+                                'error' => $value['error'][$index],
+                                'size' => $value['size'][$index]
+                            ];
+                        }
+                    } else {
+                        $data[$key] = [
+                            'name' => $value['name'],
+                            'type' => $value['type'],
+                            'tmp_name' => $value['tmp_name'],
+                            'error' => $value['error'],
+                            'size' => $value['size']
+                        ];
+                    }
+                }
+            }
         }
         return $data;
     }
