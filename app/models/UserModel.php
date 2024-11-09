@@ -53,6 +53,7 @@ class UserModel extends Model
         $data = $this->db->table($this->tableFill())
             ->select($this->fieldFill())
             ->where("name", "LIKE", "%$name%", "REPLACE(name,' ','')")
+            ->and("user_id", "!=", $_SESSION['user_id'])
             ->get();
         return $data;
     }

@@ -15,7 +15,7 @@ class FriendModel extends Model{
     public function primaryKey(){
         return 'user_id';
     }
-    public function getFriend($user_id){
+    public function getFriendList($user_id){
         $data = $this->db
         ->table($this->tableFill())
         ->join('users', 'users.user_id = friends.friend_id')
