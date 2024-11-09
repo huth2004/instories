@@ -1,5 +1,5 @@
 <?php $this->layout('profile/layouts/default', [
-    'title' => 'Trang cá nhân',
+    'title' => "Trang cá nhân | {$profile['name']}",
     'my_friend' => $my_friend,
     'my_profile' => $my_profile,
     'search_result' => $search_result,
@@ -22,7 +22,7 @@
                     <?= $this->insert('profile/partials/intro', ['profile' => $profile]) ?>
                     <?= $this->insert('profile/partials/friend', ['friends' => $friends]) ?>
                 </div>
-                <?= $this->insert('profile/partials/post', ['posts' => []]) ?>
+                <?= $this->insert('profile/partials/post', ['posts' => $posts, 'my_profile' => $my_profile]) ?>
             </div>
         </div>
     </div>
