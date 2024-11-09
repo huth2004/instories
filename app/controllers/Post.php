@@ -62,9 +62,5 @@ class Post extends Controller
     public function showShare()
     {
         $data = $this->postService->getShares($_SESSION['user_id']);
-        var_dump($data);
-        echo '<pre>';
-        print_r($data);
-        echo '</pre>';
     }
 }

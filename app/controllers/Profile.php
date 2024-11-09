@@ -1,10 +1,8 @@
 <?php
 namespace App\Controllers;
 use App\Core\Controller;
-use App\Core\Request;
 class Profile extends Controller
 {
-    private $userModel = 'UserModel', $friendModel = 'FriendModel', $postModel = 'PostModel';
     function __construct()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -12,16 +10,13 @@ class Profile extends Controller
         }
         parent::__construct();
         $this->loadAllData();
-        $this->userModel = $this->loadModel($this->userModel);
-        $this->postModel = $this->loadModel($this->postModel);
-        $this->friendModel = $this->loadModel($this->friendModel);
     }
     public function index($profile_id = '')
     {
         $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
-        $this->data['profile'] = $this->userModel->getUser($profile_id);
+        $this->data['profile'] = $this->userService->getUser($profile_id);
         $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
-        $this->data['friends'] = $this->friendModel->getFriendList($profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
         $this->data['posts'] = $this->postService->getProfilePost($_SESSION['user_id'], $profile_id);
         if (!empty($this->data['profile'])) {
             $this->renderView('profile/index', $this->data);

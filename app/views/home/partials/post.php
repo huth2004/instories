@@ -8,5 +8,5 @@
         <?php endif; ?>
     <?php endforeach; ?>
     <?= $this->insert('shared/components/post/comment') ?>
-    <?= $this->insert('shared/components/post/share', ['post' => $post, 'my_profile' => $my_profile]) ?>
+    <?= $this->insert('shared/components/post/share', ['my_profile' => $my_profile]) ?>
 </div>

@@ -23,7 +23,7 @@ class PostService extends Service
     {
         $request = new Request();
         if (!$request->isPost()) {
-            redirect('/post');
+            redirect('/');
         }
 
         $data = $request->getData();
@@ -63,7 +63,7 @@ class PostService extends Service
 
         $this->postModel->addPost($post);
 
-        redirect('/home');
+        redirect($_SERVER['HTTP_REFERER']);
     }
 
     public function getFriendPost($user_id)
@@ -81,7 +81,7 @@ class PostService extends Service
         $friends = $this->friendService->getFriendList($user_id);
         $shares = [];
         foreach ($friends as $friend) {
-            $shares = array_merge($shares, $this->getShares($user_id,$friend['user_id']));
+            $shares = array_merge($shares, $this->getShares($user_id, $friend['user_id']));
         }
         return $shares;
     }
@@ -128,7 +128,7 @@ class PostService extends Service
                     $shares,
                     $this->shareModel->getPublicShare(),
                     $this->getFriendShare($user_id),
-                    $this->getShares($user_id,$user_id)
+                    $this->getShares($user_id, $user_id)
                 );
                 break;
             case 'friend':
@@ -137,7 +137,7 @@ class PostService extends Service
                 break;
             case 'self':
                 $posts = $this->getPosts($user_id, $user_id);
-                $shares = $this->getShares($user_id,$user_id);
+                $shares = $this->getShares($user_id, $user_id);
                 break;
             default:
                 break;
@@ -154,13 +154,15 @@ class PostService extends Service
         $uniqueShares = [];
         foreach ($shares as $item) {
             if (!in_array($item, $uniqueShares, true)) {
+                $post = $this->postModel->getPost($item['post_id']);
+                $item['post'] = $this->getInterraction($post);
                 $uniqueShares[$item['share_id']] = $item;
             }
         }
         $shares = $uniqueShares;
 
         $posts = array_merge($posts, $shares);
-
+       
         switch ($option['type']) {
             case 'image':
                 $posts = array_filter($posts, function ($post) {
@@ -195,11 +197,10 @@ class PostService extends Service
                     $a = $a['post'] ?? $a;
                     $b = $b['post'] ?? $b;
                     return $this->scorePost($b) - $this->scorePost($a);
-                    
+
                 });
                 break;
         }
-
         return $posts;
     }
     public function getPost($user_id, $post_id)
@@ -217,7 +218,6 @@ class PostService extends Service
     {
         $posts = $this->postModel->getPosts($friend_id);
         $posts = $this->visiblePosts($user_id, $posts);
-        $posts = $this->getInteractions($posts);
         return $posts;
     }
     public function likePost($user_id)
@@ -290,7 +290,14 @@ class PostService extends Service
     public function getProfilePost($user_id, $profile_id)
     {
         $posts = $this->getPosts($user_id, $profile_id);
+        $posts = $this->getInteractions($posts);
         $shares = $this->getShares($user_id, $profile_id);
+        foreach ($shares as $share) {
+            $post = $this->postModel->getPost($share['post_id']);
+            $post = $this->getInterraction($post);
+            $share['post'] = $post;
+            $shares[] = $share;
+        }
         $posts = array_merge($posts, $shares);
         usort($posts, function ($a, $b) {
             return strtotime($b['created_at']) - strtotime($a['created_at']);
