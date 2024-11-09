@@ -18,6 +18,15 @@ $(document).keyup(function (e) {
 });
 
 //Search bar
+function searchConfirm()
+{
+    let input = $("#nav__input--search")
+    // console.log(form.find("input"));
+    if (input.val().trim().length == 0)
+        return false;
+    return false;
+}
+
 $("#nav__input--search").click(function () {
     $("#nav__content--block-1").attr("data-search-result", "true");
     $("#nav__main-1").attr("data-search-focus", "true");

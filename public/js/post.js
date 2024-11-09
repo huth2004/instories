@@ -383,6 +383,9 @@ $(document).ready(function () {
 });
 
 //iframe
+const comment = document.querySelector('#modal__comment iframe');
+const share = document.querySelector('#modal__share iframe');
+
 comment.onload = function () {
     var custom = `
         header, footer {
