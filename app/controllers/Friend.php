@@ -61,9 +61,9 @@ class Friend extends Controller
             $listFriends = [];
             $search = trim($data['search'] ?? "");
             if (empty($search)) {
-                $listFriends = $this->friendModel->getFriend($userId);
+                $listFriends = $this->friendModel->getFriendList($userId);
             } else {
-                $list = $this->userSv->search($search);
+                $list = $this->userSv->searchUser($search);
                 foreach ($list as $friend) {
                     $status = $this->friendModel->getStatus($userId, $friend['user_id']);
                     if ($status == "accepted")
@@ -72,7 +72,7 @@ class Friend extends Controller
             }
             $this->data['subData']['oldSearch'] = $search;
         } else {
-            $listFriends = $this->friendModel->getFriend($userId);
+            $listFriends = $this->friendModel->getFriendList($userId);
         }
 
         $this->data['subData']['msg'] = session_get_once('msg');
@@ -82,14 +82,14 @@ class Friend extends Controller
         $this->renderView("friend/index", $this->data);
     }
 
-    public function invite()
+    public function invited()
     {
         $userId = $_SESSION['user_id'];
         $list = $this->friendModel->getInvite($userId);
         $this->data['subData']['msg'] = session_get_once('msg');
         $this->data['subData']['listInvite'] = $list;
         $this->data['pageTitle'] = "Lời mời kết bạn";
-        $this->data['page'] = "friend/invite";
+        $this->data['page'] = "friend/invited";
         $this->renderView("friend/index", $this->data);
     }
 

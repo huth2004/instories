@@ -32,7 +32,7 @@
                 <div class="col-12 col-lg-6 col-xl-4 col-xxl-3 mb-4">
                     <div class="friendInvite__main__info">
                         <a href="/profile/<?= $friend['user_id'] ?>">
-                            <img src="<?= WEB_ROOT ?>/images/avatar/<?= $friend['avatar'] ?>"
+                            <img src="<?= WEB_ROOT . $friend['avatar'] ?>"
                                 class="friendInvite__main__info__avt" alt=""></img>
                             <div class="friendInvite__main__info__name">
                                 <p><?= e($friend['name']) ?></p>

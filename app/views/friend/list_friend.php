@@ -17,7 +17,7 @@
         </div>
 
         <div class="friendList__header__invite col-4 col-lg-2">
-            <a href="/friend/invite">
+            <a href="/friend/invited">
                 Lời mời kết bạn
             </a>
         </div>
@@ -49,7 +49,7 @@
                 <div class="col-12 col-lg-6 mb-3">
                     <div class="friendList__main__info ">
                         <a href="/profile/<?= $friend['user_id'] ?>" class="d-flex">
-                            <img src="<?= WEB_ROOT ?>/images/avatar/<?= $friend['avatar'] ?>"
+                            <img src="<?= WEB_ROOT . $friend['avatar'] ?>"
                                 class="friendList__main__info__avt" alt=""></img>
                             <div class="friendList__main__info__name d-flex align-items-center">
                                 <p><?= e($friend['name']) ?></p>
