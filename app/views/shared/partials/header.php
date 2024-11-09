@@ -3,7 +3,7 @@
     <div class="nav__container container-fluid row gx-0">
         <div class="nav__inner nav__inner--left col-6 d-sm-flex col-sm-4 col-md-3">
             <div class="nav__content nav__content--block" id="nav__content--block-1" data-search-result="false">
-                <form class="nav__main" id="nav__main-1" data-search-focus="false" action="/home/search" method="get">
+                <form class="nav__main" id="nav__main-1" data-search-focus="false" action="/search" method="get">
                     <div class="nav__img nav__img--logo">
                         <a href="/home"><img class="rounded-circle" src="<?= WEB_ROOT ?>/images/logo/logo.png"
                                 alt=""></a>
@@ -24,7 +24,7 @@
                             </svg>
                         </div>
                         <input class="nav__input nav__input--search" id="nav__input--search" name="name" type="search"
-                            placeholder="Tìm kiếm...">
+                            placeholder="Tìm kiếm..." value="<?= $_GET['name']??'' ?>" required>
                     </label>
                     <button type="submit" class="nav__btn nav__btn--enter">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"

@@ -15,7 +15,11 @@
     padding: 1rem;
 }
 
-.post__info {
+.post__avt:hover {
+    filter: var(--brightness);
+}
+
+.post__author {
     display: flex;
     gap: 0.75rem;
     width: 100%;
@@ -26,7 +30,6 @@
     height: 100%;
     flex-grow: 1;
     flex-direction: column;
-
 }
 
 .post__name {
@@ -35,7 +38,11 @@
     color: var(--font-color);
 }
 
-.post__status {
+.post__name:hover {
+    text-decoration: underline;
+}
+
+.post__privacy {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--font-extra-color);
@@ -53,7 +60,7 @@
     background-color: var(--extra-bg);
 }
 
-.post__content {
+.post__text {
     margin-inline: 1rem;
     padding-bottom: 1rem;
     font-size: 1rem;
@@ -68,6 +75,46 @@
     object-fit: cover;
 }
 
+.post__body {
+    margin-inline: 1rem;
+    border-radius: 0.75rem;
+    border: var(--font-extra-color) solid 0.1rem;
+}
+
+.post__body .post-card{
+    display: flex;
+    flex-direction: column;
+}
+
+.post__body .post__media {
+    order: 1;
+}
+
+.post__body .post__media img,
+.post__body .post__media video {
+    border-radius: 0.75rem;
+}
+
+.post__body .post__header {
+    order: 2;
+}
+
+.post__body .post__text {
+    order: 3;
+}
+
+.post__body .post__avt {
+    border-radius: 0.5rem!important;
+}
+
+.post__body .post__more {
+    display: none;
+}
+
+.post__body .post__footer {
+    display: none;
+}
+
 .post__footer {
     display: flex;
     font-weight: 600;
@@ -77,7 +124,7 @@
     border-top: var(--extra-bg) solid 0.1rem;
 }
 
-.post__btn{
+.post__btn {
     display: flex;
     flex-grow: 1;
     gap: 0.5rem;
@@ -92,16 +139,29 @@
     cursor: pointer;
 }
 
-.post__btn>div:hover{
+.post__btn>div:hover {
+    transform: scale(1.1);
+}
+
+.post__btn>div i:hover {
     color: var(--main-color);
 }
 
-.post__btn>div p{
+.post__btn>div p {
     font-size: 1rem;
-    padding-top: 0.8rem;
+    font-weight: 700;
+    padding-top: 0.88rem;
 }
 
-.post__view{
+.post__like .fa-regular {
+    transition: transform 0.2s ease-in-out;
+}
+
+.post__like .fa-solid {
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.post__view {
     display: flex;
     flex-grow: 1;
     gap: 0.25rem;
@@ -110,12 +170,12 @@
     color: var(--font-extra-color);
 }
 
-.post__view p{
+.post__view p {
     font-size: 0.8rem;
-    padding-top: 0.8rem;
+    padding-top: 0.88rem;
 }
 
-.post__upload{
+.post__upload {
     flex-grow: 1;
     display: flex;
     align-items: center;
@@ -123,16 +183,16 @@
     background-color: var(--extra-bg);
 }
 
-.post__upload:hover{
+.post__upload:hover {
     filter: var(--brightness);
 }
 
-.post__upload p{
+.post__upload p {
     margin-block: auto;
     margin-left: 1rem;
 }
 
-.post__option{
+.post__option {
     display: flex;
     align-items: stretch;
     justify-content: space-around;
@@ -140,7 +200,7 @@
     padding-block: 0.25rem;
 }
 
-.post__item{
+.post__item {
     flex-grow: 1;
     flex-basis: 100%;
     display: flex;
@@ -148,10 +208,410 @@
     border-radius: 0.5rem;
 }
 
-.post__item:hover{
+.post__item:hover {
     background-color: var(--extra-bg);
 }
 
-.post__item span{
+.post__item span {
     margin-block: auto;
+}
+
+#modal__upload--post .modal-dialog,
+#modal__share .modal-dialog {
+    height: 100%;
+    max-width: 33.33rem;
+    margin-block: 0;
+}
+
+#modal__comment .modal-dialog {
+    height: 100%;
+    width: 100%;
+    max-width: 42.5rem;
+    margin-block: 0;
+}
+
+#modal__upload--post .modal-content,
+#modal__share .modal-content {
+    position: relative;
+    background-color: var(--main-extra-bg);
+    max-height: 100%;
+}
+
+#modal__comment .modal-content{
+    max-height: calc(100vh - var(--header-heigh)*2);
+}
+
+#modal__upload--post .modal-header,
+#modal__share .modal-header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    justify-content: center;
+    background-color: var(--main-extra-bg);
+    height: var(--header-heigh);
+}
+
+#modal__upload--post .modal-title ,
+#modal__share .modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--font-color);
+}
+
+#modal__upload--post .modal-close ,
+#modal__share .modal-close {
+    position: absolute;
+    padding: 0;
+    left: 1rem;
+    height: 2.25rem;
+    width: 2.25rem;
+    color: var(--font-color);
+    background-color: transparent;
+    filter: none;
+}
+
+#modal__upload--post .modal-close:hover,
+#modal__share .modal-close:hover {
+    background-color: var(--extra-bg);
+    filter: var(--brightness);
+}
+
+#modal__upload--post .modal-body,
+#modal__share .modal-body {
+    margin-top: var(--header-heigh);
+    margin-bottom: 7.25rem;
+    padding: 0;
+}
+
+#modal__share .modal-body {
+    margin-bottom: 4rem;
+}
+
+#modal__upload--post .modal-body::-webkit-scrollbar,
+#modal__share .modal-body::-webkit-scrollbar {
+    display: none;
+}
+
+#modal__upload--post .upload__author,
+#modal__share .upload__author {
+    position: absolute;
+    display: flex;
+    gap: 0.75rem;
+    height: 4rem;
+    padding: 0.75rem;
+    width: 100%;
+}
+
+#modal__upload--post .upload__content,
+#modal__share .upload__content {
+    max-height: calc(100vh - calc(var(--header-heigh)*3) - 12rem);
+    margin-top: 4rem;
+    margin-bottom: 0.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.25rem;
+    overflow-y: scroll;
+}
+
+#modal__upload--post .upload__content::-webkit-scrollbar,
+#modal__share .upload__content::-webkit-scrollbar {
+    background-color: transparent;
+    width: 0.5rem;
+}
+
+#modal__upload--post .upload__content::-webkit-scrollbar-thumb,
+#modal__share .upload__content::-webkit-scrollbar-thumb {
+    background-color: var(--font-extra-color);
+    border-radius: 0.5rem;
+}
+
+#modal__upload--post .upload__detail,
+#modal__share .upload__detail {
+    height: 100%;
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+#modal__upload--post .upload__name,
+#modal__share .upload__name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--font-color);
+    flex-grow: 1;
+    margin-top: -0.25rem;
+}
+
+#modal__upload--post .upload__privacy,
+#modal__share .upload__privacy {
+    position: relative;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--font-extra-color);
+    flex-basis: 75%;
+}
+
+#modal__upload--post .upload__privacy i,
+#modal__share .upload__privacy i {
+    position: absolute;
+    left: 0.35rem;
+    top: 0.2rem;
+}
+
+#modal__upload--post .upload__privacy select,
+#modal__share .upload__privacy select {
+    background-color: var(--extra-bg);
+    border-radius: 0.25rem;
+    padding-left: 1.25rem;
+}
+
+#modal__upload--post .upload__text textarea{
+    width: 100%;
+    background-color: transparent;
+}
+
+#modal__upload--post .upload__text [rows="1"] {
+    font-size: 1rem;
+}
+
+#modal__upload--post .upload__text [rows="4"] {
+    font-size: 1.5rem;
+}
+
+#modal__upload--post .upload__text textarea::-webkit-scrollbar{
+    display: none;
+}
+
+#modal__upload--post .upload__preview {
+    position: relative;
+    display: none;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    border: 0.1rem solid var(--extra-bg);
+}
+
+#modal__upload--post .upload__preview img,
+#modal__upload--post .upload__preview video {
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+#modal__upload--post .upload__btn--play{
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#modal__upload--post .upload__btn--delete {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: var(--extra-bg);
+    color: var(--font-color);
+    height: 2rem;
+    width: 2rem;
+    cursor: pointer;
+}
+
+#modal__upload--post .modal-footer,
+#modal__share .modal-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--main-extra-bg);
+    height: 7.25rem;
+}
+
+#modal__share .modal-footer {
+    height: 4.25rem;
+}
+
+#modal__upload--post .upload__option {
+    display: flex;
+    width: 100%;
+    height: 2.5rem;
+    margin: 0;
+    margin-bottom: 0.75rem;
+}
+
+#modal__upload--post .upload__option input {
+    display: none;
+}
+
+#modal__upload--post .upload__option>div {
+    display: flex;
+    flex-basis: 50%;
+    border-radius: 0.5rem;
+    justify-content: center;
+}
+
+#modal__upload--post .upload__option>div:hover {
+    background-color: var(--extra-bg);
+}
+
+#modal__upload--post .upload__option>div span {
+    margin-block: auto;
+    font-weight: 600;
+}
+
+#modal__upload--post .upload__btn,
+#modal__share .upload__btn {
+    height: 2.5rem;
+    width: 100%;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+#modal__upload--post .upload__btn:hover,
+#modal__share .upload__btn:hover {
+    filter: var(--brightness);
+}
+
+#modal__upload--post .upload__btn--primary,
+#modal__share .upload__btn--primary {
+    background-color: var(--main-color);
+    color: #fff
+}
+
+#modal__upload--post .upload__btn--secondary,
+#modal__share .upload__btn--secondary {
+    background-color: var(--extra-bg);
+    color: var(--font-color);
+}
+
+#modal__share iframe {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: solid 0.1rem var(--font-extra-color);
+    border-radius: 0.5rem;
+}
+
+.comment-container {
+    margin-top: -2rem;
+    padding: 1rem;
+    padding-bottom: 0.5rem;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.comment-inner{
+    height: 100%;
+    border-top: solid 0.1rem var(--extra-bg);
+    padding-top: 0.5rem;
+    
+}
+
+.comment-card {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    height: max-content;
+}
+
+.comment-card > a{
+    height: 2.5rem;
+}
+
+.comment__avt {
+    width: 2.5rem;
+}
+
+.comment__area {
+    display: flex;
+    padding-block: 0.5rem;
+    padding-inline: 1rem;
+    border-radius: 1.5rem;
+}
+
+.comment__area textarea {
+    background-color: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    width: 100%;
+}
+
+.comment__area textarea::-webkit-scrollbar{
+    display: none;
+}
+
+.comment-card .dropend{
+    align-self: flex-end;
+}
+
+.comment__btn{
+    background-color: inherit;
+    height: 2.5rem;
+    background-color: var(--extra-bg);
+    align-self: flex-end;
+}
+
+.comment__btn:hover{
+    filter: var(--brightness);
+}
+
+.comment__content {
+    flex: 1;
+}
+
+.comment__detail span {
+    color: var(--main-color);
+}
+
+.comment__detail span:first-child{
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--font-color);
+}
+
+.comment__detail span:first-child:hover{
+    text-decoration: underline;
+}
+
+.comment__detail span:last-child{
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--font-extra-color);
+}
+
+.comment__text{
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.comment__more{
+    height: 1.5rem;
+    align-self: flex-start;
+}
+
+.comment-card .dropdown-menu{
+    background-color: var(--main-extra-bg);
+}
+
+.comment-card .dropdown-item:hover{
+    background-color: var(--extra-bg);
+}
+
+@media screen and (max-width:80rem){
+    #modal__comment .modal-content {
+        margin-inline: 0;
+    }
+}
+
+@media screen and (max-width:36rem) {
+    #modal__upload--post .modal-dialog,
+    #modal__comment .modal-dialog {
+        margin: 0;
+    }
+        
+    #modal__upload--post .modal-content,
+    #modal__comment .modal-content {
+        height: 100vh;
+        max-height: 100vh;
+        border: none;
+        border-radius: 0;
+    }
 }
