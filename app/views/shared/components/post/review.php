@@ -6,7 +6,7 @@ $privacy = [
     'private' => 'Riêng tư',
 ];
 ?>
-<div class="post-card" post-id="<?= $post['post_id'] ?>" viewed="<?= $viewed ?>">
+<div class="post-card" post-id="<?= $post['post_id'] ?>" viewed="<?= $viewed ?>" type="share">
     <div class="post__header">
         <div class="post__author">
             <a href="/profile/<?= $post['user_id'] ?>">
@@ -38,7 +38,7 @@ $privacy = [
     </div>
 
     <div class="post__body">
-        <?= $this->insert('shared/components/post/view', ['post' => $post['post']]) ?>
+        <?= $this->insert('shared/components/post/view', ['post' => $post['post'], 'share' => true]) ?>
     </div>
 
     <div class="post__footer">

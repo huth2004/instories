@@ -123,17 +123,9 @@ $('.upload__preview--video > video').on('click', function () {
 $('#modal__comment').on('hidden.bs.modal', function () {
     var src = $(this).find('iframe').attr('src');
     var postId = src.split('/').pop();
-    $('.post-card[post-id="' + postId + '"] .post__btn').empty();
-    $('.post-card[post-id="' + postId + '"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"] .post__btn > *');
+    $('.post-card[post-id="' + postId + '"][type="post"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"][type="post"] .post__btn > *');
+    $('.post-card[post-id="' + postId + '"][type="share"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"][type="share"] .post__btn > *');
 });
-
-$('#modal__share').on('hidden.bs.modal', function () {
-    var src = $(this).find('iframe').attr('src');
-    var postId = src.split('/').pop();
-    $('.post-card[post-id="' + postId + '"] .post__btn').empty();
-    $('.post-card[post-id="' + postId + '"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"] .post__btn > *');
-});
-
 //Like post
 function likePost(postId) {
     $.ajax({
@@ -142,19 +134,27 @@ function likePost(postId) {
         data: { post_id: postId },
         success: function (response) {
             if (response.success) {
-                // var $like = $('.post-card[post-id="' + postId + '"] .post__like');
-                // var $likeIcon = $like.find('i');
-                // var $likeCount = $like.find('p');
-                // var currentLikes = parseInt($likeCount.text());
-                $('.post-card[post-id="' + postId + '"] .post__btn').empty();
-                $('.post-card[post-id="' + postId + '"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"] .post__btn > *');
-                // if (response.liked) {
-                //     $likeIcon.removeClass('fa-regular').addClass('fa-solid text-danger');
-                //     $likeCount.text(currentLikes + 1);
-                // } else {
-                //     $likeIcon.removeClass('fa-solid text-danger').addClass('fa-regular');
-                //     $likeCount.text(currentLikes - 1);
-                // }
+                var $like1 = $('.post-card[post-id="' + postId + '"][type="post"] .post__like');
+                var $likeIcon1 = $like1.find('i');
+                var $likeCount1 = $like1.find('p');
+                var currentLikes1 = parseInt($likeCount1.text());
+
+                var $like2 = $('.post-card[post-id="' + postId + '"][type="share"] .post__like');
+                var $likeIcon2 = $like2.find('i');
+                var $likeCount2 = $like2.find('p');
+                var currentLikes2 = parseInt($likeCount2.text());
+
+                if (response.liked) {
+                    $likeIcon1.removeClass('fa-regular').addClass('fa-solid text-danger');
+                    $likeCount1.text(currentLikes1 + 1);
+                    $likeIcon2.removeClass('fa-regular').addClass('fa-solid text-danger');
+                    $likeCount2.text(currentLikes2 + 1);
+                } else {
+                    $likeIcon1.removeClass('fa-solid text-danger').addClass('fa-regular');
+                    $likeCount1.text(currentLikes1 - 1);
+                    $likeIcon2.removeClass('fa-solid text-danger').addClass('fa-regular');
+                    $likeCount2.text(currentLikes2 - 1);
+                }
             }
         },
         error: function (error) {
@@ -178,6 +178,7 @@ function commentPost(postId) {
         success: function (response) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
+                $('.post__btn').load(window.location.href + ' .post__btn > *');
             }
         },
         error: function (error) {
@@ -223,6 +224,7 @@ function editComment(commentId) {
         success: function (response) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
+                $('.post__btn').load(window.location.href + ' .post__btn > *');
             }
         },
         error: function (error) {
@@ -238,15 +240,14 @@ function showRemoveComment(commentId) {
 }
 
 function removeComment(commentId) {
-    var commentCard = $('.comment-card[comment-id="' + commentId + '"]');
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/removecomment',
         data: { comment_id: commentId },
         success: function (response) {
             if (response.success) {
-                $('#modal__remove--comment').modal('hide');
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
+                $('.post__btn').load(window.location.href + ' .post__btn > *');
             }
         },
         error: function (error) {
@@ -388,22 +389,17 @@ comment.onload = function () {
             display: none!important;
         }
         main {
-            margin-bottom: 1rem;
-        }
-        .profile__inner {
-            width: 100%;
-        }
-        .main-block {
+            margin: 0;
             padding: 0!important;
         }
         .main-mid-container {
             margin: 0;
         }
-        .main-post-container {
+        .main-mid__post {
             margin: 0;
         }
         .post-card{
-            margin: 0;
+            border-radius: 0;
         }
     `;
     showIframe(comment, custom);

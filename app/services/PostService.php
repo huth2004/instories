@@ -444,4 +444,12 @@ class PostService extends Service
         $shares = $this->visibleShares($user_id, $shares);
         return $shares;
     }
+
+    public function getLikes($user_id)
+    {
+        $likes = $this->likeModel->getLikeByUser($user_id);
+        $likes = $this->visiblePosts($user_id, $likes);
+        $likes = $this->getInteractions($likes);
+        return $likes;
+    }
 }

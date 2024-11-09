@@ -5,8 +5,9 @@ $privacy = [
     'friends' => 'Bạn bè',
     'private' => 'Riêng tư',
 ];
+$data_post = !isset($share) ? "post-id='{$post['post_id']}' viewed='$viewed' type='post'" : '';
 ?>
-<div class="post-card" post-id="<?= $post['post_id'] ?>" viewed="<?= $viewed ?>">
+<div class="post-card" <?= $data_post ?>>
     <div class="post__header">
         <div class="post__author">
             <a href="/profile/<?= $post['user_id'] ?>">
@@ -52,30 +53,33 @@ $privacy = [
         </div>
     <?php endif; ?>
 
-    <div class="post__footer">
-        <div class="post__btn">
-            <div class="post__like" onclick="likePost(<?= $post['post_id'] ?>)">
-                <?php if (isset($post['like'][$_SESSION['user_id']])): ?>
-                    <i class="fa-solid fa-heart fs-4 text-danger"></i>
-                <?php else: ?>
-                    <i class="fa-regular fa-heart fs-4"></i>
-                <?php endif; ?>
-                <p class="likes"><?= count($post['like']) ?></p>
+    <?php if (!isset($share)): ?>
+        <div class="post__footer">
+            <div class="post__btn">
+                <div class="post__like" onclick="likePost(<?= $post['post_id'] ?>)">
+                    <?php if (isset($post['like'][$_SESSION['user_id']])): ?>
+                        <i class="fa-solid fa-heart fs-4 text-danger"></i>
+                    <?php else: ?>
+                        <i class="fa-regular fa-heart fs-4"></i>
+                    <?php endif; ?>
+                    <p class="likes"><?= count($post['like']) ?></p>
+                </div>
+                <div class="post__cmt" data-bs-toggle="modal" data-bs-target="#modal__comment"
+                    onclick="showComment(<?= $post['post_id'] ?>)">
+                    <i class="fa-regular fa-comment fa-flip-horizontal fs-4"></i>
+                    <p class="comments"><?= count($post['comment']) ?></p>
+                </div>
+                <div class="post__share" data-bs-toggle="modal" data-bs-target="#modal__share"
+                    onclick="sharePost(<?= $post['post_id'] ?>)">
+                    <i class="fa-regular fa-paper-plane fs-5"></i>
+                    <p class="shares"><?= count($post['share']) ?></p>
+                </div>
             </div>
-            <div class="post__cmt" data-bs-toggle="modal" data-bs-target="#modal__comment"
-                onclick="showComment(<?= $post['post_id'] ?>)">
-                <i class="fa-regular fa-comment fa-flip-horizontal fs-4"></i>
-                <p class="comments"><?= count($post['comment']) ?></p>
-            </div>
-            <div class="post__share" data-bs-toggle="modal" data-bs-target="#modal__share"
-                onclick="sharePost(<?= $post['post_id'] ?>)">
-                <i class="fa-regular fa-paper-plane fs-5"></i>
-                <p class="shares"><?= count($post['share']) ?></p>
+
+            <div class="post__view">
+                <i class="bi bi-eye-fill fs-6"></i>
+                <p><span class="views"><?= $post['views'] ?></span> views</p>
             </div>
         </div>
-        <div class="post__view">
-            <i class="bi bi-eye-fill fs-6"></i>
-            <p><span class="views"><?= $post['views'] ?></span> views</p>
-        </div>
-    </div>
+    <?php endif; ?>
 </div>

@@ -111,10 +111,6 @@
     display: none;
 }
 
-.post__body .post__footer {
-    display: none;
-}
-
 .post__footer {
     display: flex;
     font-weight: 600;
@@ -226,22 +222,20 @@
 #modal__comment .modal-dialog {
     height: 100%;
     width: 100%;
-    max-width: 42.5rem;
+    max-width: 40.5rem;
     margin-block: 0;
 }
 
 #modal__upload--post .modal-content,
+#modal__comment .modal-content,
 #modal__share .modal-content {
     position: relative;
     background-color: var(--main-extra-bg);
     max-height: 100%;
 }
 
-#modal__comment .modal-content{
-    max-height: calc(100vh - var(--header-heigh)*2);
-}
-
 #modal__upload--post .modal-header,
+#modal__comment .modal-header,
 #modal__share .modal-header {
     position: absolute;
     top: 0;
@@ -252,6 +246,7 @@
 }
 
 #modal__upload--post .modal-title ,
+#modal__comment .modal-title,
 #modal__share .modal-title {
     font-size: 1.25rem;
     font-weight: 700;
@@ -259,6 +254,7 @@
 }
 
 #modal__upload--post .modal-close ,
+#modal__comment .modal-close,
 #modal__share .modal-close {
     position: absolute;
     padding: 0;
@@ -271,16 +267,22 @@
 }
 
 #modal__upload--post .modal-close:hover,
+#modal__comment .modal-close:hover,
 #modal__share .modal-close:hover {
     background-color: var(--extra-bg);
     filter: var(--brightness);
 }
 
 #modal__upload--post .modal-body,
+#modal__comment .modal-body,
 #modal__share .modal-body {
     margin-top: var(--header-heigh);
     margin-bottom: 7.25rem;
     padding: 0;
+}
+
+#modal__comment .modal-body{
+    margin-bottom: 0;
 }
 
 #modal__share .modal-body {
@@ -482,6 +484,12 @@
     color: var(--font-color);
 }
 
+#modal__comment iframe {
+    width: 100%;
+    height: 100vh;
+    max-height: calc(100vh - var(--header-heigh)*3 - 0.5rem);
+}
+
 #modal__share iframe {
     width: 100%;
     min-width: 0;
@@ -613,5 +621,9 @@
         max-height: 100vh;
         border: none;
         border-radius: 0;
+    }
+
+    #comment__modal iframe{
+        max-height: 100%;
     }
 }
