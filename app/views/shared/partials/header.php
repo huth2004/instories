@@ -5,7 +5,7 @@
             <div class="nav__content nav__content--block" id="nav__content--block-1" data-search-result="false">
                 <form class="nav__main" id="nav__main-1" data-search-focus="false" action="/search" method="get">
                     <div class="nav__img nav__img--logo">
-                        <a href="/home"><img class="rounded-circle" src="<?= WEB_ROOT ?>/images/logo/logo.png"
+                        <a href="/home"><img class="rounded-circle" src="<?= WEB_ROOT ?>/images/logo/default.png"
                                 alt=""></a>
                     </div>
                     <div class="nav__btn nav__btn--close" id="nav__btn--close">
