@@ -72,6 +72,15 @@ footer.nav {
     padding-bottom: 0.5rem;
 }
 
+.nav__dropdown--result > div {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: var(--header-heigh);
+    justify-content: center;
+    align-items: center;
+}
+
 .nav__dropdown--user {
     background-color: var(--main-extra-bg);
     width: 20rem;
@@ -90,7 +99,7 @@ footer.nav {
     align-items: center;
 }
 
-.nav__dropdown--result div:first-child:hover {
+.nav__dropdown--result ul div:first-child:hover {
     background-color: transparent;
     filter: var(--brightness);
 }
@@ -113,7 +122,7 @@ footer.nav {
     background-color: var(--extra-bg);
 }
 
-.nav__dropdown--result div {
+.nav__dropdown--result ul div {
     position: absolute;
     align-self: center;
 }
@@ -123,7 +132,7 @@ footer.nav {
     height: 2rem;
 }
 
-.nav__dropdown div:hover {
+.nav__dropdown ul div:hover {
     background-color: var(--extra-bg);
 }
 
@@ -207,7 +216,7 @@ footer.nav {
 }
 
 .nav__btn--close {
-    margin-right: -2.75rem;
+    display: none;
 }
 
 .nav__btn--enter {
@@ -347,7 +356,7 @@ footer.nav {
 }
 
 [data-search-result="true"] .nav__btn--close {
-    margin-right: 0rem;
+    display: flex;
 }
 
 [data-search-focus="true"] .nav__item--qrcode {

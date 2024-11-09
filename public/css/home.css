@@ -1,14 +1,13 @@
 main {
     width: 100%;
     background: var(--main-bg);
-    margin-top: var(--header-heigh);
-    margin-bottom: var(--header-heigh);
 }
 
 .main-left-grid,
-.main-mid-grid,
 .main-right-grid {
-    height: 100%;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     padding: 0;
 }
 
@@ -20,35 +19,73 @@ main {
 
 .main-left-container, 
 .main-right-container {
-    position: fixed;
-    /* width: 100%; */
-    padding-inline: 1rem;
+    position: absolute;
+    padding-top: var(--header-heigh);
+    width: 100%;
+    height: 100vh;
 }
 
 .main-left-container {
+    left: 0;
     box-shadow: rgba(0, 0, 0, 0.1) 0 0.5rem 1rem 0;
 }
 
 .main-right-container{
+    right: 0;
     box-shadow: rgba(0, 0, 0, 0.1) 0 -0.5rem 1rem 0;
 }
 
+.main-left__header {
+    position: absolute;
+    width: 100%;
+    height: var(--header-heigh);
+    background-color: var(--main-extra-bg);
+    padding-inline: 1rem;
+}
+
+.main-left__heading {
+    display: flex;
+    border-bottom: 0.1rem solid var(--extra-bg);
+    height: 100%;
+}
+
+.main-left__heading a {
+    height: 2.5rem;
+    margin-block: auto;
+}
+
+.main-left__heading a:hover {
+    background-color: var(--extra-bg);
+}
+
+.main-left__heading p {
+    margin-block: auto;
+    margin-left: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--font-color);
+}
+
 .main-left__menu {
-    position: relative;
     display: block;
+    height: 100%;
+    padding-inline: 1rem;
     overflow-y: scroll;
-    height: 100vh;
+}
+
+.main-left__menu:has(.main-left__content){
+    background-color: var(--main-extra-bg);
 }
 
 .main-left__menu::-webkit-scrollbar {
     display: none;
 }
 
-.main-left__header {
+.main-left__filter {
     font-size: 1.5rem;
     font-weight: 700;
     height: var(--header-heigh);
-    background-color: rgba(0, 0, 0, 0);
+    background-color: inherit;
     border: 0;
 }
 
@@ -81,12 +118,72 @@ main {
     color: var(--main-color);
 }
 
+.main-left__content {
+    display: flex;
+    margin-top: var(--header-heigh);
+    height: calc(100% - var(--header-heigh));
+    font-size: 3rem;
+}
+
+.main-left__content ul {
+    width: 100%;
+}
+
+.main-left__result{
+    cursor: pointer;
+    display: flex;
+    height: 4rem;
+    align-items: center;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.main-left__result:hover{
+    background-color: var(--extra-bg);
+}
+
+.main-left__result span > p{
+    margin-left: 0.75rem;
+    margin-block: auto;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--font-color);
+}
+
+.main-left__result span > p:last-child {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--font-extra-color);
+}
+
+.main-left__result div {
+    position: absolute;
+    right: -1rem;
+}
+
 .main-mid-container {
     display: block;
     height: max-content;
     padding: 0;
+    width: 100%;
     min-width: 82%;
     max-width: 40rem;
+    margin-top: var(--header-heigh);
+}
+
+.main-mid-inner{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: calc(100vh - var(--header-heigh)*2);
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+.main-mid-inner i {
+    font-size: 5rem;
 }
 
 .main-mid__story {
@@ -215,7 +312,7 @@ main {
     height: max-content;
 }
 
-.main-right__menu {
+/* .main-right__menu {
     position: relative;
     display: block;
     width: 32rem;
@@ -244,8 +341,16 @@ main {
 
 .main-right__menu li:hover{
     background-color: var(--extra-bg);
+} */
+
+@media screen and (max-width:36rem) {
+    .main-left-container:has(.main-left__content) {
+        position: fixed;
+        margin-top: calc(-1 * var(--header-heigh));
+    }
+    body:has(.main-left__content) header{
+        display: none;
+    }
 }
-
-
 
 

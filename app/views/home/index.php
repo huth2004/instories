@@ -1,19 +1,20 @@
 <?php $this->layout('shared/layouts/default', ['title' => 'Trang chủ']); ?>
 
 <?php $this->start('style'); ?>
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=1">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/home.css?ver=2">
-<link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=1">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=<?= time() ?>">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/home.css?ver=<?= time() ?>">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=<?= time() ?>">
 <?php $this->stop(); ?>
 
 <?php $this->start('script'); ?>
-<script src="<?= WEB_ROOT ?>js/shared.js"></script>
-<script src="<?= WEB_ROOT ?>js/story.js"></script>
-<script src="<?= WEB_ROOT ?>js/post.js"></script>
+<script src="<?= WEB_ROOT ?>js/shared.js?ver=<?= time() ?>"></script>
+<script src="<?= WEB_ROOT ?>js/home.js?ver=<?= time() ?>"></script>
+<script src="<?= WEB_ROOT ?>js/story.js?ver=<?= time() ?>"></script>
+<script src="<?= WEB_ROOT ?>js/post.js?ver=<?= time() ?>"></script>
 <?php $this->stop(); ?>
 
 <?php $this->start('page'); ?>
-<?= $this->insert('shared/partials/header',[
+<?= $this->insert('shared/partials/header', [
     'my_profile' => $my_profile,
     'my_friend' => $my_friend,
     'search_result' => $search_result,
@@ -26,7 +27,6 @@
             <div class="main-left-container">
                 <div class="main-left__menu">
                     <?= $this->insert('home/filter') ?>
-                    <?= $this->insert('home/shortcut') ?>
                 </div>
             </div>
         </div>
@@ -48,16 +48,16 @@
                             </path>
                         </svg>
                     </div>
-                    <?= $this->insert('home/story') ?>
+                    <?= $this->insert('home/story',['my_profile' => $my_profile]) ?>
                 </div>
 
                 <div class="main-mid__post">
-                    <?= $this->insert('home/partials/post') ?>
+                    <?= $this->insert('home/partials/post', ['posts' => $posts, 'my_profile' => $my_profile]) ?>
                 </div>
             </div>
         </div>
 
-        <div class="main-right-grid bg-primary d-none d-lg-flex col-lg-4 col-xl-3">
+        <div class="main-right-grid d-none d-lg-flex col-lg-4 col-xl-3">
             <div class="main-right-container">
                 <div class="main-right__menu">
                     <div class="main-right__header d-flex justify-content-end">

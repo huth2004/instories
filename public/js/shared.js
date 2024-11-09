@@ -3,41 +3,30 @@ $(document).click(function (event) {
     //Close search result
     if (!$(event.target).closest("#nav__content--block-1").length || event.target.id == "nav__btn--close") {
         $("#nav__content--block-1").attr("data-search-result", "false");
+    }
+
+    //Close search focus
+    if(event.target.id != "nav__input--search") {
         $("#nav__main-1").attr("data-search-focus", "false");
     }
 });
 
 $(document).keyup(function (e) {
-    //
     if (e.key === "Escape") {
-        $("#nav__content--block1").attr("data-search-result", "false");
-        $("#nav__main1").attr("data-search-focus", "false");
+        $(document).click();
     }
 });
 
 //Search bar
 $("#nav__input--search").click(function () {
     $("#nav__content--block-1").attr("data-search-result", "true");
-    search();
-});
-
-$("#nav__input--search").focus(function () {
     $("#nav__main-1").attr("data-search-focus", "true");
-    search();
-});
-
-$("#nav__input--search").keyup(function () {
+    $(this).focus();
     search();
 });
 
 $('#nav__input--search').on('input', function() {
     search();
-});
-
-$("#nav__input--search").focusout(function () {
-    if ($("#nav__input--search").val() == "") {
-        $("#nav__main-1").attr("data-search-focus", "false");
-    }
 });
 
 function search() {
@@ -106,12 +95,12 @@ $('#theme-toggle').change(function () {
     if ($(this).is(':checked')) {
         $('#theme-toggle-2').prop('checked', true);
         $('html').attr('data-bs-theme', 'dark');
-        document.cookie = "theme=dark";
+        document.cookie = "theme=dark" + ";path=/";
     }
     else {
         $('#theme-toggle-2').prop('checked', false);
         $('html').attr('data-bs-theme', 'light');
-        document.cookie = "theme=light";
+        document.cookie = "theme=light" + ";path=/";
     }
 });
 
@@ -119,12 +108,12 @@ $('#theme-toggle-2').change(function () {
     if ($(this).is(':checked')) {
         $('#theme-toggle').prop('checked', true);
         $('html').attr('data-bs-theme', 'dark');
-        document.cookie = "theme=dark";
+        document.cookie = "theme=dark" + ";path=/";
     }
     else {
         $('#theme-toggle').prop('checked', false);
         $('html').attr('data-bs-theme', 'light');
-        document.cookie = "theme=light";
+        document.cookie = "theme=light" + ";path=/";
     }
 });
 
@@ -155,4 +144,28 @@ function loadMyFriend() {
             // Xử lý lỗi
         }
     });
+}
+
+//iframe
+function showIframe(iframe, custom) {
+    var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+    var style = iframeDoc.createElement('style');
+    style.textContent = custom;
+
+    iframeDoc.head.appendChild(style)
+
+    if (iframe.closest('#modal__comment')) {
+        var targetElement = iframeDoc.getElementById('comment-section');
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    if (iframe.closest('#modal__share')) {
+        iframe.style.height = iframeDoc.body.scrollHeight + 'px';
+    }
+
+    setTimeout(() => {
+        iframe.style.opacity = '1';
+    }, 100);
 }

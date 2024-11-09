@@ -4,7 +4,7 @@ use App\Core\Controller;
 use App\Core\Request;
 class Home extends Controller
 {
-    public $userModel = 'UserModel', $friendModel = 'FriendModel';
+    public $userModel = 'UserModel', $friendModel = 'FriendModel', $postModel = 'PostModel';
     function __construct()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -12,21 +12,34 @@ class Home extends Controller
         }
         parent::__construct();
         $this->loadAllData();
+        
+        $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
+        $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
+
+        $_SESSION['post_filter']['proposal'] = 'all';
+        $_SESSION['post_filter']['category'] = 'newest';
+        $_SESSION['post_filter']['type'] = 'all';
+
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
+        $this->postModel = $this->loadModel($this->postModel);
     }
     function index()
     {
+        $this->data['posts'] = $this->postService->getFeed($_SESSION['user_id'], $_SESSION['post_filter']);
         $this->renderView('home/index', $this->data);
     }
     function search()
     {
         $request = new Request();
         $name = $request->getValue('name');
-        $name = str_replace(' ', '', $name);
         if($request->isAjax()){
             $_SESSION['search_query'] = $name;
         }
+        else{
+            $this->data['results'] = $this->userService->searchUser($name);
+        }
+        $this->renderView('home/search', $this->data);
     }
 
     function result($action = '')

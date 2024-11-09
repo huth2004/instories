@@ -39,6 +39,10 @@ main {
     width: 100%;
 }
 
+.modal-open header{
+    padding-right: 15px;
+}
+
 a {
     text-decoration: none;
     color: var(--font-color);
@@ -50,13 +54,18 @@ ul {
     margin: 0;
 }
 
-input {
+button,
+select,
+input,
+textarea {
     border: 0;
     outline: 0;
+    cursor: pointer;
+    resize: none;
 }
 
 input:focus {
-    outline: none !important;
+    outline: none;
 }
 
 input::-webkit-search-cancel-button {
@@ -85,4 +94,8 @@ svg {
     aspect-ratio: 1/1;
     justify-content: center;
     align-items: center;
+}
+
+.hide {
+    display: none;
 }
