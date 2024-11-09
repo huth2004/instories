@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 22, 2024 lúc 08:08 AM
+-- Thời gian đã tạo: Th10 09, 2024 lúc 03:11 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
 -- Phiên bản PHP: 8.2.12
 
@@ -32,10 +32,11 @@ CREATE TABLE `accounts` (
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   `email` varchar(100) DEFAULT NULL,
-  `email_verified` tinyint(1) DEFAULT 0,
+  `email_active` tinyint(1) DEFAULT 0,
   `phone_number` varchar(15) DEFAULT NULL,
-  `phone_verified` tinyint(1) DEFAULT 0,
+  `phone_active` tinyint(1) DEFAULT 0,
   `two_factor_auth` tinyint(1) DEFAULT 0,
+  `token_login` varchar(100) NOT NULL DEFAULT '0',
   `status` enum('actived','locked') DEFAULT 'actived',
   `role` enum('user','admin') DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -46,22 +47,10 @@ CREATE TABLE `accounts` (
 -- Đang đổ dữ liệu cho bảng `accounts`
 --
 
-INSERT INTO `accounts` (`account_id`, `username`, `password`, `email`, `email_verified`, `phone_number`, `phone_verified`, `two_factor_auth`, `status`, `role`, `created_at`, `update_at`) VALUES
-(20, 'kirito', '$2y$10$Fe6UHZh2DxdmD/Ks4rkiNeH9eoMIzk2X8/yOJD1p7qSWV0PMgAkDi', NULL, 0, NULL, 0, 0, '', 'user', '2024-10-21 19:52:50', '2024-10-21 20:03:34'),
-(23, 'kakashi', '$2y$10$gjM5T/1U1jJ2Fbi9v4x.HOeVQvjXVtc.YSeSv6NF.QOvvPKssldja', NULL, 0, '', 0, 0, '', 'user', '2024-10-21 20:04:51', '2024-10-21 20:04:51'),
-(26, 'naruto', '$2y$10$REqCLqJ.LNJGvdMcREiT5ewNn8akrZffeBFr.rS9iJiquwaI1AsnW', NULL, 0, NULL, 0, 0, '', 'user', '2024-10-22 05:25:04', '2024-10-22 05:25:04');
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `blocks`
---
-
-CREATE TABLE `blocks` (
-  `blocker_id` int(11) NOT NULL,
-  `blocked_id` int(11) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+INSERT INTO `accounts` (`account_id`, `username`, `password`, `email`, `email_active`, `phone_number`, `phone_active`, `two_factor_auth`, `token_login`, `status`, `role`, `created_at`, `update_at`) VALUES
+(20, 'kirito', '$2y$10$Fe6UHZh2DxdmD/Ks4rkiNeH9eoMIzk2X8/yOJD1p7qSWV0PMgAkDi', NULL, 0, NULL, 0, 0, '0', '', 'user', '2024-10-21 19:52:50', '2024-10-21 20:03:34'),
+(23, 'kakashi', '$2y$10$gjM5T/1U1jJ2Fbi9v4x.HOeVQvjXVtc.YSeSv6NF.QOvvPKssldja', NULL, 0, '', 0, 0, '0', '', 'user', '2024-10-21 20:04:51', '2024-10-21 20:04:51'),
+(26, 'naruto', '$2y$10$REqCLqJ.LNJGvdMcREiT5ewNn8akrZffeBFr.rS9iJiquwaI1AsnW', NULL, 0, NULL, 0, 0, '0', '', 'user', '2024-10-22 05:25:04', '2024-10-22 05:25:04');
 
 -- --------------------------------------------------------
 
@@ -74,8 +63,13 @@ CREATE TABLE `comments` (
   `user_id` int(11) DEFAULT NULL,
   `post_id` int(11) DEFAULT NULL,
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `comments`
+--
 
 -- --------------------------------------------------------
 
@@ -102,15 +96,14 @@ CREATE TABLE `friends` (
   `user_id` int(11) NOT NULL,
   `friend_id` int(11) NOT NULL,
   `status` enum('pending','accepted','received') DEFAULT 'pending',
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `friends`
 --
 
-INSERT INTO `friends` (`user_id`, `friend_id`, `status`, `created_at`) VALUES
-(3, 2, 'accepted', '2024-10-22 03:22:51');
 
 -- --------------------------------------------------------
 
@@ -125,18 +118,24 @@ CREATE TABLE `likes` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `likes`
+--
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `phoneverifications`
+-- Cấu trúc bảng cho bảng `notifications`
 --
 
-CREATE TABLE `phoneverifications` (
-  `verification_id` int(11) NOT NULL,
-  `user_id` int(11) DEFAULT NULL,
-  `phone_number` varchar(15) NOT NULL,
-  `verification_code` varchar(6) NOT NULL,
-  `verified` tinyint(1) DEFAULT 0,
+CREATE TABLE `notifications` (
+  `notification_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `sender_id` int(11) NOT NULL,
+  `content` text DEFAULT NULL,
+  `type` enum('friend_request','friend_response','post','like','comment') NOT NULL,
+  `url` varchar(255) NOT NULL,
+  `read` tinyint(1) DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -150,26 +149,35 @@ CREATE TABLE `posts` (
   `post_id` int(11) NOT NULL,
   `user_id` int(11) DEFAULT NULL,
   `content` text DEFAULT NULL,
-  `image_url` varchar(255) DEFAULT NULL,
-  `video_url` varchar(255) DEFAULT NULL,
-  `visibility` enum('public','private') NOT NULL DEFAULT 'public',
+  `media_type` enum('none','image','video') DEFAULT 'none',
+  `media_url` varchar(255) DEFAULT NULL,
+  `privacy` enum('public','friends','private') NOT NULL DEFAULT 'public',
+  `views` int(11) NOT NULL DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `update_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Đang đổ dữ liệu cho bảng `posts`
+--
+
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `sessions`
+-- Cấu trúc bảng cho bảng `shares`
 --
 
-CREATE TABLE `sessions` (
-  `session_id` varchar(255) NOT NULL,
-  `account_id` int(11) DEFAULT NULL,
-  `ip_address` varchar(45) DEFAULT NULL,
-  `user_agent` text DEFAULT NULL,
-  `last_activity` timestamp NOT NULL DEFAULT current_timestamp()
+CREATE TABLE `shares` (
+  `share_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `post_id` int(11) NOT NULL,
+  `privacy` enum('public','friends','private') NOT NULL DEFAULT 'public',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `shares`
+--
 
 -- --------------------------------------------------------
 
@@ -196,10 +204,6 @@ CREATE TABLE `users` (
 -- Đang đổ dữ liệu cho bảng `users`
 --
 
-INSERT INTO `users` (`user_id`, `account_id`, `name`, `avatar`, `cover`, `gender`, `birth`, `address`, `bio`, `online`, `created_at`, `update_at`) VALUES
-(2, 20, 'Hữu Thọ', 'user.jpg', NULL, 'male', NULL, NULL, NULL, 0, '2024-10-21 19:52:50', '2024-10-21 20:00:41'),
-(3, 23, 'Kakashi', NULL, NULL, 'none', NULL, NULL, NULL, 0, '2024-10-21 20:04:51', '2024-10-22 05:29:59'),
-(4, 26, 'Naruto', NULL, NULL, 'none', NULL, NULL, NULL, 0, '2024-10-22 05:25:04', '2024-10-22 05:30:07');
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -213,13 +217,6 @@ ALTER TABLE `accounts`
   ADD UNIQUE KEY `username` (`username`),
   ADD UNIQUE KEY `email` (`email`),
   ADD UNIQUE KEY `phone_number` (`phone_number`);
-
---
--- Chỉ mục cho bảng `blocks`
---
-ALTER TABLE `blocks`
-  ADD PRIMARY KEY (`blocker_id`,`blocked_id`),
-  ADD KEY `blocked_id` (`blocked_id`);
 
 --
 -- Chỉ mục cho bảng `comments`
@@ -252,10 +249,10 @@ ALTER TABLE `likes`
   ADD KEY `post_id` (`post_id`);
 
 --
--- Chỉ mục cho bảng `phoneverifications`
+-- Chỉ mục cho bảng `notifications`
 --
-ALTER TABLE `phoneverifications`
-  ADD PRIMARY KEY (`verification_id`),
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`notification_id`),
   ADD KEY `user_id` (`user_id`);
 
 --
@@ -266,11 +263,12 @@ ALTER TABLE `posts`
   ADD KEY `user_id` (`user_id`);
 
 --
--- Chỉ mục cho bảng `sessions`
+-- Chỉ mục cho bảng `shares`
 --
-ALTER TABLE `sessions`
-  ADD PRIMARY KEY (`session_id`),
-  ADD KEY `account_id` (`account_id`);
+ALTER TABLE `shares`
+  ADD PRIMARY KEY (`share_id`),
+  ADD KEY `post_id` (`post_id`),
+  ADD KEY `user_id` (`user_id`);
 
 --
 -- Chỉ mục cho bảng `users`
@@ -287,13 +285,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT cho bảng `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT cho bảng `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=193;
 
 --
 -- AUTO_INCREMENT cho bảng `emailverifications`
@@ -305,36 +303,35 @@ ALTER TABLE `emailverifications`
 -- AUTO_INCREMENT cho bảng `likes`
 --
 ALTER TABLE `likes`
-  MODIFY `like_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `like_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=309;
 
 --
--- AUTO_INCREMENT cho bảng `phoneverifications`
+-- AUTO_INCREMENT cho bảng `notifications`
 --
-ALTER TABLE `phoneverifications`
-  MODIFY `verification_id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `notifications`
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT cho bảng `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
+
+--
+-- AUTO_INCREMENT cho bảng `shares`
+--
+ALTER TABLE `shares`
+  MODIFY `share_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Các ràng buộc cho các bảng đã đổ
 --
-
---
--- Các ràng buộc cho bảng `blocks`
---
-ALTER TABLE `blocks`
-  ADD CONSTRAINT `blocks_ibfk_1` FOREIGN KEY (`blocker_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `blocks_ibfk_2` FOREIGN KEY (`blocked_id`) REFERENCES `users` (`user_id`);
 
 --
 -- Các ràng buộc cho bảng `comments`
@@ -364,22 +361,17 @@ ALTER TABLE `likes`
   ADD CONSTRAINT `likes_ibfk_2` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`);
 
 --
--- Các ràng buộc cho bảng `phoneverifications`
---
-ALTER TABLE `phoneverifications`
-  ADD CONSTRAINT `phoneverifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
 -- Các ràng buộc cho bảng `posts`
 --
 ALTER TABLE `posts`
   ADD CONSTRAINT `posts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
 
 --
--- Các ràng buộc cho bảng `sessions`
+-- Các ràng buộc cho bảng `shares`
 --
-ALTER TABLE `sessions`
-  ADD CONSTRAINT `sessions_ibfk_1` FOREIGN KEY (`account_id`) REFERENCES `accounts` (`account_id`);
+ALTER TABLE `shares`
+  ADD CONSTRAINT `shares_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `shares_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Các ràng buộc cho bảng `users`
