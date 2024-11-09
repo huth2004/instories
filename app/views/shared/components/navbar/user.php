@@ -1,17 +1,17 @@
 <div class="nav__img nav__img--user dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
     aria-expanded="false">
-    <img class="rounded-circle" src="../images/avatar/user.jpg" alt="">
+    <img class="rounded-circle" src="<?= WEB_ROOT . $my_profile['avatar'] ?>" alt="">
 </div>
 <ul class="nav__dropdown nav__dropdown--user dropdown-menu" aria-labelledby="dropdownMenuButton1">
     <li>
         <a href="/profile">
-            <img class="rounded-circle" src="<?= WEB_ROOT . 'images/avatar/' . $my_profile['avatar'] ?? '' ?>" alt="">
+            <img class="rounded-circle" src="<?= WEB_ROOT . $my_profile['avatar'] ?? '' ?>" alt="">
             <p><?= $my_profile['name'] ?? '' ?></p>
         </a>
     </li>
     <hr>
     <li>
-        <a class="dropdown-item" href="#">
+        <a class="dropdown-item" href="/setting">
             <div class="rounded-circle icon-box">
                 <i class="bi bi-gear-fill fs-5"></i>
             </div>
@@ -56,7 +56,7 @@
         </a>
     </li> -->
     <li>
-        <a class="dropdown-item" href="/home/logout">
+        <a class="dropdown-item" onclick="document.querySelector('#logout').submit()">
             <div class="rounded-circle icon-box">
                 <i class="fa-solid fa-right-from-bracket fs-5"></i>
             </div>
@@ -64,5 +64,6 @@
                 <p>Đăng xuất</p>
             </span>
         </a>
+        <form class="hide" id="logout" action="/logout" method="post"></form>
     </li>
 </ul>

@@ -1,6 +1,5 @@
 <div class="nav__dropdown nav__dropdown--result" id="nav__dropdown--result">
-    <ul>
-        <?php
+    <?php
         $fav = $search_fav ?? [];
         $recent = $search_recent ?? [];
         $result = $search_result ?? [];
@@ -12,8 +11,10 @@
             }
         }
         $list = $uniqueList;
-        ?>
-        <?php if (!empty($list)): ?>
+    ?>
+
+    <?php if (!empty($list)): ?>
+        <ul>
             <?php foreach ($list as $user): ?>
                 <li>
                     <?php if (isset($fav[$user['user_id']])): ?>
@@ -34,18 +35,14 @@
                         </div>
                     <?php endif; ?>
                     <a onclick="selectResult(<?= $user['user_id'] ?>)">
-                        <img class="rounded-circle" src="<?= WEB_ROOT . 'images/avatar/' . $user['avatar'] ?? '' ?>" alt="">
+                        <img class="rounded-circle" src="<?= WEB_ROOT . $user['avatar'] ?? '' ?>" alt="">
                         <span>
                             <p><?= $user['name'] ?? '' ?></p>
-                            <p>
-                                <?php if($user['user_id'] == $_SESSION['user_id']): ?>
-                                    <p>Bạn</p>
-                                <?php elseif(isset($my_friend[$user['user_id']])): ?>
-                                    <p>Bạn bè</p>
-                                <?php else: ?>
-                                    <p>Người lạ</p>
-                                <?php endif; ?>
-                            </p>
+                            <?php if (isset($my_friend[$user['user_id']])): ?>
+                                <p>Bạn bè</p>
+                            <?php else: ?>
+                                <p>Người lạ</p>
+                            <?php endif; ?>
                         </span>
                     </a>
                     <?php if (empty($result)): ?>
@@ -55,11 +52,10 @@
                     <?php endif; ?>
                 </li>
             <?php endforeach; ?>
-        <?php else: ?>
-            <li style="pointer-events: none;justify-self:center">
-                <?= empty($_SESSION['search_query']) ? 'Không có tìm kiếm nào gần đây' : 'Không tìm thấy kết quả nào'?>
-            </li>
-        <?php endif; ?>
-
-    </ul>
+        </ul>
+    <?php else: ?>
+        <div>
+            <?= empty($_SESSION['search_query']) ? 'Không có tìm kiếm nào gần đây' : 'Không tìm thấy kết quả nào' ?>
+        </div>
+    <?php endif; ?>
 </div>
