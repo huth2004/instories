@@ -57,8 +57,10 @@ class LikeModel extends Model
     {
         $data = $this->db
             ->table($this->tableFill())
-            ->select()
-            ->where('user_id', '=', $user_id)
+            ->join("posts", "posts.post_id = likes.post_id")
+            ->join("users", "users.user_id = posts.user_id")
+            ->select("posts.*, users.name as author_name, users.avatar as author_avatar")
+            ->where('likes.user_id', '=', $user_id)
             ->get();
         return $data;
     }

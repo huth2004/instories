@@ -28,6 +28,7 @@ class Config
                 '/setting' => '\Setting',
                 '/friend' => '\Friend',
                 '/post' => '\Post',
+                '/like' => '\Like',
             ],
             'recaptcha' => [
                 'site_key' => '',

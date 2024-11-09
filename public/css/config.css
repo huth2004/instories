@@ -39,7 +39,7 @@ main {
     width: 100%;
 }
 
-.modal-open header{
+.modal-open header {
     padding-right: 15px;
 }
 
@@ -60,6 +60,10 @@ input,
 textarea {
     border: 0;
     outline: 0;
+}
+
+button,
+select {
     cursor: pointer;
     resize: none;
 }
