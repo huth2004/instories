@@ -16,16 +16,7 @@ class UserService extends Service {
         return [];
     }
     public function getUser($user_id) {
-        $user = $this->model->getUser($user_id);
-        if(!empty($user)){
-            if(empty($user['avatar'])){
-                $user['avatar'] = 'images/avatar/default.jpg';
-            }
-            if(empty($user['cover'])){
-                $user['cover'] = 'images/cover/default.png';
-            }
-        }
-        return $user;
+        return $this->model->getUser($user_id);
     }
     public function uploadAvatar($user_id) {
         $request = new Request();

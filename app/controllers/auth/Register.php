@@ -87,8 +87,8 @@ class Register extends Controller
                 $dataUser = [
                     "account_id" => $account['account_id'],
                     "name" => $data['name'],
-                    "cover" => "",
-                    "avatar" => "user.jpg"
+                    "avatar" => 'images/avatar/default.jpg',
+                    "cover" => 'images/cover/default.png'
                 ];
                 $this->userModel->addUser($dataUser);
                 $msg['success'] = "Đăng ký thành công";

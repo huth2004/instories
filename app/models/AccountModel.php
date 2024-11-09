@@ -141,7 +141,7 @@ class AccountModel extends Model
       if (empty($password))
         $errors['password']['require'] = "Vui lòng nhập mật khẩu";
       else if (!v::length(8, )->validate($password))
-        $errors['password']['format'] = "Mật khẩu phải lớn hơn 8 ký tự";
+        $errors['password']['format'] = "Mật khẩu phải từ 8 ký tự trở lên";
     }
 
     // -----------  Password Confirm --------------
