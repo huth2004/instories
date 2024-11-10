@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=<?= time() ?>">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/home.css?ver=<?= time() ?>">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=<?= time() ?>">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/story.css?ver=<?= time() ?>">
 <?php $this->stop(); ?>
 
 <?php $this->start('script'); ?>
@@ -23,7 +24,7 @@
 ]) ?>
 <main class="main-block container-fluid">
     <div class="main-row row">
-        <div class="main-left-grid d-none d-xl-flex col-xl-3">
+        <div class="main-left-grid d-none d-xl-flex col-xl-3  d-none d-lg-flex col-lg-4 col-xl-3">
             <div class="main-left-container">
                 <div class="main-left__menu">
                     <?= $this->insert('home/filter') ?>
@@ -57,8 +58,8 @@
             </div>
         </div>
 
-        <div class="main-right-grid d-none d-lg-flex col-lg-4 col-xl-3">
-            <div class="main-right-container">
+        <div class="main-right-grid d-none d-xl-flex col-xl-3">
+            <div class="main-right-container d-none">
                 <div class="main-right__menu">
                     <div class="main-right__header d-flex justify-content-end">
                         <div class="flex-grow-1">Người liên hệ</div>
