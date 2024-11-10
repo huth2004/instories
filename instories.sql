@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 10, 2024 at 04:01 PM
+-- Generation Time: Nov 10, 2024 at 05:13 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -55,7 +55,7 @@ INSERT INTO `accounts` (`account_id`, `username`, `password`, `email`, `email_ac
 (37, 'lengocduc', '$2y$10$AXy9PlZ515dZPWrsRTUI1etCUDnPneebo/7rxbkK8Zhs4FjAvRMme', NULL, 0, NULL, 0, 0, '0', 'actived', 'user', '2024-11-10 12:28:39', '2024-11-10 12:28:39'),
 (38, 'truongthanhd', '$2y$10$JmH5MPpSCq4ciVBSLzBnZ.alNy8Z1bhQAvZjJoLlDLAq6DM5BuNi6', NULL, 0, NULL, 0, 0, '0', 'actived', 'user', '2024-11-10 12:28:55', '2024-11-10 12:28:55'),
 (39, 'trantrungh', '$2y$10$iqww6H9wkyQPJOd80Xg4RuENRrKOZmYXUdaHVMVOvWpr0cvdo.pmG', NULL, 0, NULL, 0, 0, '0', 'actived', 'user', '2024-11-10 12:31:54', '2024-11-10 12:31:54'),
-(40, 'tranphuc', '$2y$10$O8EsajEAlZIQAbOSFt0ZTe1wDm/BbrpB84I69u8Z3z/qsXtx7Oe1q', NULL, 0, NULL, 0, 0, '0', 'actived', 'user', '2024-11-10 13:05:29', '2024-11-10 13:05:29'),
+(40, 'tranphuc', '$2y$10$O8EsajEAlZIQAbOSFt0ZTe1wDm/BbrpB84I69u8Z3z/qsXtx7Oe1q', 'student@cit.ctu.edu.vn', 0, '0918242085', 0, 0, '0', 'actived', 'user', '2024-11-10 13:05:29', '2024-11-10 15:52:40'),
 (45, 'tranthanhphuc', '$2y$10$VvbCMXDN7UKwbfSoJ2Q9N.MOR6EoJ8MhI5s9DvEbJjYb3N0ck6DrS', 'phucb2205955@student.ctu.edu.vn', 1, '0918242085', 0, 1, '0', 'actived', 'user', '2024-11-10 14:16:02', '2024-11-10 14:19:21');
 
 -- --------------------------------------------------------
@@ -128,7 +128,7 @@ INSERT INTO `friends` (`user_id`, `friend_id`, `status`, `created_at`, `update_a
 (12, 15, 'pending', '2024-11-10 12:57:47', '2024-11-10 12:57:47'),
 (12, 16, 'accepted', '2024-11-10 12:57:56', '2024-11-10 13:01:23'),
 (12, 17, 'accepted', '2024-11-10 12:58:00', '2024-11-10 13:03:05'),
-(12, 18, 'accepted', '2024-11-10 13:06:44', '2024-11-10 13:07:38'),
+(12, 18, 'accepted', '2024-11-10 16:01:51', '2024-11-10 16:03:12'),
 (13, 11, 'accepted', '2024-11-10 12:53:23', '2024-11-10 13:00:17'),
 (13, 14, 'accepted', '2024-11-10 12:59:21', '2024-11-10 13:00:21'),
 (13, 15, 'accepted', '2024-11-10 12:55:03', '2024-11-10 13:00:32'),
@@ -147,7 +147,7 @@ INSERT INTO `friends` (`user_id`, `friend_id`, `status`, `created_at`, `update_a
 (15, 14, 'accepted', '2024-11-10 12:55:06', '2024-11-10 12:59:13'),
 (15, 16, 'accepted', '2024-11-10 12:55:11', '2024-11-10 13:01:17'),
 (15, 17, 'received', '2024-11-10 13:03:26', '2024-11-10 13:03:26'),
-(15, 18, 'accepted', '2024-11-10 14:33:22', '2024-11-10 14:56:51'),
+(15, 18, 'accepted', '2024-11-10 16:01:30', '2024-11-10 16:03:11'),
 (16, 11, 'pending', '2024-11-10 13:01:19', '2024-11-10 13:01:19'),
 (16, 12, 'accepted', '2024-11-10 12:57:56', '2024-11-10 13:01:23'),
 (16, 13, 'accepted', '2024-11-10 13:00:24', '2024-11-10 13:01:25'),
@@ -163,9 +163,9 @@ INSERT INTO `friends` (`user_id`, `friend_id`, `status`, `created_at`, `update_a
 (17, 16, 'received', '2024-11-10 13:01:33', '2024-11-10 13:01:33'),
 (17, 18, 'received', '2024-11-10 13:06:58', '2024-11-10 13:06:58'),
 (18, 11, 'accepted', '2024-11-10 13:06:54', '2024-11-10 13:10:47'),
-(18, 12, 'accepted', '2024-11-10 13:06:44', '2024-11-10 13:07:38'),
+(18, 12, 'accepted', '2024-11-10 16:01:51', '2024-11-10 16:03:12'),
 (18, 14, 'accepted', '2024-11-10 13:06:49', '2024-11-10 13:09:01'),
-(18, 15, 'accepted', '2024-11-10 14:33:22', '2024-11-10 14:56:51'),
+(18, 15, 'accepted', '2024-11-10 16:01:30', '2024-11-10 16:03:10'),
 (18, 16, 'pending', '2024-11-10 14:59:12', '2024-11-10 14:59:12'),
 (18, 17, 'pending', '2024-11-10 13:06:58', '2024-11-10 13:06:58');
 
@@ -227,7 +227,7 @@ CREATE TABLE `posts` (
 --
 
 INSERT INTO `posts` (`post_id`, `user_id`, `content`, `media_type`, `media_url`, `privacy`, `views`, `created_at`, `update_at`) VALUES
-(86, 11, 'Chào mừng đến với instories', 'image', 'uploads/posts/images/6730ac9bebb8e5.88535119.jpg', 'public', 0, '2024-11-10 12:52:43', '2024-11-10 12:52:43'),
+(86, 11, 'Chào mừng đến với instories', 'image', 'uploads/posts/images/6730ac9bebb8e5.88535119.jpg', 'public', 1, '2024-11-10 12:52:43', '2024-11-10 15:59:55'),
 (87, 15, 'Noel sắp đến', 'image', 'uploads/posts/images/6730ad09114c36.09203259.jpg', 'public', 1, '2024-11-10 12:54:33', '2024-11-10 14:48:58'),
 (88, 15, 'Logo instories', 'image', 'uploads/posts/images/6730ad1fdb89d0.73057495.jpg', 'friends', 0, '2024-11-10 12:54:55', '2024-11-10 12:54:55'),
 (89, 12, 'Giáng sinh', 'image', 'uploads/posts/images/6730ad80a4e064.59497329.jpg', 'friends', 2, '2024-11-10 12:56:32', '2024-11-10 14:50:28'),
@@ -236,9 +236,7 @@ INSERT INTO `posts` (`post_id`, `user_id`, `content`, `media_type`, `media_url`,
 (92, 17, '', 'image', 'uploads/posts/images/6730af562736f2.14518320.jpg', 'friends', 0, '2024-11-10 13:04:22', '2024-11-10 13:04:22'),
 (93, 18, 'Chào mừng đến với instories', 'image', 'uploads/posts/images/6730afc4844a85.03743048.jpg', 'public', 3, '2024-11-10 13:06:12', '2024-11-10 14:34:09'),
 (98, 15, 'Đây là bài viết bạn bè', 'image', 'uploads/posts/images/6730c42bd76594.57467582.jpg', 'friends', 1, '2024-11-10 14:33:15', '2024-11-10 14:57:00'),
-(99, 18, 'Chào mừng đến với Instories', 'image', 'uploads/posts/images/6730c8e65c2870.20206189.jpg', 'public', 0, '2024-11-10 14:53:26', '2024-11-10 14:53:26'),
-(100, 18, 'Đăng dưới quyền bạn bè', 'image', 'uploads/posts/images/6730c8f8cb0543.74624466.jpg', 'friends', 0, '2024-11-10 14:53:44', '2024-11-10 14:53:44'),
-(101, 18, 'Đăng riêng tư', 'none', NULL, 'private', 0, '2024-11-10 14:53:52', '2024-11-10 14:53:52');
+(99, 18, 'Chào mừng đến với Instories', 'image', 'uploads/posts/images/6730c8e65c2870.20206189.jpg', 'public', 0, '2024-11-10 14:53:26', '2024-11-10 14:53:26');
 
 -- --------------------------------------------------------
 
@@ -291,7 +289,9 @@ INSERT INTO `stories` (`story_id`, `user_id`, `media_type`, `media_url`, `privac
 (23, 18, 'image', 'uploads/stories/images/6730c17051f440.36048723.jpg', 'friend', '0', '2024-11-10 14:21:36'),
 (24, 18, 'image', 'uploads/stories/images/6730c2917c5116.66254877.jpg', 'friend', '0', '2024-11-10 14:26:25'),
 (25, 18, 'image', 'uploads/stories/images/6730c92f550bb2.14054278.jpg', 'friend', '0', '2024-11-10 14:54:39'),
-(26, 18, 'image', 'uploads/stories/images/6730c95d53c7a9.09493042.jpg', 'friend', '0', '2024-11-10 14:55:25');
+(26, 18, 'image', 'uploads/stories/images/6730c95d53c7a9.09493042.jpg', 'friend', '0', '2024-11-10 14:55:25'),
+(27, 18, 'image', 'uploads/stories/images/6730d849192af3.75194514.jpg', 'friend', '0', '2024-11-10 15:59:05'),
+(28, 18, 'image', 'uploads/stories/images/6730d8529eee40.73222019.jpg', 'friend', '0', '2024-11-10 15:59:14');
 
 -- --------------------------------------------------------
 
@@ -326,7 +326,7 @@ INSERT INTO `users` (`user_id`, `account_id`, `name`, `avatar`, `cover`, `gender
 (15, 37, 'Lê Ngọc Đức', 'uploads/avatars/6730acef0d7092.56880832.jpg', 'images/cover/default.png', 'none', NULL, NULL, NULL, 0, '2024-11-10 12:28:40', '2024-11-10 12:54:07'),
 (16, 38, 'Trương Thanh D', 'uploads/avatars/6730aec3d2cc18.06743808.jpg', 'images/cover/default.png', 'none', NULL, NULL, NULL, 0, '2024-11-10 12:28:55', '2024-11-10 13:01:55'),
 (17, 39, 'Trần Trung H', 'uploads/avatars/6730af2eb7c6d2.13005958.jpg', 'images/cover/default.png', 'none', NULL, NULL, NULL, 0, '2024-11-10 12:31:54', '2024-11-10 13:03:42'),
-(18, 40, 'Trần Thanh Phúc', 'uploads/avatars/6730afb09bf741.07953415.jpg', 'images/cover/default.png', 'none', NULL, NULL, 'B2205955', 0, '2024-11-10 13:05:29', '2024-11-10 14:55:10'),
+(18, 40, 'Trần Thanh Phúc', 'uploads/avatars/6730afb09bf741.07953415.jpg', 'images/cover/default.png', 'male', '2024-10-25', 'Cà Mau', 'B2205955', 0, '2024-11-10 13:05:29', '2024-11-10 15:53:01'),
 (23, 45, 'Trần Thanh Phúc', 'images/avatar/default.jpg', 'images/cover/default.png', 'male', '2013-02-01', 'Cà Mau', NULL, 0, '2024-11-10 14:16:03', '2024-11-10 14:16:57');
 
 --
@@ -339,8 +339,7 @@ INSERT INTO `users` (`user_id`, `account_id`, `name`, `avatar`, `cover`, `gender
 ALTER TABLE `accounts`
   ADD PRIMARY KEY (`account_id`),
   ADD UNIQUE KEY `username` (`username`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `phone_number` (`phone_number`);
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- Indexes for table `comments`
@@ -445,7 +444,7 @@ ALTER TABLE `shares`
 -- AUTO_INCREMENT for table `stories`
 --
 ALTER TABLE `stories`
-  MODIFY `story_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `story_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `users`
