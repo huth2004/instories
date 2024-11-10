@@ -30,7 +30,7 @@ trait QueryBuilder
         $valueStr = '';
         foreach ($data as $field => $value) {
             //SQL Injection prevention
-            $fieldStr .=  $field . ',';
+            $fieldStr .= $field . ',';
             $param = $this->createParam($field);
             $valueStr .= ":$param,";
             $this->params[$param] = $value;
@@ -67,7 +67,7 @@ trait QueryBuilder
     }
     public function groupStart()
     {
-        if(empty($this->where)) {
+        if (empty($this->where)) {
             $this->where .= ' WHERE ( ';
         } else {
             $this->where .= " ( ";
@@ -93,21 +93,24 @@ trait QueryBuilder
     }
     public function where($field, $compare, $value, $function = '')
     {
-        if(empty($this->where)) {
+        if (empty($this->where)) {
             $this->where .= ' WHERE ';
-        }
-        else {
+        } else {
             $this->where .= ' ';
         }
-        
-        if ($value == $field) {
-            $field = empty($function) ? $field : $function;
-            $this->where .= "$field $compare $field";
+
+        if (empty($field) && !empty($function)) {
+            $this->where .= "$function";
         } else {
-            $param = $this->createParam($field);
-            $field = empty($function) ? $field : $function;
-            $this->where .= "$field $compare :$param";
-            $this->params[$param] = $value;
+            if ($value == $field) {
+                $field = empty($function) ? $field : $function;
+                $this->where .= "$field $compare $field";
+            } else {
+                $param = $this->createParam($field);
+                $field = empty($function) ? $field : $function;
+                $this->where .= "$field $compare :$param";
+                $this->params[$param] = $value;
+            }
         }
         return $this;
     }
