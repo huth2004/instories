@@ -90,7 +90,7 @@
                             <!-- Modal footer -->
                             <form action="/friend/removeFriend" method="POST">
                                 <!-- Fix CSRF -->
-                                <input type="hidden" name="sesskey" value="<?= $_SESSION['sesskey'] ?>">
+                                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                                 
                                 <input type="hidden" name="friend_id" value="<?= e($friend['user_id']) ?>">
                                 <div class="modal-footer">
