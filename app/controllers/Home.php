@@ -5,6 +5,7 @@ use App\Core\Request;
 class Home extends Controller
 {
     public $userModel = 'UserModel', $friendModel = 'FriendModel', $postModel = 'PostModel';
+    private $storyService = "StoryService";
     function __construct()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -12,7 +13,7 @@ class Home extends Controller
         }
         parent::__construct();
         $this->loadAllData();
-        
+
         $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
         $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
 
@@ -23,9 +24,11 @@ class Home extends Controller
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
         $this->postModel = $this->loadModel($this->postModel);
+        $this->storyService = $this->loadService($this->storyService);
     }
     function index()
     {
+        $this->data['stories'] = $this->storyService->getStories($_SESSION['user_id']);
         $this->data['posts'] = $this->postService->getFeed($_SESSION['user_id'], $_SESSION['post_filter']);
         $this->renderView('home/index', $this->data);
     }
@@ -33,10 +36,9 @@ class Home extends Controller
     {
         $request = new Request();
         $name = $request->getValue('name');
-        if($request->isAjax()){
+        if ($request->isAjax()) {
             $_SESSION['search_query'] = $name;
-        }
-        else{
+        } else {
             $this->data['results'] = $this->userService->searchUser($name);
         }
         $this->renderView('home/search', $this->data);
@@ -45,7 +47,7 @@ class Home extends Controller
     function result($action = '')
     {
         $request = new Request();
-        if (!$request->isAjax()){
+        if (!$request->isAjax()) {
             redirect('/home/search');
         }
         $user_id = $request->getValue('user_id');

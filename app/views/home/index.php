@@ -48,7 +48,7 @@
                             </path>
                         </svg>
                     </div>
-                    <?= $this->insert('home/story',['my_profile' => $my_profile]) ?>
+                    <?= $this->insert('home/story',['my_profile' => $my_profile, 'stories' => $stories]) ?>
                 </div>
 
                 <div class="main-mid__post">

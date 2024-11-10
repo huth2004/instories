@@ -17,7 +17,7 @@ main {
     padding-inline: 1rem;
 }
 
-.main-left-container, 
+.main-left-container,
 .main-right-container {
     position: absolute;
     padding-top: var(--header-heigh);
@@ -30,7 +30,7 @@ main {
     box-shadow: rgba(0, 0, 0, 0.1) 0 0.5rem 1rem 0;
 }
 
-.main-right-container{
+.main-right-container {
     right: 0;
     box-shadow: rgba(0, 0, 0, 0.1) 0 -0.5rem 1rem 0;
 }
@@ -73,7 +73,7 @@ main {
     overflow-y: scroll;
 }
 
-.main-left__menu:has(.main-left__content){
+.main-left__menu:has(.main-left__content) {
     background-color: var(--main-extra-bg);
 }
 
@@ -129,7 +129,7 @@ main {
     width: 100%;
 }
 
-.main-left__result{
+.main-left__result {
     cursor: pointer;
     display: flex;
     height: 4rem;
@@ -139,11 +139,11 @@ main {
     margin-top: 0.5rem;
 }
 
-.main-left__result:hover{
+.main-left__result:hover {
     background-color: var(--extra-bg);
 }
 
-.main-left__result span > p{
+.main-left__result span>p {
     margin-left: 0.75rem;
     margin-block: auto;
     font-size: 1.0625rem;
@@ -151,7 +151,7 @@ main {
     color: var(--font-color);
 }
 
-.main-left__result span > p:last-child {
+.main-left__result span>p:last-child {
     font-size: 0.9375rem;
     font-weight: 500;
     color: var(--font-extra-color);
@@ -172,7 +172,7 @@ main {
     margin-top: var(--header-heigh);
 }
 
-.main-mid-inner{
+.main-mid-inner {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -239,6 +239,7 @@ main {
     cursor: pointer;
     height: 13rem;
     min-width: 7.6rem;
+    width: 7.6rem;
     background-color: var(--main-extra-bg);
     box-shadow: rgba(0, 0, 0, 0.1) 0.1rem 0.1rem 0.1rem;
     border-radius: 0.75rem;
@@ -343,14 +344,132 @@ main {
     background-color: var(--extra-bg);
 } */
 
+
+#modal__upload--story .modal-dialog,
+#modal__upload--cover .modal-dialog {
+    height: 100%;
+    max-width: 33.33rem;
+    margin-block: 0;
+}
+
+#modal__upload--story .modal-content,
+#modal__upload--cover .modal-content {
+    position: relative;
+    background-color: var(--main-extra-bg);
+    max-height: 100%;
+}
+
+#modal__upload--story .modal-header,
+#modal__upload--cover .modal-header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    justify-content: center;
+    background-color: var(--main-extra-bg);
+    height: var(--header-heigh);
+}
+
+#modal__upload--story .modal-title,
+#modal__upload--cover .modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--font-color);
+}
+
+#modal__upload--story .modal-close,
+#modal__upload--cover .modal-close {
+    position: absolute;
+    padding: 0;
+    left: 1rem;
+    height: 2.25rem;
+    width: 2.25rem;
+    color: var(--font-color);
+    background-color: transparent;
+    filter: none;
+}
+
+#modal__upload--story .modal-close:hover,
+#modal__upload--cover .modal-close:hover {
+    background-color: var(--extra-bg);
+    filter: var(--brightness);
+}
+
+#modal__upload--story .modal-body,
+#modal__upload--cover .modal-body {
+    margin-top: var(--header-heigh);
+    margin-bottom: 5rem;
+    padding: 0;
+}
+
+#modal__upload--story .upload__preview--story,
+#modal__upload--cover .upload__preview--cover {
+    position: relative;
+    display: flex;
+    margin: 0.75rem;
+}
+
+#modal__upload--story .upload__preview--story img {
+    height: 28rem;
+    width: 16rem;
+    margin: auto;
+}
+
+#modal__upload--cover .upload__preview--cover img {
+    width: 100%;
+    aspect-ratio: 256/95;
+    border-radius: 0.5rem;
+    margin: auto;
+}
+
+#modal__upload--story .modal-footer,
+#modal__upload--cover .modal-footer {
+    position: absolute;
+    display: flex;
+    gap: 0.75rem;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--main-extra-bg);
+    height: 5rem;
+}
+
+#modal__upload--story .upload__btn,
+#modal__upload--cover .upload__btn {
+    flex: 1;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+#modal__upload--story .upload__btn:hover,
+#modal__upload--cover .upload__btn:hover {
+    filter: var(--brightness);
+}
+
+#modal__upload--story .upload__btn--primary,
+#modal__upload--cover .upload__btn--primary {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+#modal__upload--story .upload__btn--secondary,
+#modal__upload--cover .upload__btn--secondary {
+    background-color: var(--extra-bg);
+    color: var(--font-color);
+}
+
+.main-mid-grid>iframe {
+    height: 100vh;
+    width: 100%;
+}
+
 @media screen and (max-width:36rem) {
     .main-left-container:has(.main-left__content) {
         position: fixed;
         margin-top: calc(-1 * var(--header-heigh));
     }
-    body:has(.main-left__content) header{
+
+    body:has(.main-left__content) header {
         display: none;
     }
 }
-
-

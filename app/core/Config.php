@@ -29,6 +29,7 @@ class Config
                 '/friend' => '\Friend',
                 '/post' => '\Post',
                 '/like' => '\Like',
+                '/story' => '\Story',
             ],
             'recaptcha' => [
                 'site_key' => '',

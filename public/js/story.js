@@ -31,3 +31,31 @@ $(".story-container").scroll(function () {
         $(".story__btn-right").show()
     }
 })
+
+//Upload avatar
+$('#modal__upload--story .upload__select').click(function() {
+    $('#modal__upload--story .upload__story').click();
+})
+
+//Preview avatar
+var story = $('#modal__upload--story .upload__preview--story > img').attr('src');
+$('#modal__upload--story .upload__story').change(function() {
+    var file = $(this)[0].files[0];
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        $('#modal__upload--story .upload__preview--story > img').attr('src', e.target.result);
+    };
+    reader.readAsDataURL(file);
+    if(file){
+        $('#modal__upload--story .upload__select').hide()
+        $('#modal__upload--story .upload__save').show()
+    }
+});
+
+//Reset upload avatar
+$('#modal__upload--story .upload__reset').click(function() {
+    $('#modal__upload--story .upload__story').val('');
+    $('#modal__upload--story .upload__preview--story > img').attr('src', story);
+    $('#modal__upload--story .upload__select').show()
+    $('#modal__upload--story .upload__save').hide()
+});

@@ -1,6 +1,6 @@
 <div class="settingNavWrapper d-none d-lg-block col-lg-3 col-xl-3">
     <div class="settingNavWrapper__header row">
-        <a href="/home" class="settingWrapper__header__icon--back col-1 offset-1"><i
+        <a href="<?=$_SERVER['HTTP_REFERER'] ?? '/home'?>" class="settingWrapper__header__icon--back col-1 offset-1"><i
                 class="fa-solid fa-arrow-left"></i></a>
         <p class="settingNavWrapper__header__title col-5 offset-2 col-lg-4">Cài đặt</p>
     </div>
