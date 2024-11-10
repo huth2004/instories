@@ -102,7 +102,7 @@ class Friend extends Controller
             $this->friendModel->updateFriend($friendId, $userId, 'accepted');
         }
         $msg['success'] = "Chấp nhận kết bạn thành công";
-        redirect("/friend/invite", [
+        redirect("/friend/invited", [
             "msg" => $msg
         ]);
     }
@@ -116,7 +116,7 @@ class Friend extends Controller
             $this->friendModel->removeFriend($friendId, $userId, 'accepted');
         }
         $msg['success'] = "Từ chối bạn bè thành công";
-        redirect("/friend/invite", [
+        redirect("/friend/invited", [
             "msg" => $msg
         ]);
     }
