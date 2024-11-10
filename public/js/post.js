@@ -179,7 +179,6 @@ function commentPost(postId, token) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
                 $('.post__btn').load(window.location.href + ' .post__btn > *');
-                alert('Comment successfully!');
             }
         },
         error: function (error) {
@@ -268,7 +267,7 @@ function hideComment(commentId) {
 //Share post
 function sharePost(postId) {
     $('#modal__share').find('iframe').attr('src', '/post/' + postId);
-    $('#modal__share').find('input').val(postId);
+    $('#modal__share').find('#share-post_id').val(postId);
     $('#modal__share').find('iframe').css('opacity', '0');
 }
 
@@ -370,10 +369,15 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     // Cập nhật số lượt xem trên giao diện
-                    const $views = $('.post-card[post-id="' + postId + '"] .views');
-                    let currentViews = parseInt($views.text());
-                    $('.post-card[post-id="' + postId + '"]').attr('viewed', 'true');
-                    $views.text(currentViews + 1);
+                    const $views1 = $('.post-card[post-id="' + postId + '"][type="post"] .views');
+                    let currentViews1 = parseInt($views1.text());
+                    const $views2 = $('.post-card[post-id="' + postId + '"][type="share"] .views');
+                    let currentViews2 = parseInt($views2.text());
+
+                    $('.post-card[post-id="' + postId + '"][type="post"]').attr('viewed', 'true');
+                    $views1.text(currentViews1 + 1);
+                    $('.post-card[post-id="' + postId + '"][type="share"]').attr('viewed', 'true');
+                    $views2.text(currentViews1 + 1);
                 }
             },
             error: function (error) {

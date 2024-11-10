@@ -29,7 +29,7 @@
                     </div>
                 </div>
                 <div class="upload__content">
-                    <input type="hidden" name="post_id">
+                    <input type="hidden" id="share-post_id" name="post_id">
                     <iframe frameborder="0" title="share"></iframe>
                 </div>
             </div>

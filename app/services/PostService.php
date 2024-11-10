@@ -97,10 +97,10 @@ class PostService extends Service
 
         // Tính tổng tương tác
         $interactionScore = (
-            $post['like_count'] * $like_weight +
-            $post['comment_count'] * $comment_weight +
-            $post['share_count'] * $share_weight +
-            $post['view_count'] * $view_weight
+            count($post['like']) * $like_weight +
+            count($post['comment']) * $comment_weight +
+            count($post['share']) * $share_weight +
+            $post['views'] * $view_weight
         );
 
         // Tính điểm thời gian (càng mới càng cao)
@@ -198,8 +198,19 @@ class PostService extends Service
                     $a = $a['post'] ?? $a;
                     $b = $b['post'] ?? $b;
                     return $this->scorePost($b) - $this->scorePost($a);
-
                 });
+                break;
+            case 'recent':
+                $recentPosts = [];
+                foreach($_SESSION['view_recent'] as $post_id){
+                    foreach($posts as $key => $post){
+                        if($post['post_id'] == $post_id){
+                            $recentPosts[] = $post;
+                            unset($posts[$key]);
+                        }
+                    }
+                }
+                $posts = $recentPosts;
                 break;
         }
         return $posts;
@@ -410,14 +421,14 @@ class PostService extends Service
         $request = new Request();
         if ($request->isAjax()) {
             // Kiểm tra CSRF Token
-            $token = $_SESSION['token'];
-            if ($token != $request->getValue('token')) {
-                App::$app->loadError("405", [
-                    "message" => "Form không được xác thực !"
-                ]);
-                die();
-            }
-            
+            // $token = $_SESSION['token'];
+            // if ($token != $request->getValue('token')) {
+            //     App::$app->loadError("405", [
+            //         "message" => "Form không được xác thực !"
+            //     ]);
+            //     die();
+            // }
+
             header('Content-Type: application/json');
             $post_id = $request->getValue('post_id');
             $post = $this->postModel->getPost($post_id);

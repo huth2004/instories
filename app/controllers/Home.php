@@ -16,6 +16,7 @@ class Home extends Controller
 
         $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
         $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
+        $_SESSION['view_recent'] = $_SESSION['view_recent'] ?? [];
 
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
