@@ -42,7 +42,7 @@
                                         <div class="main-left__result" src="/profile/<?= $user['user_id'] ?>">
                                             <img class="rounded-circle" src="<?= WEB_ROOT . $user['avatar'] ?? '' ?>" alt="">
                                             <span>
-                                                <p><?= $user['name'] ?? '' ?></p>
+                                                <p><?= e($user['name']) ?></p>
                                                 <?php if (isset($my_friend[$user['user_id']])): ?>
                                                     <p>Bạn bè</p>
                                                 <?php else: ?>

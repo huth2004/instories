@@ -1,4 +1,5 @@
 <?php
+$token = "'" . $_SESSION['token'] . "'";
 $viewed = in_array($post['post_id'], $_SESSION['view_recent'] ?? []) || ($post['user_id'] == $_SESSION['user_id']) ? 'true' : 'false';
 $privacy = [
     'public' => 'Công khai',
@@ -14,7 +15,7 @@ $data_post = !isset($share) ? "post-id='{$post['post_id']}' viewed='$viewed' typ
                 <img class="post__avt rounded-circle" src="<?= WEB_ROOT . $post['author_avatar'] ?>" alt="">
             </a>
             <div class="post__detail">
-                <a href="/profile/<?= $post['user_id'] ?>" class="post__name"><?= $post['author_name'] ?></a>
+                <a href="/profile/<?= $post['user_id'] ?>" class="post__name"><?= e($post['author_name']) ?></a>
                 <div class="post__privacy">
                     <span data-bs-toggle="tooltip" data-bs-placement="bottom"
                         title="<?= formatDate($post['created_at']) ?>">
@@ -39,7 +40,7 @@ $data_post = !isset($share) ? "post-id='{$post['post_id']}' viewed='$viewed' typ
     </div>
 
     <?php if (!empty($post['content'])): ?>
-        <div class="post__text"><?= nl2br($post['content']) ?></div>
+        <div class="post__text"><?= nl2br(e($post['content'])) ?></div>
     <?php endif; ?>
 
     <?php if ($post['media_type'] == 'image'): ?>
@@ -56,7 +57,7 @@ $data_post = !isset($share) ? "post-id='{$post['post_id']}' viewed='$viewed' typ
     <?php if (!isset($share)): ?>
         <div class="post__footer">
             <div class="post__btn">
-                <div class="post__like" onclick="likePost(<?= $post['post_id'] ?>)">
+                <div class="post__like" onclick="likePost(<?= $post['post_id'] . ',' . $token ?>)">
                     <?php if (isset($post['like'][$_SESSION['user_id']])): ?>
                         <i class="fa-solid fa-heart fs-4 text-danger"></i>
                     <?php else: ?>
@@ -78,7 +79,7 @@ $data_post = !isset($share) ? "post-id='{$post['post_id']}' viewed='$viewed' typ
 
             <div class="post__view">
                 <i class="bi bi-eye-fill fs-6"></i>
-                <p><span class="views"><?= $post['views'] ?></span> views</p>
+                <p><span class="views" token="<?= $token ?>"><?= $post['views'] ?></span> views</p>
             </div>
         </div>
     <?php endif; ?>

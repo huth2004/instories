@@ -5,8 +5,8 @@
 <ul class="nav__dropdown nav__dropdown--user dropdown-menu" aria-labelledby="dropdownMenuButton1">
     <li>
         <a href="/profile">
-            <img class="rounded-circle" src="<?= WEB_ROOT . $my_profile['avatar'] ?? '' ?>" alt="">
-            <p><?= $my_profile['name'] ?? '' ?></p>
+            <img class="rounded-circle" src="<?= WEB_ROOT . $my_profile['avatar'] ?>" alt="">
+            <p><?= e($my_profile['name']) ?></p>
         </a>
     </li>
     <hr>
@@ -39,7 +39,7 @@
                 <p>Chế độ ban đêm</p>
             </span>
             <label class="nav__switch">
-                <input id="theme-toggle" type="checkbox" <?=$_COOKIE['theme']=='dark'?'checked':''?>>
+                <input id="theme-toggle" type="checkbox" <?= $_COOKIE['theme'] == 'dark' ? 'checked' : '' ?>>
                 <span class="nav__slider">
                 </span>
             </label>
@@ -64,6 +64,9 @@
                 <p>Đăng xuất</p>
             </span>
         </a>
-        <form class="hide" id="logout" action="/logout" method="post"></form>
+        <form class="hide" id="logout" action="/logout" method="post">
+            <!-- Fix CSRF -->
+            <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+        </form>
     </li>
 </ul>

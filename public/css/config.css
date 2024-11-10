@@ -60,12 +60,12 @@ input,
 textarea {
     border: 0;
     outline: 0;
+    resize: none;
 }
 
 button,
 select {
     cursor: pointer;
-    resize: none;
 }
 
 input:focus {

@@ -127,11 +127,11 @@ $('#modal__comment').on('hidden.bs.modal', function () {
     $('.post-card[post-id="' + postId + '"][type="share"] .post__btn').load(window.location.href + ' .post-card[post-id="' + postId + '"][type="share"] .post__btn > *');
 });
 //Like post
-function likePost(postId) {
+function likePost(postId, token) {
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/likepost',
-        data: { post_id: postId },
+        data: { post_id: postId, token: token },
         success: function (response) {
             if (response.success) {
                 var $like1 = $('.post-card[post-id="' + postId + '"][type="post"] .post__like');
@@ -169,16 +169,17 @@ function showComment(postId) {
     $('#modal__comment').find('iframe').css('opacity', '0');
 }
 
-function commentPost(postId) {
+function commentPost(postId, token) {
     var content = $('#comment-section').find('textarea').val()
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/commentpost',
-        data: { post_id: postId, content: content },
+        data: { post_id: postId, content: content, token: token },
         success: function (response) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
                 $('.post__btn').load(window.location.href + ' .post__btn > *');
+                alert('Comment successfully!');
             }
         },
         error: function (error) {
@@ -215,12 +216,12 @@ function showEditComment(commentId) {
     })
 }
 
-function editComment(commentId) {
+function editComment(commentId, token) {
     var content = $('.comment-card[comment-id="' + commentId + '"] textarea').val();
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/editcomment',
-        data: { comment_id: commentId, content: content },
+        data: { comment_id: commentId, content: content, token: token },
         success: function (response) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
@@ -234,16 +235,16 @@ function editComment(commentId) {
 }
 
 //Remove comment
-function showRemoveComment(commentId) {
+function showRemoveComment(commentId, token) {
     $('#modal__remove--comment').modal('show');
-    $('#modal__remove--comment').find('.btn-danger').click(removeComment.bind(null, commentId));
+    $('#modal__remove--comment').find('.btn-danger').click(removeComment.bind(null, commentId, token));
 }
 
-function removeComment(commentId) {
+function removeComment(commentId, token) {
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/removecomment',
-        data: { comment_id: commentId },
+        data: { comment_id: commentId, token: token },
         success: function (response) {
             if (response.success) {
                 $('#comment-section').load(window.location.href + ' #comment-section > *');
@@ -347,7 +348,7 @@ $(document).ready(function () {
     function startViewTimer(postId) {
         currentPostId = postId;
         currentViewTimer = setTimeout(function () {
-            incrementView(postId);
+            incrementView(postId, $('.views').attr('token'));
             currentPostId = null;
             currentViewTimer = null;
         }, 5000);
@@ -361,11 +362,11 @@ $(document).ready(function () {
         }
     }
 
-    function incrementView(postId) {
+    function incrementView(postId, token) {
         $.ajax({
             type: 'POST',
             url: window.location.origin + '/post/viewpost',
-            data: { post_id: postId },
+            data: { post_id: postId, token: token},
             success: function (response) {
                 if (response.success) {
                     // Cập nhật số lượt xem trên giao diện

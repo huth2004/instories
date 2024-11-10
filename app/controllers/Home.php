@@ -17,10 +17,6 @@ class Home extends Controller
         $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
         $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
 
-        $_SESSION['post_filter']['proposal'] = 'all';
-        $_SESSION['post_filter']['category'] = 'newest';
-        $_SESSION['post_filter']['type'] = 'all';
-
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
         $this->postModel = $this->loadModel($this->postModel);
@@ -86,5 +82,18 @@ class Home extends Controller
                 redirect('/profile/' . $user_id);
                 break;
         }
+    }
+    function filter()
+    {
+        $request = new Request();
+        if ($request->isGet()) {
+            $proposal = $request->getValue('proposal');
+            $category = $request->getValue('category');
+            $type = $request->getValue('type');
+            $_SESSION['post_filter']['proposal'] = $proposal;
+            $_SESSION['post_filter']['category'] = $category;
+            $_SESSION['post_filter']['type'] = $type;
+        }
+        redirect('/home');
     }
 }

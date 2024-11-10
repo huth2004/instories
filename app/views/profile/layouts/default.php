@@ -4,6 +4,8 @@
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=<?= time() ?>">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/profile.css?ver=<?= time() ?>">
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/post.css?ver=<?= time() ?>">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/story.css?ver=<?= time() ?>">
+<link rel="stylesheet" href="<?= WEB_ROOT ?>css/friendList.css?ver=<?= time() ?>">
 <?php $this->stop(); ?>
 
 <?php $this->start('script'); ?>
@@ -11,6 +13,7 @@
 <script src="<?= WEB_ROOT ?>js/profile.js?ver=<?= time() ?>"></script>
 <script src="<?= WEB_ROOT ?>js/friend.js?ver=<?= time() ?>"></script>
 <script src="<?= WEB_ROOT ?>js/post.js?ver=<?= time() ?>"></script>
+<script src="<?= WEB_ROOT ?>js/story.js?ver=<?= time() ?>"></script>
 <?php $this->stop(); ?>
 
 <?php $this->start('page'); ?>

@@ -5,8 +5,7 @@
         </div>
     </div>
     <div class="profile__card__content">
-        <?= $this->insert('profile/components/intro/add') ?>
-        <?= $this->insert('profile/components/intro/show') ?>
-        <?= $this->insert('profile/components/intro/edit') ?>
+        <?= $this->insert('profile/components/intro/bio', ['profile' => $profile]) ?>
+        <?= $this->insert('profile/components/intro/personal', ['profile' => $profile]) ?>
     </div>
 </div>

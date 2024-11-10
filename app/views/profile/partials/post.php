@@ -5,12 +5,14 @@
                 <div class="profile__card__heading">Bài viết</div>
                 <div class="profile__card__option">
                     <?= $this->insert('profile/components/post/filter') ?>
-                    <?= $this->insert('profile/components/post/manager') ?>
+                    <?= $this->insert('profile/components/post/manager', ['profile' => $profile]) ?>
                 </div>
             </div>
         </div>
     </div>
-    <?= $this->insert('shared/components/post/upload', ['my_profile' => $my_profile]) ?>
+    <?php if($profile['user_id']==$_SESSION['user_id']): ?>
+        <?= $this->insert('shared/components/post/upload', ['my_profile' => $my_profile]) ?>
+    <?php endif; ?>
     <?php foreach ($posts as $post): ?>
         <?php if (!isset($post['share_id'])): ?>
             <?= $this->insert('shared/components/post/view', ['post' => $post]) ?>

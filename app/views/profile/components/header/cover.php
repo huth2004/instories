@@ -1,7 +1,7 @@
 <div class="profile__cover">
-    <img src="<?= WEB_ROOT . $profile['cover']?>" alt="">
+    <img src="<?= WEB_ROOT . $profile['cover'] ?>" alt="">
     <?php if ($profile['user_id'] == $_SESSION['user_id']): ?>
-        <button aria-label="add-cover"  data-bs-toggle="modal" data-bs-target="#modal__upload--cover">
+        <button aria-label="add-cover" data-bs-toggle="modal" data-bs-target="#modal__upload--cover">
             <i class="bi bi-camera-fill fs-6"></i>
             <p class="d-none d-md-flex">Thêm ảnh bìa</p>
         </button>
@@ -11,6 +11,8 @@
             <div class="modal-dialog modal-dialog-centered">
                 <form class="modal-content" action="/profile/cover" method="post" enctype="multipart/form-data">
                     <div class="modal-header">
+                        <!-- Fix CSRF -->
+                        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                         <h5 class="modal-title" id="modal-label">Ảnh bìa</h5>
                         <button type="button" class="modal-close icon-box rounded-circle" id="upload__btn--close"
                             data-bs-dismiss="modal" aria-label="Close">

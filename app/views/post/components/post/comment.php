@@ -1,3 +1,4 @@
+<?php $token = "'" . $_SESSION['token'] . "'"?>
 <div class="post-card comment-container" post-id="<?= $post['post_id'] ?>">
     <div class="comment-inner" id="comment-section">
 
@@ -9,7 +10,7 @@
             <div class="comment__area post__upload">
                 <textarea name="content" rows="1" placeholder="Viết bình luận..." oninput="autoResize(this)"></textarea>
             </div>
-            <div class="comment__btn icon-box rounded-circle" onclick="commentPost(<?= $post['post_id'] ?>)">
+            <div class="comment__btn icon-box rounded-circle" onclick="commentPost(<?= $post['post_id'] . ',' . $token ?>)">
                 <i class="bi bi-arrow-return-right fs-5"></i>
             </div>
         </div>
@@ -23,7 +24,7 @@
                 <div class="comment__area post__upload">
                     <div class="comment__content">
                         <a href="/profile/<?= $comment['user_id'] ?>" class="comment__detail">
-                            <span><?= $comment['name'] ?></span>
+                            <span><?= e($comment['name']) ?></span>
                             <span>•</span>
                             <span data-bs-toggle="tooltip" data-bs-placement="bottom"
                                 title="<?= formatDate($post['created_at']) ?>">
@@ -31,11 +32,11 @@
                             </span>
                         </a>
                         <div class="comment__text">
-                            <?= nl2br($comment['content']) ?>
+                            <?= nl2br(e($comment['content'])) ?>
                         </div>
                     </div>
                     <textarea class="hide" name="content" rows="1" placeholder="Viết bình luận..."
-                        oninput="autoResize(this)"><?= $comment['content'] ?></textarea>
+                        oninput="autoResize(this)"><?= e($comment['content']) ?></textarea>
                 </div>
 
                 <div class="dropend">
@@ -55,7 +56,7 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="dropdown-item" onclick="showRemoveComment(<?= $comment['comment_id'] ?>)"
+                                <div class="dropdown-item" onclick="showRemoveComment(<?= $comment['comment_id'] . ',' . $token ?>)"
                                     data-bs-toggle="modal" data-bs-target="#modal__remove--comment">Xóa bình
                                     luận
                                 </div>
@@ -64,7 +65,7 @@
                     </ul>
                 </div>
 
-                <div class="comment__btn icon-box rounded-circle hide" onclick="editComment(<?= $comment['comment_id'] ?>)">
+                <div class="comment__btn icon-box rounded-circle hide" onclick="editComment(<?= $comment['comment_id'] .',' . $token ?>)">
                     <i class="bi bi-arrow-return-right fs-5"></i>
                 </div>
             </div>

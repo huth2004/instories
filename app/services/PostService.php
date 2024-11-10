@@ -1,5 +1,6 @@
 <?php
 namespace App\Services;
+use App\App;
 use App\Core\Service;
 use App\Core\Request;
 use App\Models\PostModel;
@@ -162,7 +163,7 @@ class PostService extends Service
         $shares = $uniqueShares;
 
         $posts = array_merge($posts, $shares);
-       
+
         switch ($option['type']) {
             case 'image':
                 $posts = array_filter($posts, function ($post) {
@@ -224,6 +225,15 @@ class PostService extends Service
     {
         $request = new Request();
         if ($request->isAjax()) {
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
             header('Content-Type: application/json');
             $post_id = $request->getValue('post_id');
             $liked = $this->likeModel->hasLiked($user_id, $post_id);
@@ -248,6 +258,14 @@ class PostService extends Service
     {
         $request = new Request();
         if ($request->isAjax()) {
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
             header('Content-Type: application/json');
             $post_id = $request->getValue('post_id');
             $content = $request->getValue('content');
@@ -269,6 +287,15 @@ class PostService extends Service
     {
         $request = new Request();
         if ($request->isAjax()) {
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
             header('Content-Type: application/json');
             $comment_id = $request->getValue('comment_id');
             $content = $request->getValue('content');
@@ -287,28 +314,19 @@ class PostService extends Service
         }
     }
 
-    public function getProfilePost($user_id, $profile_id)
-    {
-        $posts = $this->getPosts($user_id, $profile_id);
-        $posts = $this->getInteractions($posts);
-        $shares = $this->getShares($user_id, $profile_id);
-        foreach ($shares as $share) {
-            $post = $this->postModel->getPost($share['post_id']);
-            $post = $this->getInterraction($post);
-            $share['post'] = $post;
-            $shares[] = $share;
-        }
-        $posts = array_merge($posts, $shares);
-        usort($posts, function ($a, $b) {
-            return strtotime($b['created_at']) - strtotime($a['created_at']);
-        });
-        return $posts;
-    }
-
     public function removeComment($user_id)
     {
         $request = new Request();
         if ($request->isAjax()) {
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
             header('Content-Type: application/json');
             $comment_id = $request->getValue('comment_id');
             $comment = $this->commentModel->getComment($comment_id);
@@ -325,10 +343,54 @@ class PostService extends Service
             return null;
         }
     }
+
+    public function getProfilePost($user_id, $profile_id, $type = 'all')
+    {
+        $posts = $this->getPosts($user_id, $profile_id);
+        $posts = $this->getInteractions($posts);
+        $shares = $this->getShares($user_id, $profile_id);
+        foreach ($shares as $share) {
+            $post = $this->postModel->getPost($share['post_id']);
+            $post = $this->getInterraction($post);
+            $share['post'] = $post;
+            $shares[] = $share;
+        }
+        if ($type == 'image') {
+            $posts = array_filter($posts, function ($post) {
+                return $post['media_type'] == 'image';
+            });
+            $shares = array_filter($shares, function ($share) {
+                return $share['post']['media_type'] == 'image';
+            });
+        } else if ($type == 'video') {
+            $posts = array_filter($posts, function ($post) {
+                return $post['media_type'] == 'video';
+            });
+            $shares = array_filter($shares, function ($share) {
+                return $share['post']['media_type'] == 'video';
+            });
+        }
+        $posts = array_merge($posts, $shares);
+        usort($posts, function ($a, $b) {
+            return strtotime($b['created_at']) - strtotime($a['created_at']);
+        });
+        return $posts;
+    }
+
     public function sharePost($user_id)
     {
         $request = new Request();
         if ($request->isPost()) {
+
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+
             $post_id = $request->getValue('post_id');
             $privacy = $request->getValue('privacy');
             $post = $this->postModel->getPost($post_id);
@@ -347,6 +409,15 @@ class PostService extends Service
     {
         $request = new Request();
         if ($request->isAjax()) {
+            // Kiểm tra CSRF Token
+            $token = $_SESSION['token'];
+            if ($token != $request->getValue('token')) {
+                App::$app->loadError("405", [
+                    "message" => "Form không được xác thực !"
+                ]);
+                die();
+            }
+            
             header('Content-Type: application/json');
             $post_id = $request->getValue('post_id');
             $post = $this->postModel->getPost($post_id);

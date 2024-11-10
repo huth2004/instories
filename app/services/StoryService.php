@@ -95,5 +95,11 @@ class StoryService extends Service
         }
         return $stories;
     }
+
+    public function getProfileStory($profile_id)
+    {
+        $stories = $this->storyModel->getStories($profile_id);
+        return $stories;
+    }
 }
 

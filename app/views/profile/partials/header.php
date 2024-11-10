@@ -6,6 +6,6 @@
             <?= $this->insert('profile/components/header/info', ['profile' => $profile, 'friends' => $friends]) ?>
             <?= $this->insert('profile/components/header/action', ['profile' => $profile, 'status' => $status]) ?>
         </div>
-        <?= $this->insert('profile/components/header/navbar') ?>
+        <?= $this->insert('profile/components/header/navbar',['profile' => $profile]) ?>
     </div>
 </div>

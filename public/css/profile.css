@@ -2,7 +2,7 @@ main {
     width: 100%;
     background: var(--main-bg);
     margin-top: var(--header-heigh);
-    margin-bottom: var(--header-heigh);
+    padding-bottom: 1rem;
     padding: 0!important;
 }
 
@@ -356,7 +356,7 @@ main {
 .profile__card__txt{
     font-size: 0.9375rem;
     line-height: 1.4rem;
-    font-weight: 400;
+    font-weight: 600;
     margin-bottom: 0.65rem;
 }
 
@@ -369,14 +369,6 @@ main {
     margin-bottom: 0.65rem;
 }
 
-.profile__card__txt{
-    font-weight: 600;
-}
-
-.profile__card__content .row{
-    grid-gap: 0.5rem;
-}
-
 .profile__card__content img{
     width: 100%;
     aspect-ratio: 1/1;
@@ -387,6 +379,65 @@ main {
 .profile__card__option{
     display: flex;
     gap: 0.5rem;
+}
+
+.profile__card__input{
+    border-radius: 0.5rem;
+    height: 5rem;
+    border: solid 0.1rem var(--font-extra-color);
+    padding: 0.5rem;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent
+    }
+}
+
+.profile__card__input::-webkit-scrollbar-thumb{
+    background-color: var(--font-extra-color);
+    border-radius: 0.25rem;
+}
+
+.profile__card__input textarea{
+    width: 100%;
+    text-align: center;
+    background-color: inherit;
+    font-weight: 600;
+}
+
+.profile__card__input textarea::-webkit-scrollbar{
+    display: none;
+}
+
+.profile__card__frm-act{
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-block: 0.5rem;
+}
+
+.profile__card__frm-act button{
+    background-color: var(--extra-bg);
+    border-radius: 0.25rem;
+    margin: 0;
+    padding-inline: 1rem;
+    height: 2.25rem;
+    font-weight: 600;
+}
+
+.profile__story{
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.profile__story .story-container{
+    width: 100%;
+    justify-content: center;
+    height: 13rem;
 }
 
 #modal__upload--avt .modal-dialog,

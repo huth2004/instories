@@ -42,10 +42,11 @@ class UserModel extends Model
 
     public function update($user_id, $data = [])
     {   
-        $this->db->table($this->tableFill())
+        $status = $this->db->table($this->tableFill())
         ->update($data)
         ->where("user_id", "=", $user_id)
         ->execute();
+        return $status;
     }
 
     public function search($name)

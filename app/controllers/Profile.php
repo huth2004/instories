@@ -24,12 +24,80 @@ class Profile extends Controller
             $this->renderView('errors/404');
         }
     }
-    public function avatar()
+    public function about($profile_id = '')
     {
-        $this->userService->uploadAvatar($_SESSION['user_id']);
+        $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
+        $this->data['profile'] = $this->userService->getUser($profile_id);
+        $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
+        if (!empty($this->data['profile'])) {
+            $this->renderView('profile/about', $this->data);
+        } else {
+            $this->renderView('errors/404');
+        }
+    }
+    public function friend($profile_id = '')
+    {
+        $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
+        $this->data['profile'] = $this->userService->getUser($profile_id);
+        $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
+        if (!empty($this->data['profile'])) {
+            $this->renderView('profile/friend', $this->data);
+        } else {
+            $this->renderView('errors/404');
+        }
+    }
+    public function image($profile_id = '')
+    {
+        $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
+        $this->data['profile'] = $this->userService->getUser($profile_id);
+        $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
+        $this->data['posts'] = $this->postService->getProfilePost($_SESSION['user_id'], $profile_id, 'image');
+        if (!empty($this->data['profile'])) {
+            $this->renderView('profile/image', $this->data);
+        } else {
+            $this->renderView('errors/404');
+        }
+    }
+    public function video($profile_id = '')
+    {
+        $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
+        $this->data['profile'] = $this->userService->getUser($profile_id);
+        $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
+        $this->data['posts'] = $this->postService->getProfilePost($_SESSION['user_id'], $profile_id, 'video');
+        if (!empty($this->data['profile'])) {
+            $this->renderView('profile/video', $this->data);
+        } else {
+            $this->renderView('errors/404');
+        }
+    }
+    public function story($profile_id = '')
+    {
+        $storyService = $this->loadService('StoryService');
+        $profile_id = empty($profile_id) ? $_SESSION['user_id'] : $profile_id;
+        $this->data['profile'] = $this->userService->getUser($profile_id);
+        $this->data['status'] = $this->friendService->getStatus($_SESSION['user_id'], $profile_id);
+        $this->data['friends'] = $this->friendService->getFriendList($profile_id);
+        $this->data['stories'] = $storyService->getProfileStory($profile_id);
+        if (!empty($this->data['profile'])) {
+            $this->renderView('profile/story', $this->data);
+        } else {
+            $this->renderView('errors/404');
+        }
     }
     public function cover()
     {
         $this->userService->uploadCover($_SESSION['user_id']);
+    }
+    public function avatar()
+    {
+        $this->userService->uploadAvatar($_SESSION['user_id']);
+    }
+    public function bio()
+    {
+        $this->userService->updateBio($_SESSION['user_id']);
     }
 }

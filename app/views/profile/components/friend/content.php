@@ -1,44 +1,16 @@
-<div class="profile__card__content container-fluid gx-0 gy-0">
+<div class="profile__card__content gx-0 gy-0">
     <div class="row gx-0">
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-    </div>
-    <div class="row gx-0">
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-    </div>
-    <div class="row gx-0">
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
-        <div class="col">
-            <img src="../images/avatar_test/301219854_824132862291135_6929678396106962877_n.jpg" alt="">
-            <div class="profile__card__txt">Thanh Phúc</div>
-        </div>
+        <?php $k = 0;
+        foreach ($friends as $friend): ?>
+            <a href="/profile/<?= $friend['user_id'] ?>" class="col-4 p-1">
+                <img src="<?= WEB_ROOT . e($friend['avatar']) ?>" alt="">
+                <div class="profile__card__txt"><?= e($friend['name']) ?></div>
+            </a>
+            <?php
+            $k++;
+            if ($k == 9)
+                break
+                    ?>
+        <?php endforeach; ?>
     </div>
 </div>

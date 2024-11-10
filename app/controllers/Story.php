@@ -30,7 +30,7 @@ class Story extends Controller
     public function add()
     {
         $this->storyService->addStory($this->user_id);
-        redirect('/home');
+        redirect($_SERVER['HTTP_REFERER']??'/home');
     }
 
 }

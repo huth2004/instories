@@ -20,9 +20,9 @@
             <div class="profile__inner profile__inner--content">
                 <div class="profile__detail">
                     <?= $this->insert('profile/partials/intro', ['profile' => $profile]) ?>
-                    <?= $this->insert('profile/partials/friend', ['friends' => $friends]) ?>
+                    <?= $this->insert('profile/partials/friend', ['friends' => $friends, 'profile' => $profile]) ?>
                 </div>
-                <?= $this->insert('profile/partials/post', ['posts' => $posts, 'my_profile' => $my_profile]) ?>
+                <?= $this->insert('profile/partials/post', ['profile' => $profile ,'posts' => $posts, 'my_profile' => $my_profile]) ?>
             </div>
         </div>
     </div>

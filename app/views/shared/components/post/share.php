@@ -2,6 +2,8 @@
     aria-labelledby="modal-label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <form class="modal-content" action="/post/sharepost" method="post">
+            <!-- Fix CSRF -->
+            <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
             <div class="modal-header">
                 <h5 class="modal-title" id="modal-label">Chia sẻ bài viết</h5>
                 <button type="button" class="modal-close icon-box rounded-circle" id="modal__btn--close"
@@ -13,7 +15,7 @@
                 <div class="upload__author">
                     <img class="upload__avt rounded-circle" src="<?= WEB_ROOT . $my_profile['avatar'] ?>" alt="">
                     <div class="upload__info">
-                        <div class="upload__name"><?= $my_profile['name'] ?></div>
+                        <div class="upload__name"><?= e($my_profile['name']) ?></div>
                         <div class="upload__privacy">
                             <i class="upload__privacy--public fa-solid fa-earth-americas"></i>
                             <i class="upload__privacy--friends fa-solid fa-user hide"></i>

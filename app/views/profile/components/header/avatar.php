@@ -10,6 +10,8 @@
             <div class="modal-dialog modal-dialog-centered">
                 <form class="modal-content" action="/profile/avatar" method="post" enctype="multipart/form-data">
                     <div class="modal-header">
+                        <!-- Fix CSRF -->
+                        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                         <h5 class="modal-title" id="modal-label">Ảnh đại diện</h5>
                         <button type="button" class="modal-close icon-box rounded-circle" id="upload__btn--close"
                             data-bs-dismiss="modal" aria-label="Close">

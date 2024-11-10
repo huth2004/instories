@@ -19,8 +19,8 @@ $page = $urlArr[0];
         data-bs-placement="bottom" title="Yêu thích">
         <a href="/like"><i class="bi bi-heart-fill"></i></a>
     </div>
-    <div class="nav__tab nav__tab--menu <?= ($page == 'menu') ? 'nav__tab--active' : '' ?>" data-bs-toggle="tooltip"
-        data-bs-placement="bottom" title="Menu">
-        <a href="/menu"><i class="bi bi-grid-3x3-gap-fill"></i></a>
+    <div class="nav__tab nav__tab--menu <?= ($page == 'setting') ? 'nav__tab--active' : '' ?>" data-bs-toggle="tooltip"
+        data-bs-placement="bottom" title="Cài đặt">
+        <a href="/setting"><i class="bi bi-grid-3x3-gap-fill"></i></a>
     </div>
 </div>
