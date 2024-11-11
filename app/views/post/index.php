@@ -18,7 +18,8 @@
     'my_friend' => $my_friend,
     'search_result' => $search_result,
     'search_recent' => $search_recent,
-    'search_fav' => $search_fav
+    'search_fav' => $search_fav,
+    'my_qrcode' => $my_qrcode,
 ]) ?>
 
 <main class="main-block container-fluid">

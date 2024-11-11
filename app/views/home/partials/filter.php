@@ -40,7 +40,7 @@
 
     <!-- Danh mục -->
     <div>
-        <button class="main-left__filter dropdown-toggle type="button" data-bs-toggle="collapse"
+        <button class="main-left__filter dropdown-toggle" type="button" data-bs-toggle="collapse"
             data-bs-target="#main-left__collapse-2" aria-expanded="false" aria-controls="collapseExample">
             Danh mục
         </button>

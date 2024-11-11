@@ -4,7 +4,8 @@
     'my_profile' => $my_profile,
     'search_result' => $search_result,
     'search_recent' => $search_recent,
-    'search_fav' => $search_fav
+    'search_fav' => $search_fav,
+    'my_qrcode' => $my_qrcode,
 ]) ?>
 
 <?php $this->start('main'); ?>
@@ -18,7 +19,9 @@
         ]) ?>
         <div class="profile__content">
             <div class="profile__inner profile__inner--content d-flex justify-content-center">
-                <?php $this->insert('shared/partials/post', ['profile' => $profile, 'posts' => $posts, 'my_profile' => $my_profile]) ?>
+                <div class="profile__post">
+                    <?php $this->insert('shared/partials/post', ['profile' => $profile, 'posts' => $posts, 'my_profile' => $my_profile]) ?>
+                </div>
             </div>
         </div>
     </div>

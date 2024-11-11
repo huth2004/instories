@@ -53,6 +53,34 @@ function resizeTextarea(rows) {
     $textarea.trigger('input');
 }
 
+//Upload post
+function uploadPost(e) {
+    var $fields = $(e).find('[name="post_text"], [name=post_image], [name=post_video]');
+
+    var isValid = false;
+
+    $fields.each(function () {
+        var $this = $(this);
+        if ($this.attr('type') === 'file') {
+            if ($this[0].files.length > 0) {
+                isValid = true;
+                return false;
+            }
+        } else {
+            if ($this.val().trim() !== '') {
+                isValid = true;
+                return true;
+            }
+        }
+    });
+
+    if (!isValid) {
+        alert('Bài viết không được để trống');
+    }
+
+    return isValid;
+}
+
 //Upload image and video
 $('.upload__item').on('click', function (event) {
     event.stopPropagation();
@@ -171,6 +199,7 @@ function showComment(postId) {
 
 function commentPost(postId, token) {
     var content = $('#comment-section').find('textarea').val()
+    if (content.trim() === '') return;
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/commentpost',
@@ -217,6 +246,7 @@ function showEditComment(commentId) {
 
 function editComment(commentId, token) {
     var content = $('.comment-card[comment-id="' + commentId + '"] textarea').val();
+    if (content.trim() === '') return;
     $.ajax({
         type: 'POST',
         url: window.location.origin + '/post/editcomment',
@@ -365,7 +395,7 @@ $(document).ready(function () {
         $.ajax({
             type: 'POST',
             url: window.location.origin + '/post/viewpost',
-            data: { post_id: postId, token: token},
+            data: { post_id: postId, token: token },
             success: function (response) {
                 if (response.success) {
                     // Cập nhật số lượt xem trên giao diện
@@ -393,6 +423,9 @@ const share = document.querySelector('#modal__share iframe');
 
 comment.onload = function () {
     var custom = `
+        body{
+            overflow: hidden;
+        }
         header, footer {
             display: none!important;
         }

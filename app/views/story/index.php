@@ -1,4 +1,4 @@
-<?php $this->layout('shared/layouts/default', ['title' => 'Bài viết']); ?>
+<?php $this->layout('shared/layouts/default', ['title' => 'Story']); ?>
 
 <?php $this->start('style'); ?>
 <link rel="stylesheet" href="<?= WEB_ROOT ?>css/shared.css?ver=<?= time() ?>">
@@ -19,7 +19,8 @@
     'my_friend' => $my_friend,
     'search_result' => $search_result,
     'search_recent' => $search_recent,
-    'search_fav' => $search_fav
+    'search_fav' => $search_fav,
+    'my_qrcode' => $my_qrcode,
 ]) ?>
 
 <main class="row">

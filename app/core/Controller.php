@@ -3,22 +3,17 @@ namespace App\Core;
 use League\Plates\Engine;
 
 class Controller{
-    use LoadData;
+    use ServiceManager;
     protected $view;
     protected $data = [];
     public function __construct(){
         $this->view = new Engine(DIR_ROOT.'app/views');
+        $this->initializeService();
     }
     public function loadModel($model){
         $modelClass = 'App\\Models\\'.$model;
         if(class_exists($modelClass)){
             return new $modelClass();
-        }
-    }
-    public function loadService($service){
-        $serviceClass = 'App\\Services\\'.$service;
-        if(class_exists($serviceClass)){
-            return new $serviceClass();
         }
     }
     public function renderView($view,$data=[]){

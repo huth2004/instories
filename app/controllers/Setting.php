@@ -19,12 +19,11 @@ class Setting extends Controller
                 'mustLogin' => $mustLogin
             ]);
         }
-
         parent::__construct();
-        $this->loadAllData();
+        $this->getShareData();
+
         $this->accountModel = $this->loadModel('AccountModel');
         $this->userModel = $this->loadModel('UserModel');
-
 
         // Lấy ra id của User, Account
         $this->user_id = $_SESSION['user_id'] ?? "";

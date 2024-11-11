@@ -24,24 +24,23 @@ class PostService extends Service
     {
         $request = new Request();
         if (!$request->isPost()) {
-            redirect('/');
+            redirect($_SERVER['HTTP_REFERER']??'/');
+        }
+
+        // Kiểm tra CSRF Token
+        $token = session_get_once('token');
+        if ($token != $request->getValue('token')) {
+            App::$app->loadError("405", [
+                "message" => "Form không được xác thực !"
+            ]);
+            die();
         }
 
         $data = $request->getData();
 
-        $rules = [
-            'post_text' => 'required|string|max:255',
-            'post_image' => 'image|mimes:jpeg,png,jpg,gif',
-            'post_video' => 'mimes:mp4,webm,ogg'
-        ];
-
-        $errors = $this->validateData($data, $rules);
-
-        // if(!empty($errors)){
-        //     $_SESSION['errors'] = $errors;
-        //     $_SESSION['old'] = $data;
-        //     redirect('/post');
-        // }
+        if(empty($data['post_text']) && empty($data['post_image']['tmp_name']) && empty($data['post_video']['tmp_name'])){
+            redirect($_SERVER['HTTP_REFERER']??'/');
+        }
 
         if (!empty($data['post_image']['tmp_name'])) {
             $media_type = 'image';
@@ -64,7 +63,7 @@ class PostService extends Service
 
         $this->postModel->addPost($post);
 
-        redirect($_SERVER['HTTP_REFERER']);
+        redirect($_SERVER['HTTP_REFERER']??'/');
     }
 
     public function getFriendPost($user_id)
@@ -283,7 +282,7 @@ class PostService extends Service
 
             $post = $this->postModel->getPost($post_id);
             $visible = $this->visiblePost($user_id, $post);
-            if ($visible) {
+            if ($visible && !empty($content)) {
                 $status = $this->commentModel->addComment($user_id, $post_id, $content);
                 if ($status) {
                     echo json_encode(['success' => true]);
@@ -313,7 +312,7 @@ class PostService extends Service
             $comment = $this->commentModel->getComment($comment_id);
             $post = $this->postModel->getPost($comment['post_id']);
             $visible = $this->visiblePost($user_id, $post);
-            if ($visible) {
+            if ($visible && !empty($content)) {
                 $status = $this->commentModel->updateComment($comment_id, $content);
                 if ($status) {
                     echo json_encode(['success' => true]);
@@ -366,6 +365,21 @@ class PostService extends Service
             $share['post'] = $post;
             $shares[] = $share;
         }
+
+        $uniquePosts = [];
+        foreach ($posts as $item) {
+            if (!in_array($item, $uniquePosts, true)) {
+                $uniquePosts[$item['post_id']] = $item;
+            }
+        }
+
+        $uniqueShares = [];
+        foreach ($shares as $item) {
+            if (!in_array($item, $uniqueShares, true)) {
+                $uniqueShares[$item['share_id']] = $item;
+            }
+        }
+        
         if ($type == 'image') {
             $posts = array_filter($posts, function ($post) {
                 return $post['media_type'] == 'image';
@@ -381,7 +395,9 @@ class PostService extends Service
                 return $share['post']['media_type'] == 'video';
             });
         }
-        $posts = array_merge($posts, $shares);
+
+        $posts = array_merge($uniquePosts, $uniqueShares);
+       
         usort($posts, function ($a, $b) {
             return strtotime($b['created_at']) - strtotime($a['created_at']);
         });
@@ -408,13 +424,10 @@ class PostService extends Service
             $visible = $this->visiblePost($user_id, $post);
             $shared = $this->shareModel->hasShared($user_id, $post_id);
             if ($visible && !$shared) {
-                $status = $this->shareModel->addShare($user_id, $post_id, $privacy);
-                if ($status) {
-                    redirect($_SERVER['HTTP_REFERER']);
-                }
+                $this->shareModel->addShare($user_id, $post_id, $privacy);
             }
-            return null;
         }
+        redirect($_SERVER['HTTP_REFERER']??'/');
     }
     public function viewPost($user_id, $view_recent)
     {

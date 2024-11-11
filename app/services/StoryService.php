@@ -8,12 +8,12 @@ use App\Services\FriendService;
 
 class StoryService extends Service
 {
-    private $friendService, $storyModel;
+    private $model;
+    private $friendService;
     function __construct()
     {
+        $this->model = new StoryModel();
         $this->friendService = new FriendService();
-        $this->storyModel = new StoryModel();
-        // $this->postService = new PostService();
         if (!isset($_SESSION['story_recent']))
                 $_SESSION['story_recent'] = [];
     }
@@ -41,7 +41,7 @@ class StoryService extends Service
             $lastName = $name[count($name) - 1];
             if (!in_array($lastName, $imgCheck)) {
                 $errors['img']['format'] = "Vui lòng chỉ chọn hình ảnh!";
-                redirect("/home", [
+                redirect($_SERVER['HTTP_REFERER']??'/home', [
                     'errors' => $errors
                 ]);
             }
@@ -61,25 +61,32 @@ class StoryService extends Service
                 'privacy' => "friend",
             ];
 
-            $this->storyModel->addStory($story);
-            echo '<pre>';
-            print_r($data);
-            echo '</pre>';
+            $this->model->addStory($story);
         }
+        redirect($_SERVER['HTTP_REFERER']??'/home');
+    }
+    public function getStory($story_id)
+    {
+        $story = $this->model->getStory($story_id);
+        return $story;
+    }
+    public function getStories($user_id){
+        $stories = $this->model->getStories($user_id);
+        return $stories;
     }
 
-    public function getStories($user_id)
+    public function getStoriesNow($user_id)
     {
         $stories = [];
         // Lấy story của bản thân
-        $myStories = $this->storyModel->getStoriesNow($user_id);
+        $myStories = $this->model->getStoriesNow($user_id);
 
         // Lấy story của bạn bè
         $friends = $this->friendService->getFriendList($user_id);
         $friendStories = [];
         foreach ($friends as $friend) {
             $friend_id = $friend['user_id'];
-            $story = $this->storyModel->getStoriesNow($friend['user_id']);
+            $story = $this->model->getStoriesNow($friend['user_id']);
             $friendStories = array_merge($friendStories, $story);
         }
         usort($friendStories, function ($a, $b) {
@@ -98,7 +105,7 @@ class StoryService extends Service
 
     public function getProfileStory($profile_id)
     {
-        $stories = $this->storyModel->getStories($profile_id);
+        $stories = $this->model->getStories($profile_id);
         return $stories;
     }
 }

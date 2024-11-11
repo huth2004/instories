@@ -6,7 +6,7 @@ $(document).click(function (event) {
     }
 
     //Close search focus
-    if(event.target.id != "nav__input--search") {
+    if (event.target.id != "nav__input--search") {
         $("#nav__main-1").attr("data-search-focus", "false");
     }
 });
@@ -18,13 +18,12 @@ $(document).keyup(function (e) {
 });
 
 //Search bar
-function searchConfirm()
-{
+function searchConfirm() {
     let input = $("#nav__input--search")
     // console.log(form.find("input"));
     if (input.val().trim().length == 0)
         return false;
-    return false;
+    return true;
 }
 
 $("#nav__input--search").click(function () {
@@ -34,7 +33,7 @@ $("#nav__input--search").click(function () {
     search();
 });
 
-$('#nav__input--search').on('input', function() {
+$('#nav__input--search').on('input', function () {
     search();
 });
 
@@ -168,10 +167,11 @@ function showIframe(iframe, custom) {
         if (targetElement) {
             targetElement.scrollIntoView({ behavior: 'smooth' });
         }
+        iframe.style.height = (iframeDoc.body.scrollHeight) + 'px';
     }
 
     if (iframe.closest('#modal__share')) {
-        iframe.style.height = iframeDoc.body.scrollHeight + 'px';
+        iframe.style.height = (iframeDoc.body.scrollHeight) + 'px';
     }
 
     setTimeout(() => {

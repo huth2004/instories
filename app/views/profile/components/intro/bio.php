@@ -1,9 +1,8 @@
 <?php $token = "'" . $_SESSION['token'] . "'" ?>
-<?php if (!empty($profile['bio'])): ?>
-    <div class="profile__card__txt profile__card__txt--bio text-center">
-        <?= e($profile['bio']) ?>
-    </div>
-<?php endif; ?>
+
+<div class="profile__card__txt profile__card__txt--bio text-center">
+    <?= e($profile['bio']) ?>
+</div>
 
 <?php if ($profile['user_id'] == $_SESSION['user_id']): ?>
     <div class="profile__card__frm hide">

@@ -20,14 +20,15 @@
     'my_friend' => $my_friend,
     'search_result' => $search_result,
     'search_recent' => $search_recent,
-    'search_fav' => $search_fav
+    'search_fav' => $search_fav,
+    'my_qrcode' => $my_qrcode,
 ]) ?>
 <main class="main-block container-fluid">
     <div class="main-row row">
         <div class="main-left-grid d-none d-xl-flex col-xl-3  d-none d-lg-flex col-lg-4 col-xl-3">
             <div class="main-left-container">
                 <div class="main-left__menu">
-                    <?= $this->insert('home/filter') ?>
+                    <?= $this->insert('home/partials/filter') ?>
                 </div>
             </div>
         </div>
@@ -44,16 +45,9 @@
         </div>
 
         <div class="main-right-grid d-none d-xl-flex col-xl-3">
-            <div class="main-right-container d-none">
+            <div class="main-right-container">
                 <div class="main-right__menu">
-                    <div class="main-right__header d-flex justify-content-end">
-                        <div class="flex-grow-1">Người liên hệ</div>
-                        <div class="flex-grow-1">
-                            <i class="bi bi-search me-3"></i>
-                            <i class="bi bi-three-dots me-5"></i>
-                        </div>
-                    </div>
-                    <?= $this->insert('home/contact') ?>
+                    <?= $this->insert('home/partials/contact') ?>
                 </div>
             </div>
         </div>

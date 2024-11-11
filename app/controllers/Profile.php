@@ -3,13 +3,18 @@ namespace App\Controllers;
 use App\Core\Controller;
 class Profile extends Controller
 {
+    private $postService = 'PostService';
     function __construct()
     {
-        if (!isset($_SESSION['user_id'])) {
-            redirect('/login');
+        if (!isLogin()) {
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
         }
         parent::__construct();
-        $this->loadAllData();
+        $this->getShareData();
+        $this->postService = $this->loadService($this->postService);
     }
     public function index($profile_id = '')
     {
@@ -99,5 +104,11 @@ class Profile extends Controller
     public function bio()
     {
         $this->userService->updateBio($_SESSION['user_id']);
+    }
+    public function saveQr(){
+        $this->userService->saveQrCode($_SESSION['user_id']);
+    }
+    public function scanQr(){
+        $this->userService->scanQrCode();
     }
 }

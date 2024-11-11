@@ -4,33 +4,32 @@ use App\Core\Controller;
 class Story extends Controller
 {
     private $storyService = "StoryService";
-    private $storyModel = "StoryModel";
-    private $user_id;
 
     function __construct()
     {
         if (!isLogin()) {
-            redirect('/login');
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
         }
         parent::__construct();
-        $this->loadAllData();
-        $this->storyModel = $this->loadModel($this->storyModel);
+        $this->getShareData();
+        
         $this->storyService = $this->loadService($this->storyService);
-        $this->user_id = $_SESSION['user_id'];
     }
-    public function index($post_id = "")
+    public function index($story_id = "")
     {
-        $this->data['story'] = $this->storyModel->getStory($post_id);
-        if (!in_array($post_id, $_SESSION["story_recent"])) {
-            $_SESSION["story_recent"][] = $post_id;
+        $this->data['story'] = $this->storyService->getStory($story_id);
+        if (!in_array($story_id, $_SESSION["story_recent"])) {
+            $_SESSION["story_recent"][] = $story_id;
         }
-        $this->renderView("stories/index", $this->data);
+        $this->renderView("story/index", $this->data);
     }
 
     public function add()
     {
-        $this->storyService->addStory($this->user_id);
-        redirect($_SERVER['HTTP_REFERER']??'/home');
+        $this->storyService->addStory($_SESSION['user_id']);
     }
 
 }

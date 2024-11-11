@@ -22,7 +22,8 @@
     'my_profile' => $my_profile,
     'search_result' => $search_result,
     'search_recent' => $search_recent,
-    'search_fav' => $search_fav
+    'search_fav' => $search_fav,
+    'my_qrcode' => $my_qrcode,
 ]) ?>
 <?= $this->section('main') ?>
 <?= $this->insert('shared/partials/footer') ?>

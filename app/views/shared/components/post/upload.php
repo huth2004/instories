@@ -28,7 +28,7 @@
 <div class="modal modal__upload modal__upload--post" id="modal__upload--post" tabindex="-1"
     aria-labelledby="modal-label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form class="modal-content" action="/post/upload" method="post" enctype="multipart/form-data">
+        <form class="modal-content" action="/post/upload" method="post" enctype="multipart/form-data" onsubmit="return uploadPost(this)">
             <div class="modal-header">
                 <!-- Fix CSRF -->
                 <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">

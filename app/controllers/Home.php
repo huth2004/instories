@@ -4,15 +4,18 @@ use App\Core\Controller;
 use App\Core\Request;
 class Home extends Controller
 {
-    public $userModel = 'UserModel', $friendModel = 'FriendModel', $postModel = 'PostModel';
-    private $storyService = "StoryService";
+    public $userModel = 'UserModel', $friendModel = 'FriendModel';
+    private $postService = 'PostService', $storyService = "StoryService";
     function __construct()
     {
-        if (!isset($_SESSION['user_id'])) {
-            redirect('/login');
+        if (!isLogin()) {
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
         }
         parent::__construct();
-        $this->loadAllData();
+        $this->getShareData();
 
         $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
         $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
@@ -20,7 +23,7 @@ class Home extends Controller
 
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
-        $this->postModel = $this->loadModel($this->postModel);
+        $this->postService = $this->loadService($this->postService);
         $this->storyService = $this->loadService($this->storyService);
     }
     function index()

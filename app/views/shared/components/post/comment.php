@@ -9,7 +9,9 @@
                 </button>
             </div>
             <div class="modal-body">
-                <iframe src="" frameborder="0" title="comment"></iframe>
+                <div class="upload__content">
+                    <iframe src="" frameborder="0" title="comment"></iframe>
+                </div>
             </div>
         </div>
     </div>

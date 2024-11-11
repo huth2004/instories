@@ -75,7 +75,7 @@
 
 <div class="modal fade" id="modal__remove--comment" tabindex="-1" aria-labelledby="deleteCommentModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width:33%">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:34rem">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="deleteCommentModalLabel">Xác nhận xóa bình luận</h5>

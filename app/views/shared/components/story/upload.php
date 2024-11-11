@@ -31,7 +31,7 @@
                 <div class="modal-footer">
                     <button type="button" class="upload__btn upload__btn--secondary upload__reset">Hủy</button>
                     <button type="button" class="upload__btn upload__btn--primary upload__select">Chọn ảnh</button>
-                    <button type="submit" class="upload__btn upload__btn--primary upload__save hide">Cập nhật</button>
+                    <button type="submit" class="upload__btn upload__btn--primary upload__save hide">Thêm vào tin</button>
                 </div>
             </form>
         </div>

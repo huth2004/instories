@@ -3,15 +3,15 @@ namespace App\Controllers;
 use App\Core\Controller;
 class Post extends Controller
 {
-    private $postModel = 'PostModel';
+    private $postService = 'PostService';
     function __construct()
     {
         if (!isLogin()) {
             redirect('/login');
         }
         parent::__construct();
-        $this->postModel = $this->loadModel($this->postModel);
-        $this->loadAllData();
+        $this->getShareData();
+        $this->postService = $this->loadService($this->postService);
     }
     public function index($post_id = '')
     {
@@ -21,10 +21,10 @@ class Post extends Controller
 
         $this->data['post'] = $this->postService->getPost($_SESSION['user_id'], $post_id);
         if (empty($this->data['post'])) {
-           
+
             $this->renderView('errors/404');
         }
-        
+
         $this->renderView('post/index', $this->data);
     }
     public function upload()

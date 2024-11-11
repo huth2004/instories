@@ -15,9 +15,8 @@ class Friend extends Controller
                 'mustLogin' => $mustLogin
             ]);
         }
-
         parent::__construct();
-        $this->loadAllData();
+        $this->getShareData();
         $this->friendModel = $this->loadModel($this->friendModel);
         $this->userSv = $this->loadService($this->userSv);
     }

@@ -12,7 +12,9 @@
         "phpmailer/phpmailer": "^6.9",
         "league/plates": "^3.5",
         "respect/validation": "^2.3",
-        "gregwar/captcha": "^1.2"
+        "gregwar/captcha": "^1.2",
+        "endroid/qr-code": "^6.0",
+        "khanamiryan/qrcode-detector-decoder": "^2.0"
     },
 
     "autoload": {

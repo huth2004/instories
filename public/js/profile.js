@@ -64,7 +64,7 @@ $('#modal__upload--cover .upload__reset').click(function () {
 var lastBio = ''
 $('.profile__card__btn--edit').click(function () {
     lastBio = $('.profile__card__input textarea').text()
-    $('profile__card__txt--bio').hide();
+    $('.profile__card__txt--bio').hide();
     $('.profile__card__frm').show();
     textarea = document.querySelector('.profile__card__frm textarea');
     textarea.focus();
@@ -86,15 +86,13 @@ function updateBio(token) {
         data: { bio: bio, token: token },
         success: function (response) {
             if (response.success) {
-                $('.profile__card__frm').hide();
-                $('.profile__card__txt--bio').show();
                 $('.profile__card__txt--bio').text(bio);
-                $('.profile__card__frm-act').load(window.location.href + " .profile__card__frm-act > *", function () { });
+                $('.profile__card__txt--bio').show();
+                $('.profile__card__frm').hide();
             }
         },
         error: function (error) {
             console.error('Error:', error);
-            alert('Cập nhật thất bại');
         }
     });
 }

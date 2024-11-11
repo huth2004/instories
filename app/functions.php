@@ -128,3 +128,4 @@ function formatNumber($number) {
 
     return round($number, 1) . $suffixes[$suffixIndex];
 }
+

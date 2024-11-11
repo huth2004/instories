@@ -34,7 +34,7 @@
                                 d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" />
                         </svg>
                     </button>
-                    <!-- <div class="nav__btn nav__btn--qrcode">
+                    <div class="nav__btn nav__btn--qrcode">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             viewBox="0 0 16 16">
                             <path
@@ -45,7 +45,7 @@
                                 d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z" />
                             <path d="M12 9h2V8h-2z" />
                         </svg>
-                    </div> -->
+                    </div>
                 </form>
                 <?= $this->insert('shared/components/navbar/result', [
                     'search_result' => $search_result,
@@ -61,7 +61,7 @@
         <div class="nav__inner nav__inner--right d-flex col-6 d-sm-flex col-sm-4 col-md-3">
             <div class="nav__content nav__content--block " id="nav__content--block-2">
                 <div class="nav__main justify-content-end">
-                    <?= $this->insert('shared/components/navbar/qrcode', ['my_profile' => $my_profile]) ?>
+                    <?= $this->insert('shared/components/navbar/qrcode', ['my_qrcode' => $my_qrcode]) ?>
                     <?= $this->insert('shared/components/navbar/message', ['my_profile' => $my_profile]) ?>
                     <?= $this->insert('shared/components/navbar/notification', ['my_profile' => $my_profile]) ?>
                     <?= $this->insert('shared/components/navbar/user', ['my_profile' => $my_profile]) ?>

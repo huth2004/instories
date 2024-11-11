@@ -3,13 +3,19 @@ namespace App\Controllers;
 use App\Core\Controller;
 class Like extends Controller
 {
+    private $postService = 'PostService';
     function __construct()
     {
         if (!isLogin()) {
-            redirect('/login');
+            $mustLogin = "Vui lòng đăng nhập vào tài khoản";
+            redirect('/login', [
+                'mustLogin' => $mustLogin
+            ]);
         }
         parent::__construct();
-        $this->loadAllData();
+        $this->getShareData();
+
+        $this->postService = $this->loadService($this->postService);
     }
     public function index()
     {
