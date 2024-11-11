@@ -23,9 +23,9 @@
     'my_qrcode' => $my_qrcode,
 ]) ?>
 
-<main class="row">
-    <div class="d-flex justify-content-center align-items-center position-relative" style="height: 100vh">
-        <div class="story-card" style="height: 34rem; width:20rem">
+<main>
+    <div class="d-flex justify-content-center align-items-center position-relative" style="height: 100%;margin-top:5.25rem">
+        <div class="story-card" style="height: 40.8rem; width:24rem">
             <img class="story__img" src="<?= WEB_ROOT . $story['media_url'] ?>" alt="">
             <a href="/profile/<?= $story['user_id'] ?>">
                 <div class="story__avt" style="height: 3rem; width: 3rem; left:0.6rem; top: 0.5rem">

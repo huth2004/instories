@@ -14,8 +14,6 @@ class StoryService extends Service
     {
         $this->model = new StoryModel();
         $this->friendService = new FriendService();
-        if (!isset($_SESSION['story_recent']))
-                $_SESSION['story_recent'] = [];
     }
 
     public function addStory($user_id)
@@ -75,7 +73,7 @@ class StoryService extends Service
         return $stories;
     }
 
-    public function getStoriesNow($user_id)
+    public function getStoriesNow($user_id, $story_recent = [])
     {
         $stories = [];
         // Lấy story của bản thân
@@ -95,7 +93,7 @@ class StoryService extends Service
         $stories = array_merge($myStories, $friendStories);
 
         foreach ($stories as $key => $story) {
-            if(in_array($story['story_id'], $_SESSION['story_recent'])){
+            if(in_array($story['story_id'], $story_recent)){
                 unset($stories[$key]);
                 $stories[] = $story;
             }

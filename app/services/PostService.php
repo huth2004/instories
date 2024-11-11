@@ -112,7 +112,7 @@ class PostService extends Service
         return $score;
     }
 
-    public function getFeed($user_id, $option)
+    public function getFeed($user_id, $option, $post_recent = [])
     {
         $posts = [];
         $shares = [];
@@ -201,7 +201,7 @@ class PostService extends Service
                 break;
             case 'recent':
                 $recentPosts = [];
-                foreach($_SESSION['view_recent'] as $post_id){
+                foreach($post_recent as $post_id){
                     foreach($posts as $key => $post){
                         if($post['post_id'] == $post_id){
                             $recentPosts[] = $post;
@@ -372,6 +372,7 @@ class PostService extends Service
                 $uniquePosts[$item['post_id']] = $item;
             }
         }
+        $posts = $uniquePosts;
 
         $uniqueShares = [];
         foreach ($shares as $item) {
@@ -379,6 +380,7 @@ class PostService extends Service
                 $uniqueShares[$item['share_id']] = $item;
             }
         }
+        $shares = $uniqueShares;
         
         if ($type == 'image') {
             $posts = array_filter($posts, function ($post) {
@@ -396,7 +398,7 @@ class PostService extends Service
             });
         }
 
-        $posts = array_merge($uniquePosts, $uniqueShares);
+        $posts = array_merge($posts, $shares);
        
         usort($posts, function ($a, $b) {
             return strtotime($b['created_at']) - strtotime($a['created_at']);
@@ -429,7 +431,7 @@ class PostService extends Service
         }
         redirect($_SERVER['HTTP_REFERER']??'/');
     }
-    public function viewPost($user_id, $view_recent)
+    public function viewPost($user_id, $post_recent)
     {
         $request = new Request();
         if ($request->isAjax()) {
@@ -448,7 +450,7 @@ class PostService extends Service
 
             $visible = $this->visiblePost($user_id, $post);
 
-            if ($post['user_id'] != $user_id && $visible && !in_array($post_id, $view_recent)) {
+            if ($post['user_id'] != $user_id && $visible && !in_array($post_id, $post_recent)) {
                 $status = $this->postModel->increaseView($post_id);
                 if ($status) {
                     echo json_encode(['success' => true]);

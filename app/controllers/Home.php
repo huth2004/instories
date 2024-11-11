@@ -19,7 +19,8 @@ class Home extends Controller
 
         $post_filter = ['proposal' => 'all', 'category' => 'newest', 'type' => 'all'];
         $_SESSION['post_filter'] = $_SESSION['post_filter'] ?? $post_filter;
-        $_SESSION['view_recent'] = $_SESSION['view_recent'] ?? [];
+        $_SESSION['post_recent'] = $_SESSION['post_recent'] ?? [];
+        $_SESSION['story_recent'] = $_SESSION['story_recent']?? [];
 
         $this->userModel = $this->loadModel($this->userModel);
         $this->friendModel = $this->loadModel($this->friendModel);
@@ -28,8 +29,8 @@ class Home extends Controller
     }
     function index()
     {
-        $this->data['stories'] = $this->storyService->getStories($_SESSION['user_id']);
-        $this->data['posts'] = $this->postService->getFeed($_SESSION['user_id'], $_SESSION['post_filter']);
+        $this->data['stories'] = $this->storyService->getStoriesNow($_SESSION['user_id'], $_SESSION['story_recent']);
+        $this->data['posts'] = $this->postService->getFeed($_SESSION['user_id'], $_SESSION['post_filter'], $_SESSION['post_recent']);
         $this->renderView('home/index', $this->data);
     }
     function search()

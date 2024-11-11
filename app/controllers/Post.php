@@ -53,10 +53,9 @@ class Post extends Controller
     }
     public function viewPost()
     {
-        $_SESSION['view_recent'] = $_SESSION['view_recent'] ?? [];
-        $post_id = $this->postService->viewPost($_SESSION['user_id'], $_SESSION['view_recent']);
+        $post_id = $this->postService->viewPost($_SESSION['user_id'], $_SESSION['post_recent']);
         if (!empty($post_id)) {
-            array_unshift($_SESSION['view_recent'], $post_id);
+            array_unshift($_SESSION['post_recent'], $post_id);
         }
     }
     public function showShare()

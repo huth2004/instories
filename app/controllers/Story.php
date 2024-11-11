@@ -15,15 +15,23 @@ class Story extends Controller
         }
         parent::__construct();
         $this->getShareData();
-        
+        $_SESSION['story_recent'] = $_SESSION['story_recent'] ?? [];
         $this->storyService = $this->loadService($this->storyService);
     }
     public function index($story_id = "")
     {
-        $this->data['story'] = $this->storyService->getStory($story_id);
+        $story = $this->storyService->getStory($story_id);
+
+        if(empty($story)) {
+            $this->renderView("errors/404");
+            return;
+        }
+
         if (!in_array($story_id, $_SESSION["story_recent"])) {
             $_SESSION["story_recent"][] = $story_id;
         }
+
+        $this->data['story'] = $story;
         $this->renderView("story/index", $this->data);
     }
 

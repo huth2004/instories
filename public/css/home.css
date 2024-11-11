@@ -1,6 +1,7 @@
 main {
     width: 100%;
     background: var(--main-bg);
+    padding-bottom: 0.5rem;
 }
 
 .main-left-grid,

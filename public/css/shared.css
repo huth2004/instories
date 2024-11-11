@@ -418,6 +418,10 @@ footer.nav {
         display: flex;
     }
 
+    main {
+        padding-bottom: calc(var(--header-heigh) + 1rem);
+    }
+
     .nav__dropdown--user,
     .nav__dropdown--qrcode {
         right: 0rem !important;

@@ -423,9 +423,9 @@ const share = document.querySelector('#modal__share iframe');
 
 comment.onload = function () {
     var custom = `
-        body{
-            overflow: hidden;
-        }
+        // body{
+        //     overflow: hidden;
+        // }
         header, footer {
             display: none!important;
         }

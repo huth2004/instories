@@ -167,7 +167,7 @@ function showIframe(iframe, custom) {
         if (targetElement) {
             targetElement.scrollIntoView({ behavior: 'smooth' });
         }
-        iframe.style.height = (iframeDoc.body.scrollHeight) + 'px';
+        // iframe.style.height = (iframeDoc.body.scrollHeight) + 'px';
     }
 
     if (iframe.closest('#modal__share')) {
