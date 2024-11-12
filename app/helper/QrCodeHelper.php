@@ -36,7 +36,7 @@ class QrCodeHelper
         );
 
         $this->logo = new Logo(
-            path: WEB_ROOT . $logo,
+            path: $logo,
             resizeToWidth: 50,
             punchoutBackground: true
         );
